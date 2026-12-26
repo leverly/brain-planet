@@ -431,8 +431,16 @@ button:disabled {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
+  }
+  /* Static SVG transforms position the puzzle pieces and orient the arrows. */
+  button:hover,
+  button:active,
+  .card:hover div svg {
     transform: none !important;
   }
 }

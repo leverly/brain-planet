@@ -133,9 +133,56 @@ const { chromium } = require("playwright"),
     await page.waitForFunction(() =>
       $(".status").textContent.includes("5 / 7"),
     );
+    // Reduced motion must leave the geometry of rotated SVG pieces intact.
+    await page.evaluate(() => {
+      home();
+      const w = loadStars();
+      w.next[9] = 59;
+      w.next[8] = 17;
+      localStorage.setItem(walletKey, JSON.stringify(w));
+      home();
+    });
+    await page.locator(".card").nth(9).tap();
+    await page.waitForSelector(".silhouette");
+    const aligned = () =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll(".tools button")].filter((button) => {
+            const tile = button.getBoundingClientRect();
+            const piece = button.querySelector("path").getBoundingClientRect();
+            return (
+              piece.x >= tile.x - 1 &&
+              piece.right <= tile.right + 1 &&
+              piece.y >= tile.y - 1 &&
+              piece.bottom <= tile.bottom + 1 &&
+              piece.width > 5 &&
+              piece.height > 5
+            );
+          }).length,
+      );
+    assert.equal(await aligned(), 7);
+    await page.locator(".tools button").first().tap();
+    const orientation = () =>
+      page
+        .locator(".tools button.on svg g")
+        .evaluate((g) => getComputedStyle(g).transform);
+    const before = await orientation();
+    await page.tap("#actions button");
+    assert.notEqual(await orientation(), before);
+    assert.equal(await aligned(), 7);
+    await page.tap(".hud button");
+    await page.locator(".card").nth(8).tap();
+    await page.waitForSelector(".board svg g");
+    const arrows = await page
+      .locator(".board button svg g")
+      .evaluateAll((groups) =>
+        groups.map((g) => getComputedStyle(g).transform),
+      );
+    assert.equal(arrows.length, 16);
+    assert.equal(new Set(arrows).size, 2);
     assert.deepEqual(errors, []);
     console.log(
-      "Decoded all scene assets, checked touch targets and hint separation at six sizes, dragged tangram into place.",
+      "Decoded all scene assets, checked touch targets and hints at six sizes, tested drag, rotation and arrows with reduced motion.",
     );
   } finally {
     await browser.close();
