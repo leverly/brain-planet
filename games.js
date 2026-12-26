@@ -66,7 +66,7 @@ function openGame(i, l) {
   head();
   scene(i, l);
   window.scrollTo(0, 0);
-  const cfg = run.version ? routes[i][l] : null;
+  const cfg = run.version ? courseFor(i, l, run) : null;
   games[i](
     cfg?.tier ?? oldSlots.indexOf(l),
     JSON.parse(localStorage.getItem(snap()) || "{}"),
@@ -133,7 +133,11 @@ const games = [
     const value = (x) => (p ? p.order[x] : l === 3 ? n * n - x : x + 1);
     function draw() {
       saveRun({ k });
-      info("下一颗星　" + value(k));
+      info(
+        p?.graded && p.l >= 6 && k
+          ? "上次 " + value(k - 1) + " · 已点 " + k + "/" + a.length
+          : "下一颗星　" + value(k),
+      );
       const j = a.indexOf(k),
         row = Math.floor(j / n);
       registerHelp(
@@ -166,7 +170,7 @@ const games = [
       sign = sign24;
     function draw() {
       saveRun({ a, h, sel, op });
-      const route = solve24(a),
+      const route = (p?.graded && solve24(a, "int")) || solve24(a),
         step = route?.[0];
       if (step) {
         const { i, j, op: operation } = step;
@@ -287,26 +291,38 @@ const games = [
         state.a ||
         (solo ? (p ? stageChess(p) : chessPuzzle(l)) : Array(n * n).fill(0)),
       h = state.h || [];
+    let turn;
     function draw() {
       saveRun({ a, h });
       const player = (h.length % 2) + 1;
-      info(
-        solo
-          ? "执黑 · " + ["一步连五", "防守堵截", "造活四", "双线冲四"][l]
-          : "同屏双人 · 轮到" + (player === 1 ? "黑" : "白") + "棋",
-      );
-      const j = solo
-        ? a.findIndex((_, x) => meetsGoal(a, n, x, l))
-        : bestStone(a, n, player);
-      const prompt = solo
-        ? [
-            "在黑棋中间补一颗。",
-            "白棋再补一颗就能赢，守住这里。",
-            "给连成的四子两端留出空位。",
-            "留意两条进攻线的交点。",
-          ][l]
-        : "试试这个位置，注意连线和防守。";
-      registerHelp(a.join(""), prompt, () => ring(j));
+      if (solo && p?.graded) {
+        const ply = h.length / 2;
+        turn = tacticalStep(p, a, ply);
+        info(
+          (p.moves > 1 ? "第 " + (ply + 1) + "/" + p.moves + " 手" : "执黑") +
+            " · " +
+            turn.goal,
+        );
+        registerHelp(a.join(""), turn.tip, () => ring(turn.moves[0]));
+      } else {
+        info(
+          solo
+            ? "执黑 · " + ["一步连五", "防守堵截", "造活四", "双线冲四"][l]
+            : "同屏双人 · 轮到" + (player === 1 ? "黑" : "白") + "棋",
+        );
+        const j = solo
+          ? a.findIndex((_, x) => meetsGoal(a, n, x, l))
+          : bestStone(a, n, player);
+        const prompt = solo
+          ? [
+              "在黑棋中间补一颗。",
+              "白棋再补一颗就能赢，守住这里。",
+              "给连成的四子两端留出空位。",
+              "留意两条进攻线的交点。",
+            ][l]
+          : "试试这个位置，注意连线和防守。";
+        registerHelp(a.join(""), prompt, () => ring(j));
+      }
       grid(
         n,
         a.map((x) =>
@@ -319,9 +335,38 @@ const games = [
         () => "",
         "chess",
       );
+      if (h.length) $(".board").children[h.at(-1)].classList.add("latest");
     }
     tap = (i) => {
       if (a[i]) return;
+      if (turn) {
+        if (!turn.moves.includes(i)) return hint(turn.tip);
+        hint("");
+        a[i] = 1;
+        h.push(i);
+        if (h.length === p.moves * 2 - 1) {
+          $(".board").children[i].innerHTML =
+            '<i style="background:#292343"></i>';
+          return win(
+            p.moves === 1 && p.tier === 1 ? "防守成功！" : "黑棋连成五子！",
+          );
+        }
+        const reply = turn.reply(i);
+        a[reply] = 2;
+        h.push(reply);
+        draw();
+        fx("stone");
+        motion(
+          $(".board").children[reply].firstElementChild,
+          [
+            { opacity: 0, scale: 0.4 },
+            { opacity: 0, scale: 0.5, offset: 0.4 },
+            { opacity: 1, scale: 1 },
+          ],
+          420,
+        );
+        return;
+      }
       if (solo && !meetsGoal(a, n, i, l))
         return hint(
           [
@@ -373,37 +418,51 @@ const games = [
   },
   (l, state, p) => {
     const { a: base, n, sol, blank, peer } = sudoku(l, p);
-    let a = state.a || base,
-      s = state.s ?? blank[0];
+    let a = state.a || base;
+    function nextSelection() {
+      if (p?.graded) {
+        if (!a.includes(0)) return;
+        return p.manual ? -1 : sudokuStep(a, n).i;
+      }
+      return blank.find((i) => !a[i]);
+    }
+    let s = state.s ?? nextSelection();
     const row = (i) => Math.floor(i / n);
     function draw() {
       if (s != null) {
         saveRun({ a, s });
-        const remaining = (i) =>
-          new Set(a.filter((v, j) => v && peer(i, j))).size;
-        const target = remaining(s) === n - 1 ? s : blank.find((i) => !a[i]);
-        const used = new Set(a.filter((v, j) => v && peer(target, j)));
-        const missing = range(n)
-          .map((v) => v + 1)
-          .filter((v) => !used.has(v));
-        registerHelp(
-          target,
-          "第 " +
-            (row(target) + 1) +
-            " 行第 " +
-            ((target % n) + 1) +
-            " 格，排除同行、列、宫已有的数，只剩 " +
-            missing[0] +
-            "。",
-          () => {
-            s = target;
-            draw();
-            ring(target);
-          },
-        );
+        const next = p?.graded ? sudokuStep(a, n, s) : null;
+        const target = next
+          ? next.i
+          : new Set(a.filter((v, j) => v && peer(s, j))).size === n - 1
+            ? s
+            : blank.find((i) => !a[i]);
+        const digit = next?.v ?? sol[target];
+        const where =
+          "第 " + (row(target) + 1) + " 行第 " + ((target % n) + 1) + " 格";
+        const clue = next?.unit
+          ? where +
+            " 填 " +
+            digit +
+            "。这一" +
+            next.unit +
+            "的其他空格都不能填 " +
+            digit +
+            "。"
+          : where + "，排除行、列、宫已有的数，只剩 " + digit + "。";
+        registerHelp(target, clue, () => {
+          s = target;
+          draw();
+          ring(target);
+        });
       }
       meter(blank.filter((i) => a[i]).length, blank.length);
-      info("还剩 " + a.filter((x) => !x).length + " 格");
+      info(
+        (s === -1 ? "先选空格 · " : "") +
+          "还剩 " +
+          a.filter((x) => !x).length +
+          " 格",
+      );
       grid(
         n,
         a.map((x) => x || ""),
@@ -421,11 +480,12 @@ const games = [
     };
     actions(...range(n).map((i) => i + 1));
     act = (i) => {
+      if (s === -1) return hint("先点一个能确定数字的空格。");
       if (i + 1 != sol[s]) return hint("看看同一行和同一列，再试一次。");
       hint("");
       const prev = s;
       a[s] = i + 1;
-      s = blank.find((i) => !a[i]);
+      s = nextSelection();
       draw();
       hit(prev, "bubble");
       pearlDrop(prev, i);
@@ -456,6 +516,7 @@ const games = [
         "beforebegin",
         "<h1>" + row.q + " = ?</h1>",
       );
+      if (row.q.length > 12) $("#area h1").classList.add("longSum");
     }
     tap = (i) => {
       if (a[i] != v)
@@ -537,20 +598,37 @@ const games = [
       a = shuffle([...range(n), ...range(n)]),
       seen = state.seen || [],
       pair = state.pair || [];
+    const targets = p?.hunt ? shuffle(range(n)).slice(0, p.hunt) : [];
+    const seeking = () => targets[seen.length / 2];
     function draw() {
       if (pair.length < 2 && seen.length < a.length) {
         saveRun({ seen, pair });
-        const j = pair[0] ?? a.findIndex((_, i) => !seen.includes(i));
+        const j =
+          seeking() != null
+            ? a.indexOf(seeking())
+            : (pair[0] ?? a.findIndex((_, i) => !seen.includes(i)));
         const mate = a.findIndex((v, i) => v === a[j] && i !== j);
         registerHelp(
           "pair" + a[j],
           "亮框里的两张是一对，记住它们的位置。",
-          () => ring(j, mate),
+          () => {
+            if (pair.length && a[pair[0]] !== a[j]) {
+              pair = [];
+              draw();
+            }
+            ring(j, mate);
+          },
         );
       } else helper = null;
       updateHint();
       meter(seen.length / 2, n);
-      info("已经找到 " + seen.length / 2 + " / " + n + " 对");
+      info(
+        (seeking() != null ? "先找" + partners[seeking()] + " · " : "已配对 ") +
+          seen.length / 2 +
+          " / " +
+          n +
+          " 对",
+      );
       grid(
         p?.n ?? (n === 3 ? 3 : 4),
         a.map((x, i) =>
@@ -567,7 +645,8 @@ const games = [
       hit(i, "paper", "flip");
       if (pair.length == 2)
         later(() => {
-          let match = a[pair[0]] == a[pair[1]],
+          const same = a[pair[0]] === a[pair[1]];
+          const match = same && (seeking() == null || a[pair[0]] === seeking()),
             old = pair;
           if (match) seen.push(...pair);
           pair = [];
@@ -577,9 +656,13 @@ const games = [
             hit(old[0]);
             burst($(".board").children[old[1]]);
           } else {
-            mistakes++;
-            updateHint();
-            fx("paper");
+            if (same)
+              hint("这是一对，记好位置。现在先找" + partners[seeking()] + "。");
+            else {
+              mistakes++;
+              updateHint();
+              fx("paper");
+            }
             old.forEach((i) =>
               motion($(".board").children[i], [
                 { transform: "rotateY(-85deg)" },
@@ -588,7 +671,7 @@ const games = [
             );
           }
           if (seen.length == a.length) win("全部配对成功！");
-        }, 700);
+        }, p?.delay ?? 700);
     };
     draw();
   },
@@ -599,31 +682,52 @@ const games = [
         : shuffle(range(n * n)).slice(0, [2, 3, 5, 7][l]),
       picked = state.picked || [],
       show = !state.started;
+    let flashing = -1;
     function draw() {
       helper = null;
       if (!show) {
         saveRun({ started: true, picked });
         const next = s.find((i) => !picked.includes(i));
-        registerHelp(next, "还记得这里吗？先点亮这一颗。", () => ring(next));
+        registerHelp(
+          next,
+          p?.sequence
+            ? "接下来点亮框里的第 " + (picked.length + 1) + " 颗。"
+            : "还记得这里吗？先点亮这一颗。",
+          () => ring(next),
+        );
       }
       updateHint();
+      const lit = (i) =>
+        show
+          ? p?.sequence
+            ? i === flashing
+            : s.includes(i)
+          : picked.includes(i);
       info(
-        show ? "记住星星的位置" : "已找到 " + picked.length + " / " + s.length,
+        show
+          ? p?.sequence
+            ? "记顺序 · " + (s.indexOf(flashing) + 1) + " / " + s.length
+            : "记住星星的位置"
+          : (p?.sequence ? "按顺序点 · " : "已找到 ") +
+              picked.length +
+              " / " +
+              s.length,
       );
       grid(
         n,
-        range(n * n).map((i) =>
-          (show && s.includes(i)) || picked.includes(i) ? "★" : "",
-        ),
-        (i) => (show && s.includes(i) ? "on" : picked.includes(i) ? "ok" : ""),
+        range(n * n).map((i) => (lit(i) ? "★" : "")),
+        (i) => (lit(i) ? (show ? "on" : "ok") : ""),
       );
     }
-    function reveal() {
+    function reveal(k = 0) {
       show = true;
+      flashing = s[k];
       draw();
       later(
         () => {
+          if (p?.sequence && k + 1 < s.length) return reveal(k + 1);
           show = false;
+          $("#hint").textContent = "";
           draw();
         },
         p?.duration ?? [3500, 3000, 2800, 2400][l],
@@ -631,12 +735,23 @@ const games = [
     }
     tap = (i) => {
       if (show || picked.includes(i)) return;
-      if (!s.includes(i)) return hint("换一格试试");
+      if (p?.sequence ? i !== s[picked.length] : !s.includes(i)) {
+        if (!p?.graded) return hint("换一格试试");
+        hint(
+          "再看一次，" + (p.sequence ? "按亮起的顺序点。" : "记住亮起的位置。"),
+        );
+        picked = [];
+        saveRun({ picked, started: false });
+        return reveal();
+      }
       picked.push(i);
       hint("");
+      if (picked.length === s.length) {
+        hit(i);
+        return win("星星全找到了！");
+      }
       draw();
       hit(i);
-      if (picked.length === s.length) win("星星全找到了！");
     };
     if (show) reveal();
     else draw();
@@ -657,24 +772,51 @@ const games = [
       );
     const targets = challenge?.targets ?? range(rounds).map(() => rand(n * n));
     let k = state.k || 0,
-      s;
+      found = state.found || [],
+      goals;
     function draw() {
-      saveRun({ k });
-      s = targets[k];
-      const r = Math.floor(s / n);
-      registerHelp(k, "集中看第 " + (r + 1) + " 行。", () =>
-        ring(...range(n).map((x) => r * n + x)),
+      saveRun({ k, found });
+      goals = [targets[k]].flat();
+      const next = goals.find((i) => !found.includes(i));
+      const r = Math.floor(next / n);
+      registerHelp(
+        p?.graded ? k + "-" + next : k,
+        "集中看第 " + (r + 1) + " 行。",
+        () =>
+          ring(
+            ...range(n)
+              .map((x) => r * n + x)
+              .filter((x) => !found.includes(x)),
+          ),
       );
-      meter(k, rounds);
-      info("第 " + (k + 1) + " / " + rounds + " 轮");
+      meter(k * goals.length + found.length, rounds * goals.length);
+      info(
+        "第 " +
+          (k + 1) +
+          " / " +
+          rounds +
+          " 轮" +
+          (goals.length > 1
+            ? " · 还差 " + (goals.length - found.length) + " 处"
+            : ""),
+      );
       grid(
         n,
-        range(n * n).map((i) => Array.from(pairList[k])[+(s == i)]),
+        range(n * n).map((i) => Array.from(pairList[k])[+goals.includes(i)]),
+        (i) => (found.includes(i) ? "spotted" : ""),
       );
     }
     tap = (i) => {
-      if (i != s) return hint("仔细看看形状");
+      if (found.includes(i)) return;
+      if (!goals.includes(i)) return hint("仔细看看形状");
       hint("");
+      found.push(i);
+      if (found.length < goals.length) {
+        draw();
+        hit(i);
+        return;
+      }
+      found = [];
       if (++k == rounds) win("好眼力！");
       else {
         draw();
@@ -704,6 +846,7 @@ const games = [
       angle = 0;
     const turns =
       state.turns ||
+      (p?.graded ? puzzleTurns(p) : null) ||
       range(7).map((j) =>
         p?.turn && j !== 3 ? (p.ch === 4 ? 3 : 1 + rand(3)) : 0,
       );
@@ -818,6 +961,7 @@ const games = [
           .join("") +
         "</div>";
       foldPaper();
+      if (p?.silhouette) $("#area>svg").classList.add("silhouette");
     }
     act = (i) => {
       fx("paper");

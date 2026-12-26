@@ -172,7 +172,7 @@ function plan(i, l) {
   }
 }
 const routes = names.map((_, i) =>
-  range(i === 2 ? SINGLE + 2 : SINGLE).map((l) => plan(i, l)),
+  range(i === 2 ? SINGLE + 2 : SINGLE).map((l) => gradedPlan(i, plan(i, l))),
 );
 const levels = routes.map((row) => row.map((p) => p.title));
 const goalRules = [
@@ -181,8 +181,13 @@ const goalRules = [
   "你执黑，连成四子，两端都要空着。",
   "你执黑，让两条线各出现一个不同的取胜点。",
 ];
-function gameRules(i, l) {
-  const p = routes[i][l];
+function courseFor(i, l, ticket) {
+  // In-flight paid tickets must keep their exact layout, puzzle and hints.
+  return ticket?.version === 2 ? plan(i, l) : routes[i][l];
+}
+function gameRules(i, l, ticket) {
+  const p = courseFor(i, l, ticket);
+  if (p.graded) return gradedRule(i, p);
   if (i === 0) return p.rule;
   if (i === 1)
     return [
@@ -200,6 +205,7 @@ function gameRules(i, l) {
   return rules[i];
 }
 function stageChess(p) {
+  if (p.layout) return Array.from(p.layout, Number);
   const { n, tier, ch, step } = p;
   for (let trial = 0; trial < 400; trial++) {
     const a = Array(n * n).fill(0),
@@ -253,6 +259,7 @@ function stageChess(p) {
   throw Error("无法生成残局 " + p.l);
 }
 function courseMath(p) {
+  if (p.graded) return arithmeticLesson(p);
   if (p.ch !== 2 && p.ch !== 5) return arithmetic(p.tier, p.count);
   const rows = [];
   while (rows.length < p.count) {
@@ -339,15 +346,29 @@ const oddPairs = [
   ],
 ];
 function oddSet(p) {
+  const style = p.style ?? p.ch;
   const set =
-    p.ch < 4
+    style < 4
       ? range(12).map((i) => [
-          "f" + p.ch + "-" + i + "a",
-          "f" + p.ch + "-" + i + "b",
+          "f" + style + "-" + i + "a",
+          "f" + style + "-" + i + "b",
         ])
-      : oddPairs[p.ch - 4].map((x) => Array.from(x));
+      : oddPairs[style - 4].map((x) => Array.from(x));
   const pairs = shuffle(set).slice(0, p.rounds);
   const targets = shuffle(range(p.n * p.n)).slice(0, p.rounds);
+  if (p.targets > 1) {
+    const size = p.n * p.n;
+    return {
+      pairs,
+      targets: targets.map((first) => [
+        first,
+        ...shuffle(range(size).filter((j) => j !== first)).slice(
+          0,
+          p.targets - 1,
+        ),
+      ]),
+    };
+  }
   return { pairs, targets };
 }
 function starLocations(p) {
@@ -370,7 +391,7 @@ function tangramLayout(p) {
   };
 }
 function activeRules(i, l) {
-  if (run?.version) return gameRules(i, l);
+  if (run?.version) return gameRules(i, l, run);
   const old = oldSlots.indexOf(l);
   if (i === 2 && old < 4) return goalRules[old];
   if (i === 0 && old === 3) return "从 25 倒数到 1。";

@@ -862,3 +862,47 @@
     padding: 7px 12px;
   }
 }
+/* Progression mechanics retain the same play area and input targets. */
+.nextSkill {
+  color: #314571;
+  background: #ecf7ff;
+  border-radius: 14px;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.nextSkill b {
+  color: #5340b7;
+  margin-right: 0.6em;
+}
+.stage[data-game="8"] .board button.spotted {
+  opacity: 0.55;
+  pointer-events: none;
+  outline: 3px solid #09734d;
+  outline-offset: -3px;
+}
+.stage[data-game="8"] .board button.spotted:after {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: white;
+  background: #00522f;
+  border-radius: 50%;
+  padding: 2px 4px;
+  font-size: 14px;
+}
+.stage[data-game="9"] #area > svg.silhouette path[fill="#dddff6"]:not(.marked) {
+  stroke: #886345;
+  fill: #886345;
+  filter: none;
+}
+.stage[data-game="4"] #area h1.longSum {
+  font-size: clamp(17px, 4.75vw, 29px);
+  padding-inline: 16px;
+}
+.stage[data-game="3"] .board button:enabled:not(.on):hover {
+  outline: 2px solid #fff2af;
+}

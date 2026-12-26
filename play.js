@@ -116,7 +116,7 @@ function scene(i, l) {
  <div class="hud"><button onclick="home()">${icon("back")}大厅</button>
  <button class="hudCoins" onclick="wallet()">${medal}${stars.balance}</button>${action("help", "玩法说明", "explain()")}${action("sound", "音效开关", "soundToggle()")}${action("reset", "重试本局，不扣分", "resetRun()")}</div>
  <div class="layout"><div class="intro"><small>✦　${zone}　✦</small><h1>${names[i]}</h1><p>${activeRules(i, l)}</p></div>
- <div class="play"><div class="switch"><span class="stageTitle">${soloStage(l) ? "第 " + (l + 1) + " 关 · " : ""}${run.version ? levels[i][l] : "旧版续局"}</span><button class="clue" onclick="requestHint()">提示</button></div>
+ <div class="play"><div class="switch"><span class="stageTitle">${soloStage(l) ? "第 " + (l + 1) + " 关 · " : ""}${run.version ? courseFor(i, l, run).title : "旧版续局"}</span><button class="clue" onclick="requestHint()">提示</button></div>
  <div class="readout"><span class="status" aria-live="polite"></span><div class="gauge"></div></div>
  <div id="area"></div><div id="actions"></div><div id="hint" role="status"></div></div></div></section>`;
   $(".sound").setAttribute("aria-pressed", String(!data.silent));
@@ -132,7 +132,7 @@ function explain() {
       [
         "按行扫一遍，顺便记住下一个数的位置。",
         "把 24 拆成 4 × 6 或 3 × 8 试试。",
-        "单人残局每道只走一步。双人局黑棋先行，红点标记最后一步。",
+        "先看双方能否连五。连续进攻时白棋自动应手，红点标出它的落子。",
         "先看只差一个数的行或列。",
         "先估算范围，就能排除一些选项。",
         "先排好第一行。亮色方块可以滑动。",

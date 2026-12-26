@@ -251,7 +251,7 @@ function cardProgress(i) {
 function recommend(i) {
   const l = currentStage(i);
   modal(`<div class="recommendation" style="--sky:${bg[i]}">${art(i)}
-    <h2>${names[i]}</h2><p>${stars.tickets[keyOf(i, l)] && !stars.tickets[keyOf(i, l)].version ? "从上次停下的地方继续。" : gameRules(i, l)}</p>
+    <h2>${names[i]}</h2><p>${stars.tickets[keyOf(i, l)] && !stars.tickets[keyOf(i, l)].version ? "从上次停下的地方继续。" : gameRules(i, l, stars.tickets[keyOf(i, l)])}</p>
     ${btn("返回", "dlg.close()")}
     ${btn(cardProgress(i), startAction(i), "primary")}</div>`);
 }
@@ -273,6 +273,15 @@ function continueButton(i, l) {
     "primary forward",
   );
 }
+function nextSkill(i, l) {
+  if (l >= SINGLE - 1) return "";
+  const existing = stars.tickets[keyOf(i, l + 1)];
+  if (existing && existing.version !== 3) return "";
+  const change = newSkills[i][l + 2];
+  return change
+    ? '<div class="nextSkill"><b>下一关</b>' + change + "</div>"
+    : "";
+}
 function begin(i, l, expected) {
   if (!Number.isInteger(i) || !Number.isInteger(l) || !levels[i]?.[l] || busy)
     return;
@@ -289,7 +298,7 @@ function begin(i, l, expected) {
       record(w, -prices.start, "开局 · " + gameLabel(i, l));
       return (w.tickets[key] = {
         serial: ++w.serial,
-        version: 2,
+        version: 3,
         seed: seeds[i][l] ?? 0,
         tips: [],
       });
@@ -383,6 +392,7 @@ function finish(s) {
           "　余额 " +
           stars.balance +
           "</p>" +
+          nextSkill(i, l) +
           btn("回大厅", "home()") +
           continueButton(i, l),
       );

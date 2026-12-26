@@ -98,7 +98,7 @@ const { chromium } = require("playwright"),
         );
       }
       const digit = await page.evaluate(() =>
-        Number(helper.text.match(/只剩 (\d+)/)[1]),
+        Number(helper.text.match(/(?:只剩|填) (\d+)/)[1]),
       );
       await page
         .locator("#actions button")

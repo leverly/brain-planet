@@ -156,9 +156,10 @@ const assert = require("node:assert/strict");
                 break;
               }
               case 2:
-                if (l < SINGLE)
+                if (l < SINGLE) {
+                  helper.mark();
                   tap(cells().findIndex((x) => x.classList.contains("marked")));
-                else {
+                } else {
                   const n = l === SINGLE ? 9 : 13;
                   [0, n, 1, n + 1, 2, n + 2, 3, n + 3, 4].forEach((x) =>
                     tap(x),
@@ -167,16 +168,16 @@ const assert = require("node:assert/strict");
                 break;
               case 3: {
                 helper.mark();
-                const v = Number(helper.text.match(/只剩 (\d+)/)[1]);
+                const v = Number(helper.text.match(/(?:只剩|填) (\d+)/)[1]);
                 act(v - 1);
                 break;
               }
               case 4: {
                 const q = $("#area h1")
                   .textContent.split(" =")[0]
-                  .replace("×", "*")
-                  .replace("−", "-")
-                  .replace("÷", "/");
+                  .replaceAll("×", "*")
+                  .replaceAll("−", "-")
+                  .replaceAll("÷", "/");
                 tap(index(eval(q)));
                 break;
               }
@@ -199,7 +200,10 @@ const assert = require("node:assert/strict");
                 );
                 tap(
                   txt.findIndex(
-                    (v, k) => txt.lastIndexOf(v) === txt.indexOf(v),
+                    (v, k) =>
+                      txt.filter((x) => x === v).length ===
+                        routes[i][l].targets &&
+                      !cells()[k].classList.contains("spotted"),
                   ),
                 );
                 break;
@@ -251,6 +255,10 @@ const assert = require("node:assert/strict");
           err(
             currentStage(i) === (l < SINGLE ? (l + 1) % SINGLE : 0),
             "next stage",
+          );
+          err(
+            !!dlg.querySelector(".nextSkill") === !!newSkills[i][l + 2],
+            "skill preview",
           );
           if (l >= SINGLE - 1) {
             if (l === SINGLE - 1)
@@ -407,9 +415,87 @@ const assert = require("node:assert/strict");
     await legacy.click(".forward");
     await legacy.waitForFunction(() => level === 10 && !busy);
     assert.equal(await legacy.evaluate(() => stars.balance), 76);
+    // A pre-upgrade puzzle was already paid for and partially solved on 4x4.
+    const paid = await legacy.evaluate(() => {
+      home();
+      const w = loadStars(),
+        l = 16;
+      w.next[3] = l;
+      const serial = ++w.serial;
+      puzzleSeed = seeds[3][l];
+      w.tickets[keyOf(3, l)] = {
+        serial,
+        version: 2,
+        seed: puzzleSeed,
+        tips: [],
+      };
+      const p = plan(3, l),
+        { a, sol, blank } = sudoku(p.tier, p);
+      a[blank[0]] = sol[blank[0]];
+      localStorage.setItem(
+        "brainRun-" + serial,
+        JSON.stringify({ a, s: blank[1] }),
+      );
+      localStorage.setItem(walletKey, JSON.stringify(w));
+      home();
+      return w.balance;
+    });
+    await legacy.locator(".card").nth(3).click();
+    await legacy.waitForSelector(".board");
+    assert.deepEqual(
+      await legacy.evaluate(() => [
+        stars.balance,
+        run.version,
+        $(".board").children.length,
+        document.querySelectorAll(".board .ok").length,
+      ]),
+      [paid, 2, 16, 1],
+    );
+    await legacy.evaluate(() => {
+      for (let j = 0; !ended && j < 16; j++) {
+        helper.mark();
+        act(Number(helper.text.match(/只剩 (\d+)/)[1]) - 1);
+      }
+    });
+    await legacy.click(".forward");
+    await legacy.waitForFunction(() => level === 17 && !busy);
+    assert.deepEqual(
+      await legacy.evaluate(() => [
+        stars.balance,
+        run.version,
+        $(".board").children.length,
+      ]),
+      [paid + 6 - 3, 3, 36],
+    );
+    // A bad guess must restart the same sequence, even if it was another lit tile.
+    const replay = await legacy.evaluate(async () => {
+      home();
+      const w = loadStars();
+      w.next[7] = 30;
+      localStorage.setItem(walletKey, JSON.stringify(w));
+      home();
+      later = (fn) => fn();
+      document.querySelectorAll(".card")[7].click();
+      while (busy) await new Promise((r) => setTimeout(r, 2));
+      const snapshot = () => JSON.parse(localStorage.getItem(snap())).picked;
+      const before = stars.balance;
+      puzzleSeed = run.seed;
+      const [first, , third] = starLocations(routes[7][30]);
+      tap(first);
+      const count = snapshot().length;
+      tap(third);
+      return [
+        count,
+        snapshot().length,
+        Number(helper.key) === first,
+        ended,
+        stars.balance - before,
+      ];
+    });
+    assert.deepEqual(replay, [1, 0, true, false, 0]);
     await legacy.close();
     console.log(
-      "previous unfinished ticket, previous dual history, 10 to 11 transition passed",
+      "legacy histories, paid 4×4 to new 6×6, milestone previews and wrong-order replay passed",
     );
     assert.deepEqual(problems, []);
     console.log("4 widths and browser console passed");

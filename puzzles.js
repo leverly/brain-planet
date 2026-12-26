@@ -162,10 +162,11 @@ function bestStone(a, n, player) {
   });
   return index;
 }
-function sudoku(l,course) {
-  const n = course?.n??(l < 2 ? 4 : 6),
+function sudoku(l, course) {
+  if (course?.puzzle) return sudokuLesson(course);
+  const n = course?.n ?? (l < 2 ? 4 : 6),
     m = n / 2,
-    total = course?.count??[4, 8, 12, 19][l];
+    total = course?.count ?? [4, 8, 12, 19][l];
   const rows = shuffle(range(m)).flatMap((j) => shuffle([j * 2, j * 2 + 1]));
   const cols = shuffle([0, 1]).flatMap((j) =>
     shuffle(range(m)).map((k) => k + m * j),
@@ -198,7 +199,7 @@ function sudoku(l,course) {
       ? [2, 9, 14, 12, 5, 7, 0, 1]
       : [
           12, 22, 19, 5, 32, 28, 1, 17, 35, 7, 25, 23, 10, 21, 34, 24, 26, 11,
-          27,33,
+          27, 33,
         ];
   const a = sol.slice(),
     blank = [];
@@ -209,7 +210,7 @@ function sudoku(l,course) {
   }
   return { sol, a, blank, n, peer };
 }
-function arithmetic(l,count=5) {
+function arithmetic(l, count = 5) {
   const rows = [];
   while (rows.length < count) {
     const x = 2 + rand(8),
@@ -271,9 +272,9 @@ function adjacent(i, n) {
 const distance = (i, j, n) =>
   Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n));
 const targetBoard = (n) => range(n * n).map((i) => (i + 1) % (n * n));
-function slideBoard(l,course) {
-  const n = course?.n??(l === 3 ? 4 : 3),
-    total = course?.count??[3, 8, 14, 18][l],
+function slideBoard(l, course) {
+  const n = course?.n ?? (l === 3 ? 4 : 3),
+    total = course?.count ?? [3, 8, 14, 18][l],
     a = targetBoard(n),
     path = [];
   // Each move increases the Manhattan lower bound by 1. Reversal attains it.
