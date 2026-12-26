@@ -1,0 +1,864 @@
+/* The far landscape extends behind the puzzle. The original mascot occupies
+   the near edge, with its horizon feathered into the matching landscape. */
+.stage {
+  background: var(--ink);
+  --scene-shade: #1214335c;
+  --letter: #0d2140;
+}
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+.stage::before {
+  background: var(--strip) right var(--row) / max(192%, 388svh) 505% no-repeat;
+}
+.stage::after {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 62% 70% at 25% 66%, #08112a8c, transparent 72%),
+    linear-gradient(#06183152, var(--scene-shade) 50%, #030a1826);
+}
+.stage[data-game="3"] {
+  --letter: #00385c;
+  --scene-shade: #03365150;
+}
+.stage[data-game="3"]::before {
+  background: url("reef.png") center/100% 100% no-repeat;
+}
+.stage[data-game="3"]::after {
+  background:
+    radial-gradient(ellipse 48% 33% at 26% 60%, #004160a3, transparent),
+    linear-gradient(#00335359, transparent 40%);
+}
+.stage .land {
+  mask-image:
+    linear-gradient(#000 55%, transparent 99%),
+    linear-gradient(90deg, #000 20%, #000b 35%, transparent 56%);
+  mask-composite: intersect;
+}
+.stage .intro small {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  color: #ffe8a0;
+  text-shadow:
+    0 1px 3px var(--letter),
+    0 2px 8px #19152b;
+}
+.stage .intro h1 {
+  -webkit-text-stroke: 5px var(--letter);
+  text-shadow:
+    0 4px var(--letter),
+    0 6px 13px #0c1d4077;
+}
+.stage .intro p,
+.stage .play .readout {
+  color: #fffdf3;
+  text-shadow:
+    0 1px 2px var(--letter),
+    0 1px 5px var(--letter),
+    0 2px 12px #081a3a;
+}
+.stage .intro p {
+  font-weight: 650;
+}
+.stage .play .switch {
+  background: #10223fdf;
+  border: 1px solid #ffedbeaa;
+  box-shadow: 0 4px 14px #130e2b42;
+  padding: 4px;
+}
+.stage .stageTitle {
+  color: #fff5d4;
+  letter-spacing: 0.02em;
+}
+.stage .play .switch .clue {
+  color: #633712;
+  background: #ffdb73;
+  box-shadow: inset 0 0 0 2px #ffedaa;
+}
+.stage .play .clue.nudge {
+  outline: 2px solid #fff5ce;
+}
+.stage .readout {
+  margin: 12px auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.stage .play .gauge.visible {
+  width: clamp(80px, 11vw, 148px);
+  height: 9px;
+  background: #0b1e43ac;
+  border: 1px solid #fff6d8dd;
+  margin: 0;
+}
+.stage .gauge.visible:before {
+  background: #ffda64;
+}
+.stage .gauge:has(span) span {
+  width: 38px;
+  height: 28px;
+  top: 50%;
+  background: var(--art-plane);
+  translate: -24% -56%;
+  rotate: -7deg;
+}
+.stage #hint:empty {
+  display: none;
+}
+.stage #hint:not(:empty) {
+  color: white;
+  background: #0a1736ed;
+  border-radius: 18px;
+  padding: 9px 14px;
+  box-shadow: 0 4px 16px #090f323d;
+}
+.stage[data-game="3"] .dust i {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 20%, #fff 5%, transparent 22%);
+  border: 1px solid #ffffffb3;
+  box-shadow: inset 1px -2px 2px #81efff9c;
+  animation-name: bubbles;
+  animation-duration: 8s;
+}
+.stage[data-game="3"] .dust i:nth-child(even) {
+  width: 6px;
+  height: 6px;
+}
+@keyframes bubbles {
+  from {
+    translate: 0 60px;
+    opacity: 0;
+  }
+  50% {
+    translate: 9px 0;
+    opacity: 0.9;
+  }
+  to {
+    translate: -3px -60px;
+    opacity: 0;
+  }
+}
+.stage .play {
+  --span: min(47vw, 58svh, 530px);
+}
+.stage[data-game="3"] .play {
+  --span: min(47vw, 57svh, 525px);
+}
+@media (min-width: 761px) {
+  .stage .hud {
+    padding-block: 16px;
+  }
+  .stage .layout {
+    min-height: calc(100svh - 92px);
+    padding-bottom: 30px;
+  }
+  .stage .intro {
+    margin-top: calc(var(--height) * 0.8 - 78px);
+  }
+  .stage .play {
+    width: 100%;
+  }
+  .stage #hint:not(:empty) {
+    position: fixed;
+    left: 4vw;
+    bottom: 4vh;
+    width: min(40vw, 520px);
+    margin: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+}
+@media (max-width: 760px) {
+  .stage .layout {
+    width: 98%;
+  }
+  .stage {
+    --height: clamp(168px, 23.5svh, 230px);
+  }
+  .stage::before {
+    top: calc(var(--height) * 0.58);
+    background: url("storylands.png") var(--vista) / 306% 304% no-repeat;
+  }
+  .stage::after {
+    background: linear-gradient(
+      transparent 9%,
+      #071639aa 28%,
+      #0d1934a6 35%,
+      #0d183a50 57%,
+      #0d173720
+    );
+  }
+  .stage[data-game="3"]::before {
+    background-size: 136% 100%;
+    background-position: 55% bottom;
+  }
+  .stage[data-game="3"]::after {
+    background: linear-gradient(
+      transparent 9%,
+      #004e70a6 24%,
+      #06567369 39%,
+      transparent 64%
+    );
+  }
+  .stage .land {
+    mask-image: linear-gradient(#000 58%, transparent 98%);
+  }
+  .stage .intro h1 {
+    -webkit-text-stroke: 3px var(--letter);
+  }
+  .stage .intro p {
+    margin-top: calc(var(--height) * 0.58 - 68px);
+    margin-bottom: 9px;
+  }
+  .stage .play,
+  .stage[data-game="3"] .play {
+    --span: min(98vw, 49svh, 490px);
+  }
+  .stage .readout {
+    margin: 10px auto 6px;
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .stage {
+    --height: clamp(142px, 23svh, 166px);
+  }
+  .stage .intro {
+    padding-top: 10px;
+  }
+  .stage .intro p {
+    margin-top: calc(var(--height) - 134px);
+    margin-bottom: 6px;
+  }
+  .stage .play,
+  .stage[data-game="3"] .play {
+    --span: min(97vw, 47svh);
+  }
+  .stage .readout {
+    margin: 6px auto 4px;
+  }
+  .stage .stageTitle {
+    font-size: 13px;
+  }
+  .stage .play .switch .clue {
+    padding: 8px 10px;
+  }
+}
+/* Each decorative rim belongs to the board, not the interactive grid.
+   Keep the cells live for touch, keyboard, hint highlights and animations. */
+.stage[data-game] .board:not(.chess) {
+  width: var(--span);
+  position: relative;
+  padding: calc(var(--span) * 0.119);
+  background: var(--frame);
+  gap: calc(var(--span) * 0.011);
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  filter: drop-shadow(0 8px 8px #11142a59);
+}
+.stage[data-game] .board:not(.chess) button {
+  border: none;
+  padding: 0;
+  background: var(--tile, transparent);
+  box-shadow: none;
+  border-radius: 7%;
+  color: var(--numeral, #fff);
+  text-shadow: var(--type-shade, 0 1px 1px #19142b75);
+  line-height: 1;
+  font-size: calc(var(--span) * 0.087);
+  min-height: 0;
+}
+.stage[data-game] .board:not(.chess)[data-cols="3"] button {
+  font-size: calc(var(--span) * 0.11);
+}
+.stage[data-game] .board:not(.chess)[data-cols="5"] button {
+  font-size: calc(var(--span) * 0.068);
+}
+.stage[data-game] .board:not(.chess)[data-cols="6"] button {
+  font-size: calc(var(--span) * 0.056);
+}
+.stage[data-game] .board:not(.chess) button.marked {
+  outline: 3px dashed #fff7bd;
+  outline-offset: -3px;
+  filter: drop-shadow(0 0 6px #ffbd10) brightness(1.18);
+  z-index: 2;
+}
+.stage[data-game] .board:not(.chess) button:focus-visible,
+.stage #actions button:focus-visible {
+  outline: 3px solid #ffac26;
+  outline-offset: 1px;
+}
+/* Coral bay. Cold and warm inlays alternate by box. Empty sockets keep
+   a carved shell silhouette, so color is not the only visual cue. */
+.stage[data-game="3"] {
+  --frame: var(--art-coral);
+  --tile: var(--art-nacre);
+  --numeral: #0b3d56;
+  --type-shade: 0 1px 0 #fffc;
+}
+.stage[data-game="3"] .board:not(.chess) {
+  padding: calc(var(--span) * 0.135) calc(var(--span) * 0.13);
+  gap: calc(var(--span) * 0.005);
+}
+.stage[data-game="3"] .board button {
+  aspect-ratio: auto;
+  min-width: 0;
+}
+.stage[data-game="3"] .board button.mint {
+  --tile: var(--art-aqua);
+}
+.stage[data-game="3"] .board button:enabled:not(.on) {
+  --tile: #0d5556;
+  border: 1px solid #79e3cf7a;
+  box-shadow: inset 0 3px 6px #032740ad;
+}
+.stage[data-game="3"] .board button:enabled:not(.on):before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  opacity: 0.53;
+  background: var(--art-scallop);
+  filter: sepia(0.9) hue-rotate(122deg) saturate(0.68);
+}
+.stage[data-game="3"] .board button.on {
+  --tile: var(--art-amber);
+  z-index: 1;
+  outline: 2px solid #fff3a2;
+  outline-offset: -2px;
+  animation: pearlLight 2s ease-in-out infinite alternate;
+}
+.stage[data-game="3"] .board button.on:after {
+  color: #693210;
+  text-shadow: 0 1px #fff3ac;
+}
+.stage[data-game="3"] .board button.ok {
+  --tile: var(--art-ice);
+  --numeral: #184799;
+  background-color: transparent;
+}
+.stage[data-game="3"] .board:not(.chess) button.marked {
+  outline: 3px dashed #71301b;
+  outline-offset: -4px;
+}
+.stage[data-game="3"] #actions {
+  margin-top: 8px;
+  gap: clamp(3px, 1.1vw, 12px);
+  flex-wrap: nowrap;
+}
+.stage[data-game="3"] #actions button,
+.pearlDrop {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 14.4vw, 64px);
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  color: #094261;
+  background: var(--art-pearl);
+  font:
+    bold clamp(20px, 6.6vw, 30px) "Arial Rounded MT Bold",
+    Arial,
+    sans-serif;
+  box-shadow: none;
+  border-radius: 50%;
+  text-shadow: 0 1px white;
+  filter: drop-shadow(0 4px 3px #0f394978);
+}
+.pearlDrop {
+  position: fixed;
+  z-index: 6;
+  pointer-events: none;
+}
+@keyframes pearlLight {
+  from {
+    filter: drop-shadow(0 0 2px #fef98f);
+  }
+  to {
+    filter: drop-shadow(0 0 7px #ffc643) brightness(1.12);
+  }
+}
+
+.stage[data-game="3"] .board:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art-coral);
+  mask:
+    radial-gradient(ellipse 11% 10% at 11% 10%, black 47%, transparent 94%),
+    radial-gradient(ellipse 8% 9% at 88% 12%, black 46%, transparent 95%),
+    radial-gradient(ellipse 9% 8% at 86% 90%, black 42%, transparent 97%);
+  pointer-events: none;
+}
+.stage[data-game="3"] .board button.on:after {
+  content: "?";
+}
+.stage[data-game="3"] .board:not(.chess)[data-cols="6"] button {
+  font-size: clamp(17px, calc(var(--span) * 0.057), 32px);
+}
+
+/* Star charts */
+.stage[data-game="0"] {
+  --frame: var(--art-astro);
+  --tile: var(--art-galaxy);
+  --numeral: #fff9d9;
+}
+.stage[data-game="0"] .board:not(.chess) {
+  padding: calc(var(--span) * 0.138) calc(var(--span) * 0.118);
+  gap: calc(var(--span) * 0.009);
+  aspect-ratio: 1;
+}
+.stage[data-game="0"] .board:not(.chess) button {
+  aspect-ratio: auto;
+}
+.stage[data-game="0"] .firstTile {
+  --tile: var(--art-nova);
+  filter: drop-shadow(0 0 6px #fab663);
+}
+.stage[data-game="0"] .ok {
+  --tile: var(--art-aqua);
+  --numeral: #02565b;
+  --type-shade: 0 1px 1px #fffb;
+}
+.stage[data-game="0"] .ok:before {
+  content: "✓";
+  position: absolute;
+  bottom: 4%;
+  right: 6%;
+  font-size: 0.38em;
+}
+/* The same art travels with a card when values are combined. */
+.stage[data-game="1"] .board:not(.chess) {
+  display: flex;
+  justify-content: center;
+  padding: 36px 3px 26px;
+  margin-inline: auto;
+  gap: clamp(5px, 1vw, 14px);
+  background: none;
+  width: min(98%, 550px);
+}
+.stage[data-game="1"] .board:not(.chess) button,
+.stage .ghostCard {
+  --tile: var(--art-sun);
+  --numeral: #9d2d29;
+  --type-shade: 0 1px #fff;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 23%;
+  max-width: 128px;
+  aspect-ratio: 0.66;
+  rotate: -6deg;
+  box-shadow: none;
+  padding: 0;
+  background: var(--tile);
+  border-radius: 9%;
+  font:
+    bold clamp(27px, 3.1vw, 42px) "Arial Rounded MT Bold",
+    Arial,
+    sans-serif;
+  text-shadow: var(--type-shade);
+  color: var(--numeral);
+  transition:
+    translate 0.2s,
+    rotate 0.2s;
+  container-type: inline-size;
+}
+.stage[data-game="1"] .board:not(.chess) button:nth-child(2) {
+  --tile: var(--art-moon);
+  --numeral: #5c3399;
+  rotate: -2deg;
+  top: -11px;
+}
+.stage[data-game="1"] .board:not(.chess) button:nth-child(3) {
+  --tile: var(--art-vine);
+  --numeral: #17624b;
+  rotate: 2deg;
+  top: -11px;
+}
+.stage[data-game="1"] .board:not(.chess) button:nth-child(4) {
+  --tile: var(--art-sky);
+  --numeral: #145396;
+  rotate: 6deg;
+}
+.stage[data-game="1"] .board:not(.chess) button.on {
+  outline: 3px solid #ffe677;
+  filter: drop-shadow(0 0 11px #ffd140);
+  rotate: 0deg;
+  translate: 0 -13px;
+}
+.stage .disc {
+  font-size: 40cqi;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stage .decimal .disc {
+  font-size: 19cqi;
+}
+.stage[data-game="1"] #actions {
+  width: min(94%, 338px);
+  max-width: none;
+  gap: 12px 6px;
+}
+.stage[data-game="1"] #actions button:nth-child(-n + 4) {
+  aspect-ratio: 1;
+  width: 21%;
+  background: var(--art-pearl);
+  color: #412254;
+  font-size: 32px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px #26103570);
+}
+.stage[data-game="1"] #actions button.selected {
+  background: var(--art-honey);
+  outline: 3px solid #fff7b0;
+  translate: 0 -5px;
+}
+.stage[data-game="1"] #actions button:nth-child(5),
+.stage[data-game="9"] #actions button {
+  color: #fff6cd;
+  background: #211841eb;
+  border: 1px solid #ffd787;
+  box-shadow: 0 3px 7px #17102666;
+  border-radius: 28px;
+  padding: 10px 25px;
+}
+.stage[data-game="1"]
+  .board:not(.chess):has(button:nth-child(3):last-child)
+  button {
+  width: 27%;
+}
+.stage[data-game="1"] .board:not(.chess):not(:has(button:nth-child(3))) button {
+  width: 31%;
+}
+/* Bamboo garden */
+.stage .board.chess {
+  width: calc(var(--span) * 0.96);
+  background: #eec07e url("bamboo.png") center / 100% 100% no-repeat;
+  padding: calc(var(--span) * 0.053);
+  border-radius: 2%;
+  gap: 0;
+  box-shadow:
+    0 6px #7a3e22,
+    0 14px 25px #14091969;
+}
+.stage .chess i {
+  box-shadow:
+    inset -2px -3px 3px #110f2b52,
+    0 3px 3px #44201566;
+}
+.stage .chess i:before {
+  background: radial-gradient(ellipse at 35% 22%, #fff9, transparent 36%);
+}
+.stage[data-game="2"] #actions button {
+  background: var(--art-paper);
+  border-radius: 6px;
+  color: #542c13;
+  box-shadow: none;
+}
+/* Pilot instruments */
+.stage[data-game="4"] {
+  --frame: var(--art-cockpit);
+  --tile: var(--art-pearl);
+  --numeral: #4c2c20;
+  --type-shade: 0 1px #fff9;
+}
+.stage[data-game="4"] .board:not(.chess) {
+  --span: min(46vw, 43svh, 408px);
+  max-width: none;
+  padding: calc(var(--span) * 0.134) calc(var(--span) * 0.15);
+  gap: calc(var(--span) * 0.028);
+}
+.stage[data-game="4"] .board:not(.chess) button {
+  border-radius: 50%;
+  font-size: calc(var(--span) * 0.117);
+  filter: drop-shadow(0 3px 3px #160a0a70);
+}
+.stage[data-game="4"] .board button:nth-child(2),
+.stage[data-game="4"] .board button:nth-child(3) {
+  --tile: var(--art-ice);
+  --numeral: #112c46;
+}
+.stage[data-game="4"] #area h1 {
+  background: var(--art-paper);
+  margin: 14px auto 10px;
+  max-width: 98%;
+  width: max-content;
+  padding: 14px 30px;
+  color: #4b2510;
+  font-size: clamp(23px, 6vw, 36px);
+  filter: drop-shadow(0 5px 6px #1b093746);
+}
+/* Sunken stone puzzle */
+.stage[data-game="5"] {
+  --frame: var(--art-ruins);
+  --tile: var(--art-stone);
+  --numeral: #542612;
+  --type-shade: 0 1px #fff4b7;
+}
+.stage[data-game="5"] .board:not(.chess) {
+  gap: calc(var(--span) * 0.008);
+  padding: calc(var(--span) * 0.126);
+}
+.stage[data-game="5"] button.fixed {
+  --tile: transparent;
+  cursor: default;
+}
+.stage[data-game="5"] .board button.on {
+  filter: brightness(1.1);
+  outline: 2px solid #fff9d3;
+  outline-offset: -2px;
+}
+.stage[data-game="5"] .board button:not(.on, .fixed) {
+  filter: brightness(0.85);
+}
+/* Orchard picnic */
+.stage[data-game="6"] {
+  --frame: var(--art-basket);
+  --tile: var(--art-berry);
+}
+.stage[data-game="6"] .board:not(.chess) {
+  max-width: none;
+  padding: calc(var(--span) * 0.13) calc(var(--span) * 0.12);
+  gap: calc(var(--span) * 0.013);
+}
+.stage[data-game="6"] .board button {
+  filter: drop-shadow(0 2px 1px #73432375);
+}
+.stage[data-game="6"] .board:not(.chess) button:is(.on, .ok) {
+  --tile: var(--art-nacre);
+  padding: 4%;
+}
+.stage[data-game="6"] .board:not(.chess) button.marked {
+  outline-color: #ffff98;
+  filter: drop-shadow(0 0 6px #7a2e01) brightness(1.23);
+}
+/* Firefly glade */
+.stage[data-game="7"] {
+  --frame: var(--art-glade);
+  --tile: var(--art-magic);
+}
+.stage[data-game="7"] .board:not(.chess) {
+  padding: calc(var(--span) * 0.123);
+  gap: calc(var(--span) * 0.009);
+}
+.stage[data-game="7"] .board button {
+  outline: 1px solid #c8afff73;
+  outline-offset: -1px;
+}
+.stage[data-game="7"] .board button.on {
+  --tile: var(--art-amber);
+  filter: drop-shadow(0 0 11px #ffc342);
+}
+.stage[data-game="7"] .board button.ok {
+  --tile: var(--art-aqua);
+}
+.starlight {
+  position: absolute;
+  inset: 8%;
+  background: var(--art-wishing);
+  filter: drop-shadow(0 1px 2px #6134139c);
+  animation: shine 0.42s ease-out;
+}
+/* Naturalist's specimen sheet */
+.stage[data-game="8"] {
+  --frame: var(--art-field);
+  --numeral: #302140;
+  --type-shade: none;
+}
+.stage[data-game="8"] .board:not(.chess) {
+  gap: calc(var(--span) * 0.006);
+  padding: calc(var(--span) * 0.14) calc(var(--span) * 0.134);
+}
+.stage[data-game="8"] .board:not(.chess) button:not(:has(svg)) {
+  border: 1px solid #8d592641;
+  background: #fff3ccf2;
+}
+.stage[data-game="8"] .board:not(.chess) button.marked {
+  outline-color: #8a3e14;
+}
+.stage[data-game="8"] .readout:before {
+  content: "";
+  width: 24px;
+  height: 32px;
+  background: var(--art-glass);
+  margin-right: -8px;
+}
+/* Tangram nautical chart. Keep paths (and their pointer geometry) live. */
+.stage[data-game="9"] #area > svg,
+.stage[data-game="9"]:has(#actions button) #area > svg {
+  --edge: min(45vw, 47svh, 434px);
+  width: var(--edge);
+  aspect-ratio: 1;
+  background: var(--art-voyage);
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: calc(var(--edge) * 0.113);
+  filter: drop-shadow(0 8px 10px #131a3557);
+}
+.stage[data-game="9"] #area > svg path {
+  stroke: #fff5d5;
+  filter: drop-shadow(0.016px 0.03px 0.02px #3a251850);
+}
+.stage[data-game="9"] #area > svg path[fill="#dddff6"] {
+  fill: #7b562f69;
+  stroke: #fff2c6;
+}
+.stage[data-game="9"] #area > svg path.marked {
+  fill: #ffcb42;
+  stroke: #9e4000;
+}
+.stage[data-game="9"] #area .tools {
+  margin-top: 12px;
+  gap: clamp(3px, 0.86vw, 9px);
+}
+.stage[data-game="9"] #area .tools button {
+  background: var(--art-nacre);
+  border-radius: 9%;
+  box-shadow: 0 2px 5px #14386758;
+  width: min(5.6vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.stage[data-game="9"] #area .tools button.on {
+  background: var(--art-amber);
+  outline: 3px solid #fff3bd;
+}
+.stage[data-game="9"] #area .tools button:disabled {
+  opacity: 0.45 !important;
+}
+.stage[data-game="9"] #actions {
+  margin-top: 14px;
+}
+.stage[data-game="9"] .readout:before {
+  content: "";
+  width: 32px;
+  height: 26px;
+  background: var(--art-origami);
+  margin-right: -6px;
+}
+@media (max-width: 760px) {
+  .stage[data-game="1"] #actions {
+    margin-top: 14px;
+  }
+  .stage[data-game="1"] .board:not(.chess) {
+    padding: clamp(28px, 5vh, 52px) 4px 22px;
+  }
+  .stage[data-game="4"] .board:not(.chess) {
+    --span: min(83vw, 40svh);
+  }
+  .stage[data-game="9"] #area > svg {
+    --edge: min(90vw, 42svh);
+  }
+  .stage[data-game="9"]:has(#actions button) #area > svg {
+    --edge: min(86vw, 38svh);
+  }
+  .stage[data-game="9"] #area .tools button {
+    width: min(12.7vw, 60px);
+    padding: 4px;
+  }
+}
+
+.stage[data-game="4"] .readout {
+  gap: 25px;
+}
+.stage[data-game="4"] .readout .gauge {
+  margin-right: 12px;
+}
+.stage[data-game="1"] .board:not(.chess) button .disc {
+  max-width: 92%;
+  transform: translateY(-3%);
+}
+.stage[data-game="0"] .board:not(.chess)[data-cols="6"] button {
+  font-size: clamp(17px, calc(var(--span) * 0.05), 28px);
+}
+.stage[data-game="9"] #area .tools button.marked {
+  outline: 3px dashed #934500;
+}
+.stage[data-game="9"] #area > svg path.marked {
+  fill: #ffca30;
+  stroke: #92370d;
+}
+@media (max-width: 760px) {
+  .stage[data-game="3"] #actions {
+    margin-top: clamp(6px, 1.4svh, 12px);
+  }
+  .stage .board.chess {
+    width: min(96vw, 49svh);
+    padding: min(4.6vw, 2svh);
+  }
+}
+@media (max-height: 730px) and (min-width: 761px) {
+  .stage .layout {
+    padding-bottom: 12px;
+  }
+  .stage .play,
+  .stage[data-game="3"] .play {
+    --span: min(46vw, 53svh);
+  }
+  .stage[data-game="9"]:has(#actions button) #area > svg {
+    --edge: min(42vw, 42svh);
+  }
+  .stage[data-game="9"] #area .tools button {
+    width: min(5.6vw, 8svh);
+  }
+  .stage .hud {
+    padding-block: 9px;
+  }
+  .stage .readout {
+    margin: 6px auto;
+  }
+  .stage[data-game="3"] #actions button {
+    width: clamp(40px, 8svh, 62px);
+  }
+}
+
+.pal,
+.specimen {
+  position: absolute;
+  inset: 7%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #642c1836);
+}
+.specimen {
+  inset: 3%;
+}
+.stage[data-game="8"] .board button:has(> svg) {
+  --tile: var(--art-nacre);
+}
+.stage[data-game="6"] .board:not(.chess) button:is(.on, .ok) {
+  --tile: var(--art-paper);
+}
+
+/* On short phones use the illustrated header for feedback so hints leave
+   the complete board, number bank, and rotation controls free. */
+@media (max-width: 760px) and (max-height: 804px) {
+  .stage .play #hint:not(:empty) {
+    inset: 58px 4% auto;
+    margin: 0 auto;
+    max-width: 420px;
+    line-height: 1.45;
+  }
+  .stage:has(#hint:not(:empty)) .layout {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 760px) and (min-height: 805px) {
+  .stage .play #hint:not(:empty) {
+    margin-bottom: 0;
+    line-height: 1.4;
+    padding: 7px 12px;
+  }
+}

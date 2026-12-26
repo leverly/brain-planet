@@ -1,0 +1,438 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7ff;
+  color: #222849;
+  font:
+    16px "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: white;
+  font-weight: 650;
+  border-radius: 16px;
+  padding: 12px 19px;
+  transition:
+    transform 0.16s,
+    background 0.16s;
+}
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.98);
+}
+button:active {
+  transform: scale(0.96);
+}
+svg {
+  vertical-align: middle;
+}
+button svg,
+h2 svg {
+  width: 21px;
+  margin-right: 8px;
+}
+.wrap {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #ebedfa;
+}
+#bar,
+nav,
+.line,
+.chips,
+h2,
+.brand,
+.parent,
+.sun {
+  display: flex;
+  align-items: center;
+}
+#bar {
+  height: 78px;
+  gap: 14px;
+}
+nav {
+  margin: auto;
+  gap: 12px;
+}
+nav button,
+.parent {
+  color: #555e80;
+}
+.active,
+.parent {
+  background: #f0eeff;
+  color: #6249df;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: #5138c9;
+  font-weight: 900;
+  padding: 0;
+}
+.brand svg {
+  width: 62px;
+  margin-right: 4px;
+}
+.avatar {
+  background: #a6e6ff;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #daebfa;
+  border-radius: 50%;
+  overflow: hidden;
+  height: 44px;
+  width: 44px;
+}
+.avatar svg {
+  width: 36px;
+  margin: 2px;
+}
+main {
+  padding: 26px 0 60px;
+}
+.hero {
+  position: relative;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 64% 120%, #b18aff, transparent 48%),
+    linear-gradient(112deg, #5947e8, #8062ff 54%, #5045cd);
+  color: white;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero > svg {
+  position: absolute;
+  right: 1%;
+  height: 100%;
+  top: 0;
+  z-index: -1;
+  max-width: 58%;
+}
+.hero > div {
+  padding: 28px 5%;
+}
+.hero small {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.hero h1 {
+  margin: 7px 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 4px #3b259a50;
+}
+.hero span {
+  color: #ffe050;
+}
+.hero p {
+  margin: 0 0 20px;
+  color: #f6f3ff;
+}
+.sun {
+  background: #ffdf50;
+  color: #542f24;
+  padding: 13px 27px;
+  box-shadow: 0 5px #f4a72b;
+  font-weight: 800;
+  border-radius: 40px;
+}
+.line {
+  justify-content: space-between;
+  margin: 24px 0 15px;
+}
+h2 {
+  margin: 0;
+  font-size: 25px;
+}
+h2 svg {
+  width: 32px;
+  color: #7053f3;
+}
+select {
+  font-size: 14px;
+  border: 1px solid #e3e6f8;
+  padding: 9px 14px;
+}
+.chips {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 21px;
+}
+.chips button {
+  padding: 10px 21px;
+  border-radius: 50px;
+  font-size: 15px;
+  color: #545e7f;
+}
+.primary,
+.chips .primary {
+  color: white;
+  background: #684ded;
+  box-shadow: 0 4px 10px #694dff25;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px 18px;
+}
+article,
+.card {
+  position: relative;
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow:
+    0 5px 16px #3536750b,
+    0 3px 0 #e9ecfa;
+  background: white;
+}
+.card {
+  width: 100%;
+  padding: 0 0 18px;
+  text-align: left;
+  box-shadow: none;
+  display: block;
+}
+.card div svg {
+  width: 100%;
+  margin: 0;
+  transition: 0.25s;
+}
+.card:hover div svg {
+  transform: scale(1.06);
+}
+.card div {
+  overflow: hidden;
+}
+.card strong,
+footer {
+  display: block;
+  margin: 14px 0 0 16px;
+  font-size: 19px;
+}
+footer {
+  color: #68718d;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.card b,
+.fav {
+  position: absolute;
+  right: 12px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.card b {
+  bottom: 23px;
+  width: 34px;
+  height: 34px;
+  background: #efedff;
+  color: #664be9;
+}
+.fav {
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: #ffffffe6;
+  color: #565778;
+}
+.fav[aria-pressed="true"] {
+  color: #ee4269;
+}
+.fav svg,
+.card b svg {
+  margin: 0;
+  width: 18px;
+}
+dialog {
+  border: none;
+  color: inherit;
+  border-radius: 26px;
+  padding: 30px;
+  width: min(420px, 94%);
+  text-align: center;
+}
+dialog::backdrop {
+  background: #1f1c547a;
+  backdrop-filter: blur(5px);
+}
+dialog h2 {
+  justify-content: center;
+}
+dialog p {
+  line-height: 1.8;
+  color: #586080;
+}
+dialog button,
+.tools button,
+center button {
+  background: #f0edff;
+  margin: 4px;
+  padding: 13px;
+}
+dialog .primary,
+.tools .primary,
+center .primary {
+  background: #674bea;
+}
+center {
+  padding: 45px;
+}
+button:disabled {
+  cursor: default;
+  transform: none;
+  filter: none;
+}
+@media (max-width: 1060px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  nav {
+    gap: 0;
+  }
+  nav button,
+  .parent {
+    padding: 10px;
+  }
+  .avatar {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    padding-bottom: 8px;
+  }
+  .parent {
+    margin-left: auto;
+  }
+  .hero > svg {
+    right: -5%;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips button {
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 630px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 10px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 46px;
+  }
+  nav button,
+  .parent {
+    font-size: 14px;
+    padding: 10px 6px;
+  }
+  nav svg {
+    width: 17px;
+    margin-right: 4px;
+  }
+  .hero > div {
+    padding: 20px 16px;
+  }
+  .hero h1 {
+    font-size: clamp(21px, 5.5vw, 30px);
+    margin: 8px 0 18px;
+  }
+  .hero p,
+  .card b {
+    display: none;
+  }
+  .hero small {
+    font-size: 11px;
+  }
+  .hero > svg {
+    right: -9%;
+    top: 12%;
+    max-width: 58%;
+  }
+  .sun {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .sun svg {
+    width: 15px;
+  }
+  .hero,
+  .card,
+  article {
+    border-radius: 18px;
+  }
+  .card strong,
+  footer {
+    margin-left: 12px;
+  }
+  .card strong {
+    font-size: 17px;
+    margin-top: 10px;
+  }
+  .card {
+    padding-bottom: 12px;
+  }
+  .fav {
+    width: 30px;
+    height: 30px;
+    right: 5px;
+    top: 5px;
+  }
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 14px;
+  }
+  .chips button {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  main {
+    padding-top: 14px;
+  }
+  .line {
+    margin: 16px 0 12px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

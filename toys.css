@@ -1,0 +1,466 @@
+/* Lobby progress and local matches */
+.levelPatch {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  color: #30315f;
+  background: #fffffff2;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 9px;
+}
+.awards .pins {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+.awards .pins div {
+  width: 100%;
+  min-width: 0;
+}
+.awards .pins svg {
+  width: min(50px, 95%);
+}
+.awards .pins strong {
+  font-size: 12px;
+}
+.localChess {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(105deg, #fff8df, #ffedc1);
+  border: 2px solid white;
+  border-radius: 22px;
+  padding: 12px 20px;
+  margin: 25px auto;
+  box-shadow: 0 4px 0 #efdfb9;
+  color: #76411b;
+}
+.localChess > svg {
+  width: 90px;
+  background: #ffda81;
+  border-radius: 16px;
+}
+.localChess h3 {
+  margin: 0 auto 0 0;
+}
+.localChess button {
+  box-shadow: 0 3px 0 #edc686;
+}
+.recommendation > svg {
+  width: 150px;
+  background: var(--sky);
+  border-radius: 20px;
+  margin-bottom: 13px;
+}
+@media (max-width: 680px) {
+  .localChess {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 10px;
+  }
+  .localChess > svg {
+    display: none;
+  }
+  .localChess h3 {
+    grid-column: 1/-1;
+    text-align: center;
+    margin: 0;
+    font-size: 16px;
+  }
+  .localChess button {
+    padding: 12px 3px;
+    font-size: 14px;
+  }
+}
+.forward {
+  box-shadow: 0 4px #4e33b5;
+}
+dialog:has(.prize) {
+  width: min(480px, 95%);
+  padding: 24px 14px;
+}
+dialog:has(.prize) button {
+  padding: 12px 14px;
+  font-size: 15px;
+}
+/* Match the bright, rounded artwork used on the ten lobby cards. */
+.stage {
+  color: #282458;
+  background: linear-gradient(160deg, var(--sky), var(--candy) 72%);
+  --rim: color-mix(in srgb, var(--tray) 43%, white);
+}
+.stage .land {
+  mask-image:
+    linear-gradient(black 53%, transparent 98%),
+    linear-gradient(90deg, black 18%, #000b 38%, transparent 61%);
+  mask-composite: intersect;
+  background-image: var(--strip);
+  background-size: auto 505%;
+  background-position: 24% var(--row);
+}
+.hud button {
+  background: #ffffffef;
+  color: #3b326d;
+  box-shadow:
+    0 4px 0 #1d246529,
+    0 9px 15px #272c6018;
+}
+.hud button.hudCoins {
+  color: #834016;
+  background: #fff4ce;
+}
+.stage .play {
+  position: relative;
+  isolation: isolate;
+}
+.intro {
+  text-shadow: none;
+  margin-top: calc(var(--height) * 0.78 - 90px);
+}
+.intro small {
+  background: var(--tray);
+  display: inline-block;
+  padding: 7px 17px;
+  border-radius: 28px;
+  color: #fff;
+  letter-spacing: 2px;
+  box-shadow: 0 3px #24195018;
+}
+.intro h1 {
+  color: #fff;
+  text-shadow:
+    0 5px var(--tray),
+    0 9px 9px #3f276339;
+  -webkit-text-stroke: 5px var(--tray);
+  paint-order: stroke fill;
+  font-weight: 1000;
+}
+.intro p {
+  color: #2c2858;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.play .switch {
+  align-items: center;
+  background: #ffffffed;
+  box-shadow: 0 4px var(--rim);
+  padding: 5px;
+  gap: 4px;
+}
+.stageTitle {
+  font-weight: 800;
+  color: #513aa7;
+  padding: 5px 13px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.play .switch .clue {
+  color: #85421e;
+  background: #ffdf65;
+  box-shadow:
+    0 2px #eaa43e,
+    inset 0 2px #fff1b4;
+}
+.play .clue:before {
+  color: #a15d13;
+}
+.play .readout {
+  font-size: 20px;
+  text-shadow: 0 1px 0 #fff8;
+  color: #312b63;
+}
+.play .gauge.visible {
+  background: #ffffffbb;
+  border: 1px solid white;
+  height: 11px;
+  box-shadow: inset 0 2px 0 #3b29751c;
+}
+.play .gauge:before {
+  background: linear-gradient(#ffdf46, #ff962b);
+}
+.play .gauge span {
+  font-size: 20px;
+}
+#hint:not(:empty) {
+  color: #25204d;
+  text-shadow: none;
+}
+#area {
+  position: relative;
+}
+.stage #actions button,
+.stage #area .tools button {
+  background: #fff;
+  color: #423673;
+  font-weight: 800;
+  box-shadow:
+    0 4px var(--rim),
+    0 8px 12px #28216214;
+}
+.stage .board:not(.chess) {
+  border-radius: 8%;
+  padding: clamp(10px, 1.4vw, 19px);
+  box-shadow:
+    0 7px var(--rim),
+    0 16px 26px #27255725,
+    inset 0 2px 0 #fff9;
+  background: #fff;
+}
+.stage .board:not(.chess) button {
+  font-weight: 850;
+  font-family: "Arial Rounded MT Bold", Arial, "PingFang SC", sans-serif;
+}
+.stage .board[data-cols="3"] button {
+  font-size: clamp(32px, 6svh, 56px);
+}
+.stage .board button:not(.fixed):hover {
+  filter: brightness(1.045);
+}
+.stage .board button.marked {
+  outline: 3px dashed #853908;
+  outline-offset: -5px;
+  filter: drop-shadow(0 0 5px #ffe868);
+}
+.stage .chess {
+  border: 0;
+  border-radius: 6%;
+  background: linear-gradient(135deg, #ffe2a5, #ffcf71);
+  box-shadow:
+    0 8px #c77a32,
+    0 15px 24px #7736042f,
+    inset 0 4px #fff2c5,
+    inset 0 0 0 4px #f8ad51;
+  padding: 14px;
+}
+.stage .chess i {
+  box-shadow:
+    inset -1px -3px 2px #09051930,
+    0 3px #783e233f,
+    0 4px 5px #532e1b40;
+}
+.stage .chess i:before {
+  background: radial-gradient(circle at 29% 26%, #fff9 0 10%, transparent 13%);
+}
+.stage[data-game="6"] .board button.ok:after {
+  content: "✓";
+  position: absolute;
+  bottom: -5%;
+  right: -4%;
+  font-size: 14px;
+  color: white;
+  background: #129b76;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  text-shadow: none;
+}
+.stage[data-game="6"] .board button svg,
+.stage[data-game="8"] .board button svg,
+.stage[data-game="7"] .board button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.stage[data-game="8"] .board button:hover {
+  transform: translateY(-3px) rotate(5deg);
+}
+.stage[data-game="9"] #area > svg path {
+  stroke-linejoin: round;
+  stroke: #fff;
+}
+.stage.modelPieces #area > svg path {
+  stroke-width: 0.048;
+}
+.stage[data-game="9"] #area .tools svg path {
+  stroke: none;
+}
+.stage[data-game="9"] #area .tools button.on {
+  background: #ffdb5b;
+}
+.stage[data-game="9"] #area .tools button:disabled {
+  visibility: visible;
+  opacity: 0.3 !important;
+}
+.stage[data-game="9"] #actions button:disabled {
+  opacity: 0.62;
+}
+@keyframes shine {
+  0% {
+    scale: 0.85;
+  }
+  60% {
+    scale: 1.04;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.stage .board button:not(.fixed):active {
+  scale: 0.94;
+}
+.stage[data-game="7"] .board button.on svg {
+  animation: shine 0.42s ease-out;
+}
+@media (max-width: 960px) {
+  .awards .pins {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .stage .land {
+    background-image:
+      linear-gradient(90deg, transparent 31%, #05042452 60%, #05042470),
+      var(--strip);
+    background-position:
+      center,
+      26% var(--row);
+    background-size:
+      100% 100%,
+      auto 505%;
+    mask-image: linear-gradient(black 65%, transparent 99%);
+  }
+  .stage .intro small {
+    color: #ffefae;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: 0 2px 4px #29224a;
+  }
+  .stage .intro h1 {
+    -webkit-text-stroke: 3px #383366;
+    text-shadow:
+      0 3px #363361,
+      0 4px 6px #332455a8;
+  }
+  .stage .play .readout {
+    font-size: 17px;
+  }
+  .stage .play .switch {
+    padding: 4px;
+  }
+  .stage .switch button {
+    padding: 10px 12px;
+  }
+  .stageTitle {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .stage .switch .clue {
+    min-width: 83px;
+  }
+  .stage .chess {
+    padding: 9px;
+  }
+  .stage .intro {
+    margin-top: 0;
+  }
+  .stage .play #hint:not(:empty) {
+    color: white;
+  }
+  .levelPatch {
+    font-size: 10px;
+    top: 6px;
+    left: 6px;
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 375px) {
+  .stageTitle,
+  .stage .play .switch button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .stage .play .switch .clue {
+    min-width: 75px;
+  }
+  dialog:has(.prize) button {
+    font-size: 13px;
+    padding: 11px 9px;
+  }
+}
+@media (max-height: 740px) {
+  .stage[data-game="9"] #area .tools,
+  .stage[data-game="9"] #actions {
+    margin-top: 12px;
+  }
+  .stage[data-game="6"] .board {
+    max-width: min(81vw, 40svh);
+  }
+}
+/* Centre the two shorter rows instead of leaving a gap on the right. */
+.stage[data-game="6"]
+  .board:has(button:nth-child(14):last-child)
+  button:nth-child(13),
+.stage[data-game="6"]
+  .board:has(button:nth-child(22):last-child)
+  button:nth-child(19) {
+  grid-column-start: 2;
+}
+.stage[data-game="9"] #area .tools button.on {
+  translate: 0 -5px;
+  outline: 3px solid white;
+  box-shadow:
+    0 6px #ed982b,
+    0 10px 12px #46367940;
+}
+.stage[data-game="9"] #actions button:not(:disabled) {
+  background: linear-gradient(#8d74ff, #6347e6);
+  color: white;
+  box-shadow: 0 4px #4532ae;
+}
+.stage[data-game="9"] #area .tools svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: block;
+}
+.stage[data-game="8"] .board svg path,
+.stage[data-game="6"] .board svg path,
+.stage[data-game="7"] .board svg path {
+  stroke: none;
+}
+.stage #area .board svg path[stroke] {
+  stroke: #392b55;
+  stroke-width: 3;
+}
+.stage .board:not(.chess) button.marked {
+  outline-color: #693d0e;
+}
+@media (min-width: 961px) {
+  .awards {
+    display: grid;
+    grid-template-columns: 26% auto;
+  }
+  .awards h3 {
+    font-size: 18px;
+  }
+}
+@media (max-height: 670px) and (max-width: 760px) {
+  .stage .intro p {
+    margin-top: 29px;
+  }
+  .stage .board.chess {
+    width: min(76vw, 40svh);
+  }
+  .stage .board:not(.chess) {
+    padding: 8px 8px 12px;
+  }
+  .stage[data-game="9"] #area .tools {
+    gap: 4px;
+  }
+  .stage[data-game="9"] #area .tools button {
+    width: 11.3vw;
+  }
+  .stage[data-game="9"]:has(#actions button) #area > svg {
+    width: 26svh;
+  }
+}
+.stage[data-game="9"] #area > svg path {
+  transform-box: fill-box;
+  transform-origin: center;
+}

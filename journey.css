@@ -1,0 +1,385 @@
+.bank,
+.purse,
+.hudCoins,
+.medal,
+.prize,
+.ledger > div,
+.supply {
+  display: flex;
+  align-items: center;
+}
+.bank {
+  background: #fff5cb;
+  border-radius: 30px;
+  padding: 4px 4px 4px 0;
+  gap: 2px;
+}
+.bank button,
+.purse {
+  border-radius: 30px;
+  font-weight: 800;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+.purse {
+  gap: 6px;
+  color: #90420f;
+  font-size: 16px;
+  background: #fff5cb;
+}
+.medal {
+  display: inline-flex;
+  border-radius: 50%;
+  flex: none;
+  background: linear-gradient(135deg, #ffeb6f, #ffa922);
+  border: 2px solid #f99d15;
+  box-shadow:
+    inset 1px 2px 1px #fff7a8,
+    0 2px 0 #ce7211;
+  width: 23px;
+  height: 23px;
+  justify-content: center;
+  font: bold 14px Arial;
+  color: #fff9bf;
+  text-shadow: 0 1px #b14b0f;
+}
+.sign {
+  color: #672e05;
+  font-size: 14px;
+  background: linear-gradient(#ffdf5e, #ffc335);
+}
+.signed {
+  background: #fffdf0;
+  color: #865322;
+}
+.terms {
+  color: #5a5278;
+  background: #f7f5ff;
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  border-radius: 14px;
+  margin: 10px auto;
+}
+.prize,
+.supply {
+  font-weight: 800;
+  gap: 9px;
+  justify-content: center;
+  color: #99470d;
+  background: #fff7d5;
+  padding: 15px;
+  border-radius: 15px;
+  font-size: 19px;
+}
+.ledger {
+  max-height: min(245px, 35vh);
+  overflow: auto;
+}
+.ledger > div {
+  border-top: 1px dashed #ddddea;
+  gap: 8px;
+  text-align: left;
+  font-size: 13px;
+  padding: 10px 2px;
+}
+.ledger small {
+  color: #6c708f;
+}
+.ledger b {
+  margin-left: auto;
+  color: #aa4326;
+}
+.ledger .gain {
+  color: #107355;
+}
+.hud button.hudCoins {
+  gap: 7px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+.switch button {
+  min-width: 0;
+  padding: 10px 18px;
+}
+.switch .clue {
+  min-width: 104px;
+  font-size: 16px;
+}
+.switch .clue:before {
+  content: "✦ ";
+  color: #ffe153;
+}
+.switch .clue.nudge {
+  box-shadow: inset 0 0 0 2px #ffd468;
+}
+.switch .clue:disabled {
+  opacity: 0.75;
+}
+.stage .board button.marked,
+#area .tools button.marked {
+  outline: 3px dashed #ffb31c;
+  outline-offset: -5px;
+  z-index: 1;
+  filter: drop-shadow(0 0 5px #fff384);
+}
+.stage .board.chess button.marked {
+  background-color: #fff685;
+  outline-color: #962e21;
+  border-radius: 50%;
+}
+#area > svg path.marked {
+  fill: #ffcc40;
+  stroke: #884d17;
+}
+[data-game="9"]:is([data-level="2"], [data-level="3"]) #area > svg path {
+  stroke-width: 0.045;
+}
+[data-game="9"] #area > svg path:not([fill="#dddff6"]) {
+  cursor: default;
+}
+[data-game="1"] .clue:disabled {
+  font-size: 14px;
+}
+[data-game="1"] #actions button:nth-child(5) {
+  width: 70%;
+}
+[data-game="4"] #area h1 {
+  white-space: nowrap;
+  font-size: clamp(23px, 5vw, 37px);
+}
+[data-game="6"][data-level="0"] .board {
+  max-width: 345px;
+}
+#hint:not(:empty) {
+  color: white;
+  line-height: 1.6;
+  font-size: 16px;
+  font-weight: 700;
+}
+body:has(.stage) dialog {
+  max-height: 92svh;
+}
+#bar nav {
+  gap: 1px;
+}
+#bar nav button {
+  padding: 11px 13px;
+}
+@media (max-width: 1120px) {
+  .avatar {
+    display: none;
+  }
+  #bar {
+    gap: 4px;
+  }
+  #bar nav button {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 960px) {
+  #bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    padding: 8px 0;
+  }
+  #bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  #bar .parent {
+    margin-left: 0;
+  }
+  .bank {
+    margin-left: auto;
+  }
+}
+@media (max-width: 630px) {
+  #bar .brand {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  #bar .brand svg {
+    width: 36px;
+    margin-right: 1px;
+  }
+  #bar .parent {
+    font-size: 0;
+    padding: 9px;
+  }
+  #bar .parent svg {
+    width: 21px;
+    margin: 0;
+  }
+  #bar {
+    gap: 4px;
+  }
+  .bank button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .bank .purse {
+    padding-right: 4px;
+    gap: 4px;
+  }
+  .hud button.hudCoins {
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .hud button:first-child {
+    padding: 0 8px;
+  }
+  .stage .switch button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .stage .switch .clue {
+    min-width: 90px;
+  }
+  .stage #hint:not(:empty) {
+    font-size: 14px;
+  }
+  dialog {
+    padding: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .hud {
+    gap: 4px;
+  }
+  .hud button:first-child svg {
+    display: none;
+  }
+  #bar nav button {
+    font-size: 13px;
+  }
+  #bar .brand {
+    font-size: 16px;
+  }
+  #bar .brand svg {
+    width: 28px;
+  }
+  #bar nav button svg {
+    margin-right: 2px;
+  }
+}
+.stage:has(#hint:not(:empty)) {
+  overflow: clip;
+}
+@media (max-width: 760px) {
+  .stage #hint:not(:empty) {
+    position: fixed;
+    bottom: 6px;
+    left: 4%;
+    right: 4%;
+    padding: 7px 12px;
+    border-radius: 16px;
+    background: #12102dea;
+    z-index: 8;
+    pointer-events: none;
+    box-shadow: 0 2px 12px #0003;
+  }
+  .stage:has(#hint:not(:empty)) .layout {
+    padding-bottom: 54px;
+  }
+}
+#area .tools button svg {
+  overflow: visible;
+}
+.awards {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(115deg, #fff 20%, #ece8ff);
+  border-radius: 22px;
+  padding: 18px 28px;
+  margin-bottom: 22px;
+  gap: 12px;
+}
+.awards h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.awards p {
+  font-size: 14px;
+  margin: 8px 0 4px;
+  color: #575a80;
+}
+.awards progress {
+  height: 12px;
+  width: 100%;
+  accent-color: #7053ee;
+}
+.pins {
+  display: flex;
+  gap: 22px;
+}
+.pins div {
+  width: 82px;
+  text-align: center;
+}
+.pins svg {
+  width: 56px;
+}
+.pins strong,
+.pins small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.pins small {
+  color: #595386;
+  font-size: 12px;
+}
+.pins .dim svg {
+  filter: grayscale(1);
+  opacity: 0.43;
+}
+.badgeNotice {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #6741cc;
+  font-weight: 700;
+}
+.badgeNotice svg {
+  width: 35px;
+  margin-right: 10px;
+}
+@media (max-width: 960px) {
+  .awards {
+    display: block;
+    padding: 16px;
+  }
+  .pins {
+    gap: 0;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .pins div {
+    width: 20%;
+  }
+  .pins strong {
+    font-size: clamp(10px, 2.7vw, 13px);
+  }
+  .pins svg {
+    width: 80%;
+    max-width: 50px;
+  }
+}
+dialog:has(.prize) > svg:first-child {
+  background: linear-gradient(145deg, #c1edff, #8873f2);
+  border-radius: 48%;
+  padding: 6px;
+  box-shadow: 0 4px 0 #decaff;
+  margin-bottom: 12px;
+}
+dialog:has(.ledger) .terms {
+  font-size: 13px;
+  text-wrap: balance;
+}
+.stage .clue.nudge {
+  background: #f7b92d30;
+}

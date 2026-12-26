@@ -1,0 +1,24 @@
+# Local exports, development notes and preview captures
+.DS_Store
+*.zip
+*.mp4
+/*.md
+!/README.md
+/*.png
+!/bamboo.png
+!/inlays.png
+!/keepsakes.png
+!/reef.png
+!/relics.png
+!/storybook.png
+!/storylands.png
+!/talismans.png
+!/worlds-a.png
+!/worlds-b.png
+
+# Local tools and configuration
+node_modules/
+.env
+.env.*
+playwright-report/
+test-results/
