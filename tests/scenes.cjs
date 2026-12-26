@@ -36,7 +36,7 @@ const { chromium } = require("playwright"),
       }
       data.silent = true;
     });
-    for (const l of [0, 59]) {
+    for (const l of [0, 39, 99]) {
       await page.evaluate((l) => {
         const w = loadStars();
         w.next = { 3: l };
@@ -45,7 +45,7 @@ const { chromium } = require("playwright"),
       }, l);
       await page.locator(".card").nth(3).tap();
       await page.waitForSelector(".board");
-      const side = l ? 6 : 4;
+      const side = l === 99 ? 9 : l ? 6 : 4;
       assert.equal(await page.locator(".board button").count(), side ** 2);
       await page.locator(".board button:enabled:not(.on)").first().tap();
       await page.tap(".clue");
@@ -63,11 +63,12 @@ const { chromium } = require("playwright"),
           const hint = $("#hint").getBoundingClientRect();
           const controls = [
             ...document.querySelectorAll(
-              ".board button:enabled,#actions button",
+              ".board button:enabled,#actions button,.pencil",
             ),
           ];
           const top = (i) => $(".board").children[i].getBoundingClientRect();
-          const half = Number($(".board").dataset.cols) / 2;
+          const n = Number($(".board").dataset.cols),
+            half = n === 9 ? 3 : n / 2;
           return [
             controls.every((b) => {
               const r = b.getBoundingClientRect();
@@ -100,6 +101,26 @@ const { chromium } = require("playwright"),
       const digit = await page.evaluate(() =>
         Number(helper.text.match(/(?:只剩|填) (\d+)/)[1]),
       );
+      if (side === 9) {
+        const before = await page.evaluate(() => stars.balance);
+        await page.tap(".pencil");
+        await page
+          .locator("#actions button")
+          .nth(digit - 1)
+          .tap();
+        assert.equal(await page.locator(".noted").textContent(), String(digit));
+        await page.reload();
+        await page.locator(".card").nth(3).tap();
+        await page.waitForSelector(".noted");
+        assert.equal(await page.locator(".noted").textContent(), String(digit));
+        await page.tap(".clue");
+        await page.waitForSelector(".marked");
+        assert.equal(
+          await page.locator(".pencil").getAttribute("aria-pressed"),
+          "false",
+        );
+        assert.equal(await page.evaluate(() => stars.balance), before);
+      }
       await page
         .locator("#actions button")
         .nth(digit - 1)
@@ -137,8 +158,8 @@ const { chromium } = require("playwright"),
     await page.evaluate(() => {
       home();
       const w = loadStars();
-      w.next[9] = 59;
-      w.next[8] = 17;
+      w.next[9] = sizes[9] - 1;
+      w.next[8] = 6;
       localStorage.setItem(walletKey, JSON.stringify(w));
       home();
     });

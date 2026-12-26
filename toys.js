@@ -56,7 +56,8 @@ function setupToys(i) {
   );
   panel.classList.toggle(
     "modelPieces",
-    i === 9 && (run.version ? level > 0 : oldSlots.indexOf(level) > 1),
+    i === 9 &&
+      (run.version ? level > 0 : oldSlots.indexOf(run.oldLevel ?? level) > 1),
   );
 }
 // Atlas coordinates are the painted bounds in each original 1254px sheet.
@@ -110,19 +111,20 @@ paintSheet("talismans", {
 });
 function layMosaic(n, values, selected, blank) {
   const board = $(".board");
-  // Give each 2×2 or 2×3 box a real gutter that runs across all its rows.
+  const height = n === 9 ? 3 : 2,
+    width = n / height;
   const tracks = (span) =>
     Array(n / span)
       .fill("repeat(" + span + ", minmax(0, 1fr))")
       .join(" 1.5% ");
-  board.style.gridTemplateColumns = tracks(n / 2);
-  board.style.gridTemplateRows = tracks(2);
+  board.style.gridTemplateColumns = tracks(width);
+  board.style.gridTemplateRows = tracks(height);
   board.style.aspectRatio = "1";
   board.querySelectorAll("button").forEach((cell, i) => {
     const r = Math.floor(i / n),
       c = i % n,
-      boxX = Math.floor(c / (n / 2)),
-      boxY = Math.floor(r / 2);
+      boxX = Math.floor(c / width),
+      boxY = Math.floor(r / height);
     cell.style.gridColumn = 1 + c + boxX;
     cell.style.gridRow = 1 + r + boxY;
     cell.classList.toggle("mint", (boxX + boxY) % 2 === 0);

@@ -80,7 +80,7 @@ const assert = require("node:assert/strict");
       await page.locator("nav button").nth(tabIndex).click();
       assert.match(
         await page.locator(".levelPatch").first().innerText(),
-        /续玩 · 第 2 关/,
+        /续玩 · 第 2 \/ 17 关/,
       );
       await page.click(".card");
       await page.waitForFunction(() => id === 0 && level === 1 && !busy);
@@ -88,7 +88,7 @@ const assert = require("node:assert/strict");
       await page.click(".hud button");
     }
     await page.locator("nav button").first().click();
-    for (const target of [0, 2, 59]) {
+    for (const target of [0, 2, 16]) {
       await page.evaluate((l) => begin(0, l), target);
       await page.waitForSelector("dialog[open]");
       assert.equal(await page.evaluate(() => id), -1);
@@ -112,8 +112,10 @@ const assert = require("node:assert/strict");
         for (let l = i === 0 ? 1 : 0; l < levels[i].length; l++) {
           const start = stars.balance,
             amount = priceFor(i, l);
-          if (l >= SINGLE)
-            document.querySelectorAll(".localChess button")[l - SINGLE].click();
+          if (l >= sizes[i])
+            document
+              .querySelectorAll(".localChess button")
+              [l - sizes[i]].click();
           else if (id < 0) document.querySelectorAll(".card")[i].click();
           else $("dialog[open] .forward").click();
           await wait();
@@ -156,11 +158,11 @@ const assert = require("node:assert/strict");
                 break;
               }
               case 2:
-                if (l < SINGLE) {
+                if (l < sizes[i]) {
                   helper.mark();
                   tap(cells().findIndex((x) => x.classList.contains("marked")));
                 } else {
-                  const n = l === SINGLE ? 9 : 13;
+                  const n = l === sizes[i] ? 9 : 13;
                   [0, n, 1, n + 1, 2, n + 2, 3, n + 3, 4].forEach((x) =>
                     tap(x),
                   );
@@ -249,19 +251,19 @@ const assert = require("node:assert/strict");
           err(current === stars.balance, "duplicate win");
           clear.push(ticket());
           err(
-            dlg.querySelectorAll("button").length === (l < SINGLE ? 2 : 1),
+            dlg.querySelectorAll("button").length === (l < sizes[i] ? 2 : 1),
             "end actions",
           );
           err(
-            currentStage(i) === (l < SINGLE ? (l + 1) % SINGLE : 0),
+            currentStage(i) === (l < sizes[i] ? (l + 1) % sizes[i] : 0),
             "next stage",
           );
           err(
-            !!dlg.querySelector(".nextSkill") === !!newSkills[i][l + 2],
+            !!dlg.querySelector(".nextSkill") === !!routes[i][l + 1]?.preview,
             "skill preview",
           );
-          if (l >= SINGLE - 1) {
-            if (l === SINGLE - 1)
+          if (l >= sizes[i] - 1) {
+            if (l === sizes[i] - 1)
               err(
                 $(".forward").innerText.includes("再来一轮"),
                 "end of course",
@@ -272,8 +274,8 @@ const assert = require("node:assert/strict");
       return [clear.length, stars.balance, names.map((_, i) => completed(i))];
     });
     console.log("completed games and balance", result);
-    assert.equal(result[0], 602);
-    assert.deepEqual(result[2], Array(10).fill(60));
+    assert.equal(result[0], 457);
+    assert.deepEqual(result[2], [17, 60, 60, 100, 72, 38, 24, 24, 20, 40]);
     await page.click(".card");
     await page.waitForFunction(() => id === 0 && level === 0 && !busy);
     for (let i = 1; i <= 9; i++)
@@ -283,11 +285,11 @@ const assert = require("node:assert/strict");
         .click();
     await page.waitForSelector(".prize");
     assert.equal(await funds(), result[1]);
-    assert.equal(await page.evaluate(() => achieved()), 600);
+    assert.equal(await page.evaluate(() => achieved()), 455);
     await page.reload();
     assert.match(
       await page.locator(".levelPatch").first().innerText(),
-      /第 2 关/,
+      /第 2 \/ 17 关/,
     );
     await page.evaluate(() => {
       let w = loadStars();
@@ -344,14 +346,14 @@ const assert = require("node:assert/strict");
         for (let i = 0; i < 10; i++) {
           const w = loadStars();
           w.balance = 1000;
-          w.next[i] = 59;
+          w.next[i] = sizes[i] - 1;
           localStorage.setItem(walletKey, JSON.stringify(w));
           home();
           document.querySelectorAll(".card")[i].click();
           while (busy) await new Promise((r) => setTimeout(r, 1));
           if (
             id !== i ||
-            level !== 59 ||
+            level !== sizes[i] - 1 ||
             !$(".stageTitle") ||
             document.documentElement.scrollWidth > innerWidth ||
             [...document.querySelectorAll(".board,#actions,.hud,.switch")].some(
@@ -370,6 +372,7 @@ const assert = require("node:assert/strict");
     await legacy.goto(url);
     const migration = await legacy.evaluate(async () => {
       const w = loadStars();
+      delete w.courseVersion;
       w.balance = 77;
       w.won = { "0-0": 1, "0-2": 1, "2-4": 2, "2-5": 1 };
       w.serial = 10;
@@ -381,7 +384,7 @@ const assert = require("node:assert/strict");
       begin(0, 15);
       while (busy) await new Promise((resolve) => setTimeout(resolve, 2));
       const blocked = id === -1 && dlg.open;
-      for (let l = 1; l < 15; l++) w.won[keyOf(0, l)] = 1;
+      for (let l = 1; l < 15; l++) w.won[oldKey(0, l)] = 1;
       for (let l = 0; l < 9; l++) w.won[keyOf(1, l)] = 1;
       localStorage.setItem(walletKey, JSON.stringify(w));
       home();
@@ -399,7 +402,7 @@ const assert = require("node:assert/strict");
         document.querySelectorAll(".ok").length,
       ];
     });
-    assert.deepEqual(migration, [1, true, 15, 77, 16, 0, 3, "重看提示", 2]);
+    assert.deepEqual(migration, [1, true, 5, 77, 5, 0, 3, "重看提示", 2]);
     await legacy.evaluate(() => home());
     await legacy.locator(".card").nth(1).click();
     await legacy.waitForSelector(".board");
@@ -420,10 +423,11 @@ const assert = require("node:assert/strict");
       home();
       const w = loadStars(),
         l = 16;
+      delete w.courseVersion;
       w.next[3] = l;
       const serial = ++w.serial;
       puzzleSeed = seeds[3][l];
-      w.tickets[keyOf(3, l)] = {
+      w.tickets[oldKey(3, l)] = {
         serial,
         version: 2,
         seed: puzzleSeed,
@@ -458,20 +462,20 @@ const assert = require("node:assert/strict");
       }
     });
     await legacy.click(".forward");
-    await legacy.waitForFunction(() => level === 17 && !busy);
+    await legacy.waitForFunction(() => level === 12 && !busy);
     assert.deepEqual(
       await legacy.evaluate(() => [
         stars.balance,
         run.version,
         $(".board").children.length,
       ]),
-      [paid + 6 - 3, 3, 36],
+      [paid + 6 - 3, 4, 36],
     );
     // A bad guess must restart the same sequence, even if it was another lit tile.
     const replay = await legacy.evaluate(async () => {
       home();
       const w = loadStars();
-      w.next[7] = 30;
+      w.next[7] = 12;
       localStorage.setItem(walletKey, JSON.stringify(w));
       home();
       later = (fn) => fn();
@@ -480,7 +484,7 @@ const assert = require("node:assert/strict");
       const snapshot = () => JSON.parse(localStorage.getItem(snap())).picked;
       const before = stars.balance;
       puzzleSeed = run.seed;
-      const [first, , third] = starLocations(routes[7][30]);
+      const [first, , third] = starLocations(routes[7][12]);
       tap(first);
       const count = snapshot().length;
       tap(third);

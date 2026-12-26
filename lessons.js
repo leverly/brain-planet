@@ -1,5 +1,6 @@
 // Deterministic rules shared by the browser, the offline course builder and tests.
 function sudokuStep(board, n, preferred) {
+  if (n === 9) return nineStep(board, preferred);
   const boxes = n / 2,
     units = range(n * 3).map(() => []);
   board.forEach((_, i) => {
@@ -352,6 +353,7 @@ function gradedRule(i, p) {
             ? "你执黑。能连五就取胜，否则挡住白棋。"
             : goalRules[p.tier];
     case 3:
+      if (p.n === 9) return nineRules[p.skill];
       return p.hidden
         ? "每行、列、宫不重复。找某个数唯一能放的位置。"
         : p.manual
@@ -480,7 +482,66 @@ function arithmeticLesson(p) {
       v,
       tip,
       trap = [];
-    if (phase === 0) {
+    if (p.strategy !== undefined) {
+      const factor = 3 + rand(3 + (p.l % 4));
+      if (p.strategy === 0) {
+        const value = 12 + 10 * (p.l % 4) + rand(8);
+        q = value + " × " + factor;
+        v = value * factor;
+        tip =
+          "把 " +
+          value +
+          " 拆成 " +
+          (value - (value % 10)) +
+          " 和 " +
+          (value % 10) +
+          "，分别乘 " +
+          factor +
+          " 再相加。";
+        trap = [v - factor, v + factor, v - 10];
+      } else if (p.strategy === 1) {
+        const base = (2 + (p.l % 4)) * 10,
+          diff = (i % 2 ? 1 : -1) * (1 + rand(3));
+        q = base + diff + " × " + factor;
+        v = (base + diff) * factor;
+        tip =
+          "先算 " +
+          base +
+          " × " +
+          factor +
+          "，再" +
+          (diff > 0 ? "加" : "减") +
+          " " +
+          Math.abs(diff) +
+          " × " +
+          factor +
+          "。";
+        trap = [(base - diff) * factor, base * factor, v + diff];
+      } else {
+        const total = 10 * (2 + rand(1 + (p.l % 4)));
+        const sub = i % 2 !== 0,
+          small = 3 + rand(14),
+          first = total + (sub ? small : -small);
+        q =
+          first +
+          " × " +
+          factor +
+          (sub ? " − " : " + ") +
+          small +
+          " × " +
+          factor;
+        v = total * factor;
+        tip =
+          "两边都有 × " +
+          factor +
+          "，先把 " +
+          first +
+          " 和 " +
+          small +
+          (sub ? " 相减。" : " 相加。");
+        trap = [v + 10 * factor, v - factor, v + total, v + factor];
+      }
+    } else if (phase === 0) {
       const sum = 4 + step + rand(7 - step),
         part = 1 + rand(sum - 1);
       v = i % 2 ? sum - part : sum;
@@ -551,7 +612,7 @@ function arithmeticLesson(p) {
     const others = [
       ...new Set(
         [...trap, v - 1, v + 1, v + 2, v + 3].filter(
-          (d) => d !== v && d > 0 && d < 250,
+          (d) => d !== v && d > 0 && d < (p.strategy === undefined ? 250 : 500),
         ),
       ),
     ];

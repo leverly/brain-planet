@@ -222,7 +222,7 @@ function home(t = tab, f = filter) {
           names[i] +
           "</strong><footer>" +
           (tab == 2
-            ? completed(i) + "/60 关 · " + countWins(i) + " 局"
+            ? completed(i) + "/" + sizes[i] + " 关 · " + countWins(i) + " 局"
             : types[cat[i]] + " · " + ages[i] + " 岁") +
           "</footer><b>" +
           icon("play", "currentColor") +

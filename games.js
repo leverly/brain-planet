@@ -68,7 +68,7 @@ function openGame(i, l) {
   window.scrollTo(0, 0);
   const cfg = run.version ? courseFor(i, l, run) : null;
   games[i](
-    cfg?.tier ?? oldSlots.indexOf(l),
+    cfg?.tier ?? oldSlots.indexOf(run.oldLevel ?? l),
     JSON.parse(localStorage.getItem(snap()) || "{}"),
     cfg,
   );
@@ -419,6 +419,26 @@ const games = [
   (l, state, p) => {
     const { a: base, n, sol, blank, peer } = sudoku(l, p);
     let a = state.a || base;
+    let pencil = !!state.pencil;
+    const notes = state.notes || Array(a.length).fill(0);
+    const related = (i, j) =>
+      Math.floor(i / 9) === Math.floor(j / 9) ||
+      i % 9 === j % 9 ||
+      (Math.floor(i / 27) === Math.floor(j / 27) &&
+        Math.floor((i % 9) / 3) === Math.floor((j % 9) / 3));
+    if (n === 9) {
+      $(".stage").classList.add("standardSudoku");
+      const toggle = document.createElement("button");
+      toggle.className = "pencil";
+      toggle.onclick = () => {
+        pencil = !pencil;
+        $("#hint").textContent = pencil
+          ? "轻点数字做笔记，再点一次擦除。关闭笔记后填数。"
+          : "";
+        draw();
+      };
+      $(".readout").append(toggle);
+    }
     function nextSelection() {
       if (p?.graded) {
         if (!a.includes(0)) return;
@@ -430,27 +450,35 @@ const games = [
     const row = (i) => Math.floor(i / n);
     function draw() {
       if (s != null) {
-        saveRun({ a, s });
+        saveRun({ a, s, notes, pencil });
         const next = p?.graded ? sudokuStep(a, n, s) : null;
         const target = next
           ? next.i
-          : new Set(a.filter((v, j) => v && peer(s, j))).size === n - 1
+          : peer && new Set(a.filter((v, j) => v && peer(s, j))).size === n - 1
             ? s
             : blank.find((i) => !a[i]);
         const digit = next?.v ?? sol[target];
         const where =
           "第 " + (row(target) + 1) + " 行第 " + ((target % n) + 1) + " 格";
-        const clue = next?.unit
+        const clue = next?.steps?.length
           ? where +
             " 填 " +
             digit +
-            "。这一" +
-            next.unit +
-            "的其他空格都不能填 " +
-            digit +
-            "。"
-          : where + "，排除行、列、宫已有的数，只剩 " + digit + "。";
+            "。" +
+            next.steps[0].text +
+            (next.steps.length > 1 ? "再继续排除。" : "")
+          : next?.unit
+            ? where +
+              " 填 " +
+              digit +
+              "。这一" +
+              next.unit +
+              "的其他空格都不能填 " +
+              digit +
+              "。"
+            : where + "，排除行、列、宫已有的数，只剩 " + digit + "。";
         registerHelp(target, clue, () => {
+          pencil = false;
           s = target;
           draw();
           ring(target);
@@ -458,7 +486,7 @@ const games = [
       }
       meter(blank.filter((i) => a[i]).length, blank.length);
       info(
-        (s === -1 ? "先选空格 · " : "") +
+        (s === -1 && n !== 9 ? "先选空格 · " : "") +
           "还剩 " +
           a.filter((x) => !x).length +
           " 格",
@@ -470,6 +498,31 @@ const games = [
           s == i ? "on" : !blank.includes(i) ? "fixed" : a[i] ? "ok" : "",
       );
       layMosaic(n, a, s, blank);
+      if (n === 9) {
+        const toggle = $(".pencil");
+        toggle.textContent = pencil ? "笔记已开" : "记笔记";
+        toggle.setAttribute("aria-pressed", String(pencil));
+        $(".board")
+          .querySelectorAll("button")
+          .forEach((cell, i) => {
+            if (s >= 0 && s !== i && related(i, s)) cell.classList.add("peer");
+            if (a[i] || !notes[i]) return;
+            cell.classList.add("noted");
+            const marks = range(9).map((k) =>
+              notes[i] & (1 << k) ? k + 1 : "",
+            );
+            cell.innerHTML =
+              '<span class="candidates">' +
+              marks.map((v) => "<span>" + v + "</span>").join("") +
+              "</span>";
+            cell.setAttribute(
+              "aria-label",
+              cell.getAttribute("aria-label") +
+                "，笔记 " +
+                marks.filter(Boolean).join("、"),
+            );
+          });
+      }
     }
     tap = (i) => {
       if (!a[i]) {
@@ -481,10 +534,21 @@ const games = [
     actions(...range(n).map((i) => i + 1));
     act = (i) => {
       if (s === -1) return hint("先点一个能确定数字的空格。");
+      if (n === 9 && pencil) {
+        if (a.some((v, k) => v === i + 1 && related(k, s)))
+          return hint("同行、同列或同宫已经有这个数字了。");
+        notes[s] ^= 1 << i;
+        hint("");
+        draw();
+        return;
+      }
       if (i + 1 != sol[s]) return hint("看看同一行和同一列，再试一次。");
       hint("");
       const prev = s;
       a[s] = i + 1;
+      if (n === 9)
+        for (const j of blank)
+          if (related(j, s)) notes[j] = j === s ? 0 : notes[j] & ~(1 << i);
       s = nextSelection();
       draw();
       hit(prev, "bubble");

@@ -26,10 +26,69 @@ function record(w, value, title) {
   w.log.unshift({ day: stamp(), value, title, balance: w.balance });
   w.log.length = Math.min(w.log.length, 80);
 }
+// Keep historical keys for retained puzzles. New 9x9 and calculation
+// challenges have a separate namespace, never the two local chess keys.
+const oldKey = (i, l) =>
+  i + "-" + (oldSlots.includes(l) ? oldSlots.indexOf(l) : "n" + l);
+function keyOf(i, l) {
+  if (!soloStage(i, l)) return oldKey(i, legacySize + l - sizes[i]);
+  const src = sources[i][l];
+  return src === undefined
+    ? i + "-extra" + (l - sources[i].length)
+    : oldKey(i, src);
+}
+function migrateCourses(w) {
+  if (w.courseVersion === 4) return w;
+  w.courseVersion = 4;
+  w.oldMedals = 0;
+  w.next ??= {};
+  for (let i = 0; i < sizes.length; i++) {
+    const kept = sources[i],
+      next = w.next[i];
+    let wins = 0;
+    for (let old = 0; old < legacySize; old++)
+      if (w.won[oldKey(i, old)]) wins++;
+    w.oldMedals += wins;
+    // The next unplayed skill, or the newly appended puzzles for a graduate.
+    if (Number.isInteger(next)) {
+      const first = kept.findIndex((src) => src >= next);
+      w.next[i] =
+        next === 0 && wins === legacySize && kept.length < sizes[i]
+          ? kept.length
+          : first < 0
+            ? kept.length % sizes[i]
+            : first;
+    }
+    // Unfinished tickets keep their paid puzzle, seed, tips and reward.
+    for (let old = 0; old < legacySize; old++) {
+      const key = oldKey(i, old);
+      const t = w.tickets[key];
+      if (!t) continue;
+      const l = kept.findLastIndex((src) => src <= old);
+      const dest = keyOf(i, l);
+      t.oldLevel = old;
+      t.oldAward = w.won[key] ? prices.replay : prices.clear[band(old)];
+      if (key !== dest) {
+        w.tickets[dest] = t;
+        delete w.tickets[key];
+      }
+      if (old === next) w.next[i] = l;
+    }
+  }
+  return w;
+}
 function loadStars() {
   const stored = localStorage.getItem(walletKey);
-  if (stored) return JSON.parse(stored);
+  if (stored) {
+    const saved = JSON.parse(stored);
+    if (saved.courseVersion !== 4) {
+      migrateCourses(saved);
+      localStorage.setItem(walletKey, JSON.stringify(saved));
+    }
+    return saved;
+  }
   const w = {
+    courseVersion: 4,
     balance: 0,
     log: [],
     claims: [],
@@ -46,24 +105,27 @@ let stars = loadStars(),
   busy = false,
   helper,
   mistakes = 0;
-const keyOf = (i, l) =>
-    i + "-" + (oldSlots.includes(l) ? oldSlots.indexOf(l) : "n" + l),
-  ticket = () => keyOf(id, level);
-const priceFor = (i, l) =>
-  !soloStage(l)
-    ? prices.duo
-    : stars.won[keyOf(i, l)]
-      ? prices.replay
-      : prices.clear[band(l)];
+const ticket = () => keyOf(id, level);
+const priceFor = (i, l) => {
+  const key = keyOf(i, l);
+  if (!soloStage(i, l)) return prices.duo;
+  return (
+    stars.tickets[key]?.oldAward ??
+    (stars.won[key] ? prices.replay : prices.clear[rewardBand(i, l)])
+  );
+};
 const completed = (i) =>
-  levels[i].slice(0, SINGLE).filter((_, l) => stars.won[keyOf(i, l)]).length;
+  range(sizes[i]).filter((l) => stars.won[keyOf(i, l)]).length;
 const countWins = (i) =>
   data.done[i] +
-  levels[i].reduce((n, _, l) => n + (stars.won[keyOf(i, l)] || 0), 0);
+  Object.entries(stars.won).reduce(
+    (n, [key, count]) => n + (key.startsWith(i + "-") ? count : 0),
+    0,
+  );
 const claimed = () => stars.claims.includes(stamp());
 const medal = '<span class="medal" aria-hidden="true">★</span>';
 const gameLabel = (i, l) =>
-  names[i] + " · " + (soloStage(l) ? "第 " + (l + 1) + " 关" : levels[i][l]);
+  names[i] + " · " + (soloStage(i, l) ? "第 " + (l + 1) + " 关" : levels[i][l]);
 function headerStars() {
   return (
     '<div class="bank">' +
@@ -155,7 +217,7 @@ function wallet(note = "") {
       prices.start +
       "　每条新提示 −" +
       prices.hint +
-      "<br>每 15 关为一档，首过分别 +" +
+      "<br>每款游戏按进度分四档，首过分别 +" +
       prices.clear.join(" / +") +
       "，重玩 +" +
       prices.replay +
@@ -221,8 +283,8 @@ function refuel(ok) {
 // advance by one, independently of historical medals or paid tickets.
 function currentStage(i, w = stars) {
   const next = w.next?.[i];
-  if (Number.isInteger(next) && next >= 0 && next < SINGLE) return next;
-  for (let l = 0; l < SINGLE; l++) {
+  if (Number.isInteger(next) && next >= 0 && next < sizes[i]) return next;
+  for (let l = 0; l < sizes[i]; l++) {
     if (!w.won[keyOf(i, l)]) return l;
   }
   return 0;
@@ -232,7 +294,7 @@ function playable(i, l, w = stars) {
     Number.isInteger(i) &&
     Number.isInteger(l) &&
     !!levels[i]?.[l] &&
-    (soloStage(l) ? l === currentStage(i, w) : i === 2)
+    (soloStage(i, l) ? l === currentStage(i, w) : i === 2)
   );
 }
 function startAction(i, l = currentStage(i)) {
@@ -246,7 +308,7 @@ function entryText(i, l, title) {
 }
 function cardProgress(i) {
   const l = currentStage(i);
-  return entryText(i, l, "第 " + (l + 1) + " 关");
+  return entryText(i, l, "第 " + (l + 1) + " / " + sizes[i] + " 关");
 }
 function recommend(i) {
   const l = currentStage(i);
@@ -257,11 +319,11 @@ function recommend(i) {
 }
 function localChess() {
   return `<section class="localChess">${art(2)}<h3>五子棋 · 同屏双人</h3>
-    ${[9, 13].map((size, j) => btn(entryText(2, SINGLE + j, size + " 路"), startAction(2, SINGLE + j))).join("")}
+    ${[9, 13].map((size, j) => btn(entryText(2, sizes[2] + j, size + " 路"), startAction(2, sizes[2] + j))).join("")}
   </section>`;
 }
 function continueButton(i, l) {
-  if (!soloStage(l)) return "";
+  if (!soloStage(i, l)) return "";
   const next = currentStage(i);
   return btn(
     entryText(
@@ -274,10 +336,10 @@ function continueButton(i, l) {
   );
 }
 function nextSkill(i, l) {
-  if (l >= SINGLE - 1) return "";
+  if (l >= sizes[i] - 1) return "";
   const existing = stars.tickets[keyOf(i, l + 1)];
-  if (existing && existing.version !== 3) return "";
-  const change = newSkills[i][l + 2];
+  if (existing && existing.version !== 4) return "";
+  const change = routes[i][l + 1].preview;
   return change
     ? '<div class="nextSkill"><b>下一关</b>' + change + "</div>"
     : "";
@@ -298,8 +360,8 @@ function begin(i, l, expected) {
       record(w, -prices.start, "开局 · " + gameLabel(i, l));
       return (w.tickets[key] = {
         serial: ++w.serial,
-        version: 3,
-        seed: seeds[i][l] ?? 0,
+        version: 4,
+        seed: stageSeed(i, l),
         tips: [],
       });
     },
@@ -343,11 +405,11 @@ function finish(s) {
       const t = w.tickets[k];
       if (t?.serial !== active || !playable(i, l, w)) return null;
       const amount = priceFor(i, l),
-        first = !w.won[k] && soloStage(l);
+        first = !w.won[k] && soloStage(i, l);
       w.won[k] = (w.won[k] || 0) + 1;
-      if (soloStage(l)) {
+      if (soloStage(i, l)) {
         w.next ??= {};
-        w.next[i] = (l + 1) % SINGLE;
+        w.next[i] = (l + 1) % sizes[i];
       }
       delete w.tickets[k];
       record(w, amount, (first ? "首过" : "完成") + " · " + gameLabel(i, l));
@@ -355,7 +417,9 @@ function finish(s) {
         first,
         amount,
         tips: t.tips.length,
-        badge: first && collection.find((b) => b[0] === achieved()),
+        badge:
+          first &&
+          collection.find((b) => b[0] === achieved() && !oldMedal(b[0])),
       };
     },
     (res) => {
@@ -371,7 +435,7 @@ function finish(s) {
           s +
           "</h2><p>" +
           gameLabel(i, l) +
-          (l === SINGLE - 1 ? " · 全部通关！" : "") +
+          (l === sizes[i] - 1 ? " · 全部通关！" : "") +
           '</p><div class="prize">' +
           medal +
           (res.first ? "首次过关" : "完成本局") +
@@ -468,7 +532,7 @@ const collection = [
   [40, "星球大师", "#ed6094"],
   [100, "星海船长", "#3488db"],
   [300, "银河先锋", "#506adb"],
-  [600, "星际传奇", "#e13379"],
+  [TOTAL, "星际传奇", "#e13379"],
 ];
 function achieved() {
   return names.reduce((sum, _, i) => sum + completed(i), 0);
@@ -489,9 +553,11 @@ function insignia([n, label, c]) {
       star(62, 12, 0.52, "#fff"),
   );
 }
+const oldMedal = (n) =>
+  (stars.oldMedals || 0) >= (n === TOTAL ? legacySize * sizes.length : n);
 function growth() {
   const k = achieved(),
-    next = collection.find(([n]) => n > k);
+    next = collection.find(([n]) => n > k && !oldMedal(n));
   return (
     '<section class="awards"><div><h3>探险徽章　' +
     k +
@@ -503,18 +569,20 @@ function growth() {
       : "所有徽章都点亮了！") +
     '</p><progress value="' +
     k +
-    '" max="600"></progress></div><div class="pins">' +
+    '" max="' +
+    TOTAL +
+    '"></progress></div><div class="pins">' +
     collection
       .map(
         (b) =>
           '<div class="' +
-          (k >= b[0] ? "lit" : "dim") +
+          (k >= b[0] || oldMedal(b[0]) ? "lit" : "dim") +
           '">' +
           insignia(b) +
           "<strong>" +
           b[1] +
           "</strong><small>" +
-          (k >= b[0] ? "已获得" : b[0] + " 关") +
+          (k >= b[0] || oldMedal(b[0]) ? "已获得" : b[0] + " 关") +
           "</small></div>",
       )
       .join("") +

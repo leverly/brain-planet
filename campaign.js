@@ -1,6 +1,4 @@
-const SINGLE = 60,
-  CHAPTER = 10,
-  TOTAL = SINGLE * 10;
+const CHAPTER = 10;
 const chapters = [
   ["星星点名", "倒数出发", "隔数跳跃", "双向搜索", "奇偶接力", "观星大师"],
   ["凑成 24", "连算起步", "乘法搭桥", "四则变换", "两组搭配", "分数魔法"],
@@ -21,16 +19,15 @@ const chapters = [
   ["补齐轮廓", "拼片组合", "寻找边角", "独立拼图", "转动方向", "旋转大师"],
 ];
 const band = (l) => Math.min(3, Math.floor(l / 15));
-const soloStage = (l) => l < SINGLE;
 function plan(i, l) {
   const ch = Math.floor(l / CHAPTER),
     step = l % CHAPTER;
   const spec = { l, ch, step, tier: band(l), title: chapters[i][ch] };
-  if (l >= SINGLE)
+  if (l >= legacySize)
     return {
       ...spec,
-      tier: l - SINGLE + 4,
-      title: l === SINGLE ? "双人 9 路" : "双人 13 路",
+      tier: l - legacySize + 4,
+      title: l === legacySize ? "双人 9 路" : "双人 13 路",
     };
   switch (i) {
     case 0: {
@@ -172,7 +169,7 @@ function plan(i, l) {
   }
 }
 const routes = names.map((_, i) =>
-  range(i === 2 ? SINGLE + 2 : SINGLE).map((l) => gradedPlan(i, plan(i, l))),
+  range(sizes[i] + (i === 2 ? 2 : 0)).map((l) => activePlan(i, l)),
 );
 const levels = routes.map((row) => row.map((p) => p.title));
 const goalRules = [
@@ -183,7 +180,10 @@ const goalRules = [
 ];
 function courseFor(i, l, ticket) {
   // In-flight paid tickets must keep their exact layout, puzzle and hints.
-  return ticket?.version === 2 ? plan(i, l) : routes[i][l];
+  const source = ticket?.oldLevel ?? l;
+  if (ticket?.version === 2) return plan(i, source);
+  if (ticket?.version === 3) return gradedPlan(i, plan(i, source));
+  return routes[i][l];
 }
 function gameRules(i, l, ticket) {
   const p = courseFor(i, l, ticket);
@@ -196,7 +196,7 @@ function gameRules(i, l, ticket) {
       "试试先合并两张牌，再用另两张牌搭配。",
       "保留分数试一试，用完四张牌得到 24。",
     ][p.tier];
-  if (i === 2 && soloStage(l)) return goalRules[p.tier];
+  if (i === 2 && soloStage(i, l)) return goalRules[p.tier];
   if (i === 4) return "选出正确答案，帮火箭完成 " + p.count + " 次加速。";
   if (i === 5) return "点击空位旁的数字，按从小到大排列。步数不限。";
   if (i === 7) return "记住 " + p.count + " 颗星的位置，灯灭后点亮它们。";
@@ -392,7 +392,7 @@ function tangramLayout(p) {
 }
 function activeRules(i, l) {
   if (run?.version) return gameRules(i, l, run);
-  const old = oldSlots.indexOf(l);
+  const old = oldSlots.indexOf(run?.oldLevel ?? l);
   if (i === 2 && old < 4) return goalRules[old];
   if (i === 0 && old === 3) return "从 25 倒数到 1。";
   if (i === 8) return "找出唯一不同的一个，完成 " + [3, 4, 4, 5][old] + " 轮。";

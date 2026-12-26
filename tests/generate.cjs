@@ -11,6 +11,8 @@ const code = [
   src("cards"),
   src("shapes"),
   "const names=[]",
+  src("nine-boards"),
+  src("tracks"),
   src("campaign"),
 ];
 function build() {
