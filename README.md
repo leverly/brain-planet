@@ -1,12 +1,8 @@
 # 脑力星球
 
-## 学习力天天练
-
-[分龄首页](产品设计/学习力天天练首页.html)覆盖小一二、小三四、小五六和初中四个学段。孩子可以开始今日练习，也可以自主选择六项能力中的一项练习。下载后用浏览器打开单个 HTML 文件即可体验。
-
 ## 探险图鉴
 
-[练习大厅](index.html)与天天练首页可分别运行。下载仓库后保留文件夹结构，在浏览器打开 `index.html` 即可体验。
+[在线打开练习大厅](https://leverly.github.io/brain-planet/)。下载仓库后保留文件夹结构，在浏览器打开 [index.html](index.html) 即可离线体验。
 
 适合 7–15 岁学生的中文益智小游戏合集。42 款游戏共 651 个单人关卡，其中原 14 款保留 543 关，新 28 款提供 108 个技巧样关。五子棋另有同屏双人模式。
 
@@ -114,7 +110,6 @@ node tests/migration.cjs
 安装 Playwright 和 Chrome 后，可从仓库根目录运行以下交互测试。
 
 ```sh
-node tests/learning-home.cjs
 node tests/atlas-touch.cjs
 node tests/atlas-play.cjs
 node tests/finish-browser.cjs
