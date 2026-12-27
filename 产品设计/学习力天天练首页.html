@@ -1365,411 +1365,6 @@
         }
       }
     }
-    #panel.outing {
-      background: #b6ebff;
-      padding: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      max-height: none;
-      border-radius: 0;
-      overflow: auto;
-      color: #1b4647;
-      font-family: ui-rounded, "PingFang SC", sans-serif;
-    }
-    .outing > .row {
-      display: none;
-    }
-    .outing #body {
-      min-height: 100%;
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      justify-content: center;
-      background: linear-gradient(
-        #76d4fc 0%,
-        #dbfaff 42%,
-        #b7df68 43%,
-        #86cb55
-      );
-    }
-    .viewHill {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .camp {
-      width: min(94vw, 760px);
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 0 max(14px, env(safe-area-inset-bottom));
-      gap: clamp(7px, 1.7vh, 18px);
-      --piece: clamp(65px, min(24vw, 14vh), 130px);
-    }
-    .camp .toolbar,
-    .camp .say,
-    .camp .actions,
-    .camp .tray,
-    .camp .pack {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .camp .toolbar {
-      width: 100%;
-      justify-content: space-between;
-    }
-    .camp .toolbar button,
-    .camp .back,
-    .camp .phase {
-      background: #ffffffe6;
-      box-shadow: 0 3px 0 #225e722b;
-      padding: 0 14px;
-      min-height: 44px;
-      border-radius: 23px;
-      color: #225774;
-      font-size: 14px;
-      font-weight: 750;
-    }
-    .camp .phase {
-      display: flex;
-      align-items: center;
-      color: #18614f;
-    }
-    .camp .say {
-      font-weight: 800;
-      font-size: clamp(16px, 3.5vw, 23px);
-      margin-top: 4px;
-      text-align: left;
-      line-height: 1.4;
-      max-width: 96%;
-      color: #18475b;
-    }
-    .say svg {
-      width: clamp(64px, 13vw, 108px);
-      height: auto;
-      filter: drop-shadow(0 5px 0 #14587925);
-    }
-    .say span {
-      background: #fffdf4;
-      padding: 13px 18px;
-      border-radius: 24px 24px 24px 5px;
-      box-shadow: 0 5px 0 #285f7328;
-    }
-    .camp .rug {
-      display: grid;
-      grid-template-columns: repeat(3, var(--piece));
-      gap: clamp(6px, 1.6vw, 16px);
-      justify-items: center;
-      padding: clamp(10px, 2vh, 22px);
-      background-color: #fff3da;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          #ef695536 0 15px,
-          transparent 15px 30px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          #ef695536 0 15px,
-          transparent 15px 30px
-        );
-      border: 5px solid #fff4d8;
-      box-shadow:
-        0 6px 0 #d87b57,
-        0 16px 0 #27613733,
-        0 20px 30px #395c2736;
-      border-radius: 28px;
-      outline: 2px dashed #e5856688;
-      outline-offset: -9px;
-      margin: 0 0 10px;
-    }
-    .camp .thing,
-    .camp .hole {
-      width: var(--piece);
-      height: var(--piece);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .camp .thing svg,
-    .floatingProp svg {
-      width: 93%;
-      height: 93%;
-      filter: drop-shadow(0px 5px 2px #753b2440);
-      pointer-events: none;
-      overflow: visible;
-    }
-    .camp .thing:focus-visible,
-    .camp .thing:hover,
-    .camp .chosen {
-      background: #fffbd996;
-      box-shadow: 0 0 0 3px #fff;
-    }
-    .camp .hole {
-      border: 3px dashed #a55f4d88;
-      color: #935442;
-      background: #fff8e497;
-      border-radius: 24%;
-      font-size: 32px;
-    }
-    .camp .tray {
-      background: #fffbe9f5;
-      padding: 6px 10px;
-      border-radius: 28px;
-      box-shadow: 0 6px 0 #356b413d;
-      gap: 3px;
-      --piece: clamp(45px, min(16vw, 11vh), 95px);
-    }
-    .camp .pack {
-      position: relative;
-      --piece: clamp(60px, min(19vw, 10vh), 90px);
-      border: 7px solid #1e7981;
-      border-top: 12px solid #215564;
-      background: #368e8c;
-      border-radius: 15px 15px 36px 36px;
-      padding: 9px 26px;
-      box-shadow:
-        inset 0 6px #254f61,
-        0 7px #164957,
-        0 13px #254f6126;
-    }
-    .pack:before,
-    .pack:after {
-      content: "";
-      position: absolute;
-      top: -11px;
-      background: #ffbf49;
-      border: 3px solid #a96535;
-      border-radius: 8px;
-      height: 32px;
-      width: 14px;
-      left: 4px;
-    }
-    .pack:after {
-      left: auto;
-      right: 4px;
-    }
-    .camp .pack .hole {
-      background: #246575;
-      border-color: #fff9;
-      color: white;
-    }
-    .camp .go {
-      border-radius: 30px;
-      background: linear-gradient(#ffe588, #ffbf36);
-      box-shadow:
-        inset 0 3px #fff3ac,
-        0 5px #c77a25,
-        0 9px #3a702855;
-      padding: 10px 24px;
-      color: #69380d;
-      font-size: 18px;
-      font-weight: 850;
-      min-height: 49px;
-    }
-    .camp .go:active {
-      transform: translateY(4px);
-    }
-    .camp .actions {
-      margin: 6px 0;
-      flex-wrap: wrap;
-    }
-    .camp .tip {
-      font-size: 14px;
-      font-weight: 700;
-      border-radius: 25px;
-      background: #144e3ed9;
-      color: #fff;
-      padding: 7px 17px;
-      text-align: center;
-    }
-    .camp .target {
-      outline: 4px solid #fff689;
-    }
-    .floatingProp {
-      position: fixed;
-      z-index: 20;
-      pointer-events: none;
-      width: 88px;
-      height: 88px;
-      transform: translate(-50%, -65%) rotate(-10deg);
-    }
-    .camp .dim {
-      opacity: 0.32;
-    }
-    .camp .sprouts {
-      width: min(90vw, 52vh, 445px);
-      height: auto;
-      overflow: visible;
-    }
-    .camp .growing {
-      transform-origin: 180px 216px;
-    }
-    .camp .found:after {
-      content: "✓";
-      position: absolute;
-      right: 0;
-      top: 0;
-      background: #12765a;
-      color: white;
-      border-radius: 50%;
-      width: 25px;
-      line-height: 25px;
-      font-size: 16px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .camp .thing:hover svg {
-        transform: rotate(-6deg) scale(1.08);
-      }
-      .camp .growing,
-      .camp .found svg {
-        animation: unfold 0.54s cubic-bezier(0.18, 0.82, 0.33, 1.4);
-      }
-      .camp .say svg {
-        animation: breathe 3s ease-in-out infinite;
-      }
-      .camp .wind {
-        animation: windOut 0.56s ease-in forwards;
-      }
-      .camp .cloud {
-        animation: drift 24s ease-in-out infinite alternate;
-      }
-      @keyframes drift {
-        to {
-          transform: translateX(115px);
-        }
-      }
-      @keyframes breathe {
-        50% {
-          transform: translateY(-5px) rotate(4deg);
-        }
-      }
-      @keyframes unfold {
-        from {
-          opacity: 0;
-          transform: scale(0.35);
-        }
-      }
-      @keyframes windOut {
-        to {
-          transform: translate(42vw, -27vh) rotate(166deg);
-          opacity: 0;
-        }
-      }
-    }
-    @media (max-width: 380px), (max-height: 660px) {
-      .camp {
-        gap: 7px;
-        --piece: min(22vw, 12vh);
-      }
-      .camp .say span {
-        padding: 9px 12px;
-      }
-      .camp .toolbar button,
-      .camp .phase {
-        font-size: 12px;
-        padding: 0 10px;
-      }
-      .camp .go {
-        font-size: 16px;
-        padding: 7px 16px;
-      }
-      .camp .tip {
-        font-size: 13px;
-      }
-      .camp .rug {
-        padding: 10px;
-      }
-    }
-
-    .harvest .finding svg {
-      width: 44px;
-      height: 44px;
-    }
-    .camp .photo {
-      --piece: min(26vw, 176px);
-    }
-    .camp .photo .thing {
-      border-radius: 12px;
-      background: #ddf6fc;
-    }
-    .camp .photo .thing svg {
-      height: 96%;
-      width: 96%;
-    }
-    body:has(dialog.outing[open]) {
-      overflow: hidden;
-    }
-    .camp .hole svg {
-      width: 80%;
-      height: 80%;
-      opacity: 0.45;
-    }
-    @media (max-height: 670px) {
-      #panel:has(#campShare) {
-        max-height: 98dvh;
-        padding: 10px 15px;
-      }
-      #panel:has(#campShare) .finding {
-        padding: 5px 0;
-      }
-      #panel:has(#campShare) .harvest header {
-        padding: 6px 14px;
-      }
-      #panel:has(#campShare) .harvest header svg {
-        width: 46px;
-        height: 46px;
-      }
-      #panel:has(#campShare) .harvest {
-        margin: 3px 0;
-        font-size: 13px;
-      }
-      #panel:has(#campShare) .row {
-        top: -10px;
-      }
-    }
-    #panel:has(#campShare) {
-      max-height: 98dvh;
-    }
-    #panel:has(#campShare) .finding {
-      padding: 7px 0;
-    }
-    #panel:has(#campShare) .harvest {
-      margin: 4px 0;
-    }
-    #panel:has(#campShare) details {
-      margin: 0;
-      font-size: 14px;
-    }
-    #panel:has(#campShare) button.wide {
-      margin-top: 4px;
-    }
-    @media (max-height: 680px) {
-      #panel:has(#campShare) .harvest header {
-        display: none;
-      }
-      #panel:has(#campShare) .finding {
-        padding: 4px 0;
-      }
-      #panel:has(#campShare) .takeaway {
-        padding: 6px 10px;
-      }
-      #panel:has(#campShare) .finding svg {
-        width: 33px;
-        height: 33px;
-      }
-    }
   </style>
   <svg
     style="position: absolute; width: 0; height: 0"
@@ -1944,8 +1539,8 @@
         ><span><i data-i="clock"></i>约 15 分钟</span>
       </div>
       <button class="swap" data-do="swap"><i data-i="swap"></i>换一个</button>
-      <h1 id="title">春游背包装什么？</h1>
-      <p id="intro">铺好野餐垫，帮小兔找回被风吹走的东西。</p>
+      <h1 id="title">去海边带什么？</h1>
+      <p id="intro">记住 6 件装备，再想想先用哪几件。</p>
       <svg class="cosmos" viewBox="0 0 600 324" aria-hidden="true">
         <g fill="#fff" opacity=".8">
           <circle cx="119" cy="32" r="3" />
@@ -2330,28 +1925,16 @@
         "</button>",
       panel = $("panel");
     function openPanel(h, b) {
-      panel.classList.remove("outing");
       $("heading").textContent = h;
       $("body").innerHTML = b;
       if (!panel.open) panel.showModal();
       panel.scrollTop = 0;
       panel.querySelector(".close").focus({ preventScroll: true });
     }
-    const backpack = [
-      [
-        "春游背包装什么？",
-        "铺好野餐垫，帮小兔找回被风吹走的东西。",
-        ["铅笔", "苹果", "尺子", "饼干", "橡皮", "香蕉"],
-        "先画画，再野餐。哪些放在最上面好拿？",
-        "可以把铅笔、尺子和橡皮放在上面。看看你的办法有什么不同。",
-      ],
-      [
-        "去海边带什么？",
-        "记住 6 件装备，再想想先用哪几件。",
-        ["水壶", "泳镜", "帽子", "毛巾", "地图", "泳圈"],
-        "先徒步，再下水。哪些东西路上就要用？",
-        "可以先取出帽子、水壶和地图。你也可以有不同的安排。",
-      ],
+    const seaside = [
+      "去海边带什么？",
+      "记住 6 件装备，再想想先用哪几件。",
+      ["水壶", "泳镜", "帽子", "毛巾", "地图", "泳圈"],
     ];
     const names = [
       "专注观察",
@@ -2434,10 +2017,10 @@
           "读一张活动通知，划出决定能否参加的条件。",
         ],
         [
-          "分组回想装备",
-          "铅笔、苹果、尺子、饼干、橡皮、香蕉",
+          "分组回想物品",
+          "雨伞、手套、雨鞋、围巾、帽子",
           "试试把有关系的放一起，再盖住回想。",
-          "可以分成文具和食物。回想完再对照，看看哪件漏了。",
+          "可以按挡雨和保暖分组。回想完再对照，看看哪件漏了。",
           "背一组新词时，试着自己给它们分组。",
         ],
         [
@@ -2575,7 +2158,7 @@
           "面包和草莓可以一起放。",
         ],
       ],
-      backpack,
+      [seaside],
       [
         [
           "重建植物关系图",
@@ -2628,15 +2211,10 @@
     const gradeName = () => $("grade").selectedOptions[0].textContent;
     function render() {
       document.body.dataset.age = age;
-      let c = plans[age][index];
-      const spring = age === 1 && !index;
-
-      const duration = document.querySelector(".hero .tag > span");
-      if (duration)
-        duration.lastChild.textContent = spring ? "自由体验" : "约 15 分钟";
-      document.querySelector(".short").lastChild.textContent = spring
-        ? "短练"
-        : "练 5 分钟";
+      const c = plans[age][index];
+      const swap = document.querySelector(".swap");
+      swap.style.display = age === 1 && !stage && !done ? "none" : "";
+      swap.lastChild.textContent = age === 1 ? "重新练" : "换一个";
       $("title").textContent = done ? "今天练好了" : c[0];
       $("intro").textContent = done ? "到「我的成长」回看今天的记录。" : c[1];
       $("tag").textContent = age === 0 ? "今日 · 记一记" : "今日 · 记忆提取";
@@ -2646,9 +2224,7 @@
           : "看看方法卡"
         : stage
           ? "继续练习"
-          : spring
-            ? "出发去春游"
-            : "开始练习";
+          : "开始练习";
       document.querySelector(".short").style.display = done ? "none" : "";
       $("cardname").textContent =
         (latest ? "已收藏" : "今天的方法卡") +
@@ -2745,7 +2321,7 @@
     let lesson = freshLesson();
     const words = (r) =>
       [
-        backpack[index][2],
+        seaside[2],
         ["红笔", "积木", "蓝笔", "皮球", "黑笔", "跳绳"],
         textParts,
       ][r];
@@ -2756,14 +2332,6 @@
       shapes +
       "</svg>";
     const art = {
-      铅笔: "✏️",
-      苹果: "🍎",
-      尺子: "📏",
-      饼干: "🍪",
-      橡皮: miniArt(
-        '<g transform="rotate(-28 16 14)"><rect x="2" y="6" width="28" height="16" rx="4" fill="#ee7688"/><rect x="2" y="6" width="14" height="16" rx="3" fill="#ffc6cb"/><path d="M14 6h7v16h-7z" fill="white"/><path d="M5 18h22" stroke="#b5576f" opacity=".45" stroke-width="2"/></g>',
-      ),
-      香蕉: "🍌",
       水壶: miniArt(
         '<rect x="11" y="1" width="10" height="6" rx="2" fill="#ed8c2e"/><rect x="8" y="6" width="16" height="21" rx="5" fill="#36b2d1"/><path d="M8 13h16v7H8z" fill="#fff"/><circle cx="16" cy="16.5" r="3" fill="#eda92f"/>',
       ),
@@ -2999,7 +2567,7 @@
         "</small><h3>" +
         (adult ? "孩子的学习收获" : "我的学习收获") +
         "</h3>" +
-        backpack[index][0] +
+        seaside[0] +
         '</div><svg viewBox="0 0 200 196"><use href="#bunny"/></svg></header>' +
         lines.join("") +
         '<div class="takeaway"><b>下次复习' +
@@ -3031,7 +2599,7 @@
       try {
         sessionStorage.setItem(
           memoryKey,
-          JSON.stringify({ lesson, short, stage, done, index }),
+          JSON.stringify({ topic: "seaside", lesson, short, stage, done }),
         );
       } catch {
         /* 页面内仍可继续 */
@@ -3040,9 +2608,14 @@
     function restoreLesson() {
       try {
         const data = JSON.parse(sessionStorage.getItem(memoryKey));
+        // 旧记录按位置编号，只有原来的第 2 项对应海边练习。
+        if (data?.index === 0) {
+          sessionStorage.removeItem(memoryKey);
+          return;
+        }
         if (
           !data ||
-          ![0, 1].includes(data.index) ||
+          (data.topic !== "seaside" && data.index !== 1) ||
           !Number.isInteger(data.stage) ||
           data.stage < 0 ||
           data.stage > 13 ||
@@ -3050,8 +2623,9 @@
           data.lesson.rounds.length !== 3
         )
           return;
-        ({ lesson, short, stage, done, index } = data);
-        latest = done ? backpack[index][0] : "";
+        ({ lesson, short, stage, done } = data);
+        if (data.index === 1) saveLesson();
+        latest = done ? seaside[0] : "";
       } catch {}
     }
     function recallFacts(r) {
@@ -3081,13 +2655,6 @@
     function memoryReport(adult = false) {
       if (adult && (!done || !lesson.share))
         return box("暂无孩子选给家长看的记录。");
-      if (lesson.camp)
-        return (
-          campCard() +
-          (adult
-            ? "<small>这里只记录本次选择，现场帮助未知。下次可以换一份清单让孩子试试。</small>"
-            : "")
-        );
       const missing = (ids) => required().filter((i) => !ids.includes(i));
       let pack = "";
       if (lesson.first) {
@@ -3125,683 +2692,7 @@
           : "")
       );
     }
-    // 春游课的图形、场景和学习记录与原有练习分开。
-    const props = [
-      '<g transform="rotate(36 50 50)"><path fill="#ffc135" d="M37 19h26v55L50 95 37 74Z"/><path fill="#ff8d27" stroke="none" d="M54 21h7v52h-7Z"/><path fill="#ffdba0" d="M37 74l13 21 13-21-7-5-6 5-6-5z"/><path fill="#38445c" d="M46 88h8l-4 7Z"/><rect x="37" y="5" width="26" height="19" rx="7" fill="#ff8781"/><path fill="#bee5ee" d="M37 18h26v10H37z"/><path stroke="#fff4b2" d="M44 35v28"/></g>',
-      '<path fill="#f35345" d="M50 29C15 10 2 49 19 77Q31 98 50 88Q72 97 83 74C99 38 79 12 50 29Z"/><path d="M49 34q3-19-9-25" stroke-width="6"/><path fill="#93ca43" d="M51 24Q50 2 76 7Q72 25 51 24"/><path d="M25 53q0-11 9-14" stroke="#ffdfb3" stroke-width="7"/>',
-      '<g transform="rotate(-35 50 50)"><rect x="5" y="32" width="90" height="36" rx="5" fill="#ffcc54"/><path d="M15 33v16m9-16v9m9-9v9m9-9v16m9-16v9m9-9v9m9-9v16m9-16v9m9-9v9"/><path stroke="#fff2bf" d="M15 59h71"/></g>',
-      '<circle cx="50" cy="51" r="39" fill="#d6833c"/><circle cx="50" cy="47" r="37" fill="#ffc574"/><path d="M26 35l7-5 6 9-10 3zm31 30 9-7 4 9-9 4zM46 23l8 3-4 6z" fill="#754130"/><g fill="#713e2a"><circle cx="36" cy="63" r="5"/><circle cx="67" cy="40" r="5"/><circle cx="48" cy="46" r="3"/></g>',
-      '<g transform="rotate(-32 50 50)"><rect x="11" y="27" width="78" height="50" rx="10" fill="#e97074"/><rect x="11" y="23" width="78" height="43" rx="9" fill="#ffaaa3"/><path d="M39 23h30v54H39z" fill="#84c7fa"/><path d="M39 66h30M45 32h18" stroke="#fff"/></g>',
-      '<path fill="#ffdb40" d="M14 62Q61 74 70 18L68 9l12-3 2 12Q97 61 55 82Q30 92 10 71Z"/><path stroke="#fff1a0" d="M24 71q40 8 53-37" stroke-width="5"/><path fill="#97622b" d="M10 62h8v11h-8z"/>',
-      '<path fill="#57aae4" d="M10 46h80Q85 90 50 88T10 46Z"/><path fill="#fff" d="M9 45Q23 7 51 16 81 10 91 45Z"/><path d="M30 74h40M39 26h1m14 5h1" stroke="#354b6a"/>',
-      '<path stroke-width="8" d="M30 29l-4 53q-1 9 8 8" /><path fill="#9563df" d="M7 36Q29-3 68 24L96 45 61 62 40 44Z"/><path fill="#c0a2ff" d="M11 33Q34 14 66 24L42 44Z"/>',
-      '<path fill="#649ae5" d="M17 20h55v65H17z"/><path fill="#a4d6ff" d="M25 13h55v65H25z"/><path d="M36 31h31m-31 12h31m-31 12h22" stroke="white" stroke-width="5"/>',
-      '<path fill="#c48a44" d="M36 79Q5 56 35 34L75 17Q86 72 36 79Z"/><path d="M34 67q16-5 27-25" stroke="#ffd992" stroke-width="6"/>',
-      '<path fill="#76d2ec" d="M18 42h51l14-25 10 5-19 54H23Z"/><path d="M20 50Q-6 30 16 21T42 40" stroke="#356f9e" stroke-width="8"/><rect x="20" y="36" width="52" height="45" rx="10" fill="#7fdfed"/><path d="M35 48v17" stroke="white" stroke-width="6"/>',
-      '<path stroke="#e88718" stroke-width="6" d="M50 5v10m0 70v10M5 50h10m70 0h10M18 18l7 7m50 50 7 7m-64 0 7-7m50-50 7-7"/><circle fill="#ffda43" cx="50" cy="50" r="27"/><path d="M40 46v2m20-2v2M42 58q8 8 16 0"/>',
-    ];
-    const propNames = [
-      ...backpack[0][2],
-      "米饭",
-      "雨伞",
-      "本子",
-      "种子",
-      "水",
-      "阳光",
-    ];
-    const propSvg = (id) =>
-      '<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#623d36" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
-      props[id] +
-      "</g></svg>";
-    const landscape =
-      '<svg class="viewHill" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="785" cy="130" r="83" fill="#fff8af"/><g class="cloud" fill="#fff" opacity=".78">' +
-      [
-        [-30, 168],
-        [290, 90],
-        [620, 235],
-        [900, 160],
-      ]
-        .map(
-          ([x, y]) =>
-            '<path transform="translate(' +
-            x +
-            " " +
-            y +
-            ')" d="M0 0Q-6-33 44-31C55-89 147-91 152-35Q215-35 212 0Z"/>',
-        )
-        .join("") +
-      '</g><path fill="#81c7b1" d="M0 410Q183 118 450 357T867 281L1100 188V800H0Z"/><path fill="#cae967" d="M0 340Q208 245 524 377T1100 298V800H0Z"/><path fill="#98d351" d="M0 448Q337 321 690 423T1100 351V800H0Z"/>' +
-      [120, 259, 876, 997]
-        .map(
-          (x, i) =>
-            '<g transform="translate(' +
-            x +
-            " " +
-            (295 + (i % 2) * 43) +
-            ')"><path stroke="#90623d" stroke-width="20" d="M0 0v126"/><path fill="#318b68" d="M0 72Q-82 79-52-18Q0-173 54-17Q93 78 0 72"/><ellipse cx="-11" cy="-22" rx="41" ry="55" fill="#50af69"/></g>',
-        )
-        .join("") +
-      '<path fill="#74be59" d="M0 691Q265 514 550 665T1100 558V800H0Z"/>' +
-      Array.from(
-        { length: 46 },
-        (_, i) =>
-          '<g transform="translate(' +
-          ((i * 197) % 1100) +
-          " " +
-          (460 + ((i * 117) % 330)) +
-          ')"><path d="M-9-7L0 0 6-13" stroke="#489959" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-          (i % 3
-            ? ""
-            : '<circle cy="-16" r="10" fill="white"/><circle cy="-16" r="5" fill="#ffbf27"/>') +
-          "</g>",
-      ).join("") +
-      "</svg>";
-    function orchard(state) {
-      return (
-        '<svg class="sprouts" viewBox="0 0 360 274" aria-label="' +
-        ["花盆", "种子入土", "嫩芽探头", "两片新叶"][state] +
-        '"><ellipse cx="180" cy="252" rx="128" ry="17" fill="#184f422e"/><path d="M98 159L115 244Q180 270 245 244L262 159Z" fill="#dc6945" stroke="#974932" stroke-width="5"/><path d="M130 182l8 48" stroke="#ffad74" stroke-width="14" stroke-linecap="round"/><rect x="83" y="144" width="194" height="40" rx="17" fill="#ff9362" stroke="#98482e" stroke-width="5"/><ellipse cx="180" cy="150" rx="91" ry="14" fill="#704333"/><path d="M162 207v5m35-5v5m-24 8q7 8 15 0" stroke="#682d2d" stroke-width="6" stroke-linecap="round" fill="none"/><g class="growing">' +
-        (state === 1
-          ? '<ellipse cx="180" cy="147" rx="17" ry="10" fill="#e4b259" stroke="#7c511c" stroke-width="4"/>'
-          : state === 2
-            ? '<path d="M180 149q-6-60 32-47" fill="none" stroke="#267739" stroke-width="10" stroke-linecap="round"/><path d="M210 101q42-15 27 22-20 8-27-22" fill="#91d548" stroke="#377b42" stroke-width="4"/>'
-            : state === 3
-              ? '<path d="M180 149Q187 96 170 54" stroke="#39894a" stroke-width="13" fill="none"/><g stroke="#297345" stroke-width="5"><path d="M178 106Q89 120 81 44Q165 31 178 106Z" fill="#9cdc40"/><path d="M178 81Q178 8 275 15Q274 90 178 81Z" fill="#61c54c"/><path fill="none" d="M177 106L113 66M178 81L243 35"/></g>'
-              : "") +
-        "</g></svg>"
-      );
-    }
-    const shuffled = (ids) => {
-      const out = [...ids];
-      for (let i = out.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [out[i], out[j]] = [out[j], out[i]];
-      }
-      return out;
-    };
-    function freshCamp() {
-      return {
-        step: 0,
-        layout: shuffled([0, 1, 2, 3, 4, 5]),
-        removed: [],
-        returned: [],
-        selection: null,
-        tries: [],
-        tray: [],
-        clue: false,
-        pack: [],
-        first: null,
-        growth: 0,
-        changes: 0,
-        talk: "",
-        replay: 0,
-      };
-    }
-    function campCard() {
-      const c = lesson.camp;
-      const fact = (icon, title, body) =>
-        '<div class="finding">' +
-        propSvg(icon) +
-        "<div><b>" +
-        title +
-        "</b><br>" +
-        body +
-        "</div></div>";
-      return (
-        '<section class="harvest"><header><div><small>春游手记　/　' +
-        (short ? "短练" : "记忆与计划") +
-        '</small><h3>我带回来的发现</h3></div><svg viewBox="0 0 200 196"><use href="#bunny"/></svg></header>' +
-        (c.removed.length
-          ? fact(
-              c.removed[0],
-              "野餐垫上的空位",
-              c.returned.length
-                ? "找回了" + namesOf(0, c.returned)
-                : "还在找。",
-            )
-          : "") +
-        (c.map?.first.length
-          ? fact(
-              8,
-              "照原样摆回去",
-              "摆回 " +
-                c.map.placed.length +
-                " 件，查看轮廓 " +
-                c.map.hinted.length +
-                " 件",
-            )
-          : "") +
-        (c.first
-          ? fact(
-              0,
-              "画画要用的三件东西",
-              "第一次拿到 " +
-                c.first.filter((i) => i % 2 === 0).length +
-                " 件" +
-                (c.first.join() === c.pack.join()
-                  ? ""
-                  : " → 调整后 " +
-                    c.pack.filter((i) => i % 2 === 0).length +
-                    " 件"),
-            )
-          : "") +
-        (c.growth === 3
-          ? fact(
-              9,
-              "我种的小苗",
-              "种子 → 嫩芽 → 新叶" + (c.changes ? "，试过不同顺序。" : "。"),
-            )
-          : "") +
-        '<div class="takeaway"><b>下次收书包</b><br>想想第一节课要用什么，合上书包再回想。</div></section>' +
-        (c.tries.length
-          ? "<details><summary>看第一次尝试和提示记录</summary>第一次选了" +
-            propNames[c.tries[0]] +
-            "。" +
-            (c.firstHint
-              ? "首次选择前看过提示。"
-              : c.clue
-                ? "首次选择后看过提示。"
-                : "未点提示。") +
-            (c.map?.first.length
-              ? "<br>记位置时，每件第一次摆放的情况<br>" +
-                c.map.first
-                  .map(
-                    (x) =>
-                      propNames[x.id] +
-                      " · " +
-                      (x.correct ? "位置相同" : "位置不同") +
-                      (x.hint ? "（看过轮廓）" : "（未看轮廓）"),
-                  )
-                  .join("<br>")
-              : "") +
-            "</details>"
-          : "")
-      );
-    }
-    function campPage() {
-      const c = lesson.camp,
-        step = c.step;
-      saveLesson();
-      if (step === 5) {
-        return openPanel(
-          "我的春游手记",
-          campCard() +
-            '<label class="share"><input type="checkbox" id="campShare" ' +
-            (lesson.share ? "checked" : "") +
-            ">也给家长看这张手记</label>" +
-            btn("mDone", "收好手记"),
-        );
-      }
-      let hint = "",
-        action = "",
-        board = "",
-        speak = "";
-      const button = (a, t, cls = "go") =>
-        '<button class="' +
-        cls +
-        '" data-do="camp' +
-        a +
-        '">' +
-        t +
-        "</button>";
-      const piece = (id, k = "") =>
-        '<button class="thing ' +
-        k +
-        '" aria-label="' +
-        propNames[id] +
-        '" data-prop="' +
-        id +
-        '" data-do="campItem' +
-        id +
-        '">' +
-        propSvg(id) +
-        "</button>";
-      const hole = (i, icon = "?") =>
-        '<button class="hole" data-drop="' +
-        i +
-        '" aria-label="空位 ' +
-        (i + 1) +
-        '">' +
-        icon +
-        "</button>";
-      if (step === 6) {
-        const m = c.map;
-        speak = m.ready
-          ? "照原样摆回这三件。"
-          : "记住上下两排，等会儿有三件要放回原位。";
-        board =
-          '<div class="rug">' +
-          c.layout
-            .map((id, i) =>
-              m.ready && m.hidden.includes(id) && !m.placed.includes(id)
-                ? '<button class="hole" data-do="campSpot' +
-                  i +
-                  '" data-drop="' +
-                  i +
-                  '" aria-label="空位' +
-                  (i + 1) +
-                  '">' +
-                  (m.hint === id ? propSvg(id) : "?") +
-                  "</button>"
-                : piece(id, m.placed.includes(id) ? "found" : "dimMap"),
-            )
-            .join("") +
-          "</div>";
-        if (!m.ready) {
-          action = button("Cover", "盖住三件");
-          hint = "试试一排一排记";
-        } else if (m.placed.length < 3) {
-          board +=
-            '<div class="tray">' +
-            m.hidden
-              .map((id) =>
-                m.placed.includes(id)
-                  ? '<div class="hole">✓</div>'
-                  : piece(id, id === m.pick ? "chosen" : ""),
-              )
-              .join("") +
-            "</div>";
-          hint = "拖到原位，或先点物品再点空位";
-          action =
-            button("MapHint", "看一个位置", "back") +
-            button("Next", "先到这里", "back");
-        } else {
-          hint = "六件物品都回到了原位";
-          action = button("Next", short ? "看我的手记" : "收拾背包");
-        }
-      } else if (step < 2) {
-        const solved = step === 1 && c.returned.length === c.removed.length;
-        speak =
-          step === 0
-            ? "帮我摆一摆，记住这六样东西。"
-            : solved
-              ? "都找回来了！准备出发。"
-              : "风吹走了两样！哪两样不见了？";
-        board =
-          '<div class="rug">' +
-          c.layout
-            .map((id, i) =>
-              step === 1 && c.removed.includes(id) && !c.returned.includes(id)
-                ? hole(i)
-                : piece(
-                    id,
-                    c.selection === id
-                      ? "chosen"
-                      : c.returned.includes(id)
-                        ? "found"
-                        : "",
-                  ),
-            )
-            .join("") +
-          "</div>";
-        if (!step) {
-          hint = "拖动换位置，或依次点两件";
-          action = button("Wind", "记好了，让风吹一吹");
-        } else if (!solved) {
-          board +=
-            '<div class="tray">' +
-            c.tray
-              .map((id) =>
-                c.returned.includes(id)
-                  ? '<div class="hole">✓</div>'
-                  : piece(id),
-              )
-              .join("") +
-            "</div>";
-          hint = "拖回野餐垫，或点下面的物品";
-          action = button("Hint", "给我线索", "back");
-        } else {
-          hint = "找回了" + namesOf(0, c.removed);
-          action =
-            button("Arrange", "再试记位置", "back") +
-            button("Next", short ? "看我的手记" : "收拾背包");
-        }
-      } else if (step === 2) {
-        const ready = c.pack.length === 3 && c.pack.every((v) => v % 2 === 0);
-        speak = ready
-          ? "铅笔、尺子、橡皮都在上层！"
-          : "先画画，再野餐。上层只能放三件。";
-        board =
-          '<div class="pack">' +
-          [0, 1, 2]
-            .map((i) => (c.pack[i] == null ? hole(i, "＋") : piece(c.pack[i])))
-            .join("") +
-          '</div><div class="rug">' +
-          c.layout
-            .map((id, i) => (c.pack.includes(id) ? hole(i, "·") : piece(id)))
-            .join("") +
-          "</div>";
-        hint = "把画画用品拖进背包，点一下可取出";
-        action = ready
-          ? button("Next", "去种小苗")
-          : button("Check", "试着拿画具");
-      } else if (step === 3) {
-        speak = [
-          "把种子放进土里吧。",
-          "土好干，怎样让它湿润？",
-          "嫩芽探出头了，它需要光！",
-          "新叶长出来了！你还记得它的变化吗？",
-        ][c.growth];
-        board = orchard(c.growth);
-        if (c.growth < 3)
-          board +=
-            '<div class="tray">' +
-            [11, 9, 10]
-              .map((id) => piece(id, id - 9 < c.growth ? "dim" : ""))
-              .join("") +
-            "</div>";
-        hint = [
-          "拖到花盆里，或点一下",
-          "种子已经入土",
-          "种子 → 嫩芽",
-          "种子 → 嫩芽 → 新叶",
-        ][c.growth];
-        if (c.growth === 3) action = button("Next", "合上观察本");
-      } else {
-        speak = "小苗是怎么长大的？按顺序点图。";
-        board =
-          '<div class="tray photo">' +
-          [3, 1, 2]
-            .map(
-              (v) =>
-                '<button data-do="campPhoto' +
-                v +
-                '" aria-label="' +
-                ["", "种子", "嫩芽", "新叶"][v] +
-                '" class="thing ' +
-                (v <= c.sequence ? "found" : "") +
-                '">' +
-                orchard(v) +
-                "</button>",
-            )
-            .join("") +
-          "</div>";
-        hint = c.sequence === 3 ? "种子 → 嫩芽 → 新叶" : "把三幅图连起来讲一讲";
-        if (c.sequence === 3) action = button("Next", "看看我的收获");
-      }
-      openPanel(
-        "春游",
-        landscape +
-          '<div class="camp"><div class="toolbar">' +
-          button("Exit", "‹ 暂停", "back") +
-          '<span class="phase">' +
-          [
-            "铺野餐垫",
-            "找回物品",
-            "收拾背包",
-            "种一株苗",
-            "回想变化",
-            "",
-            "记住位置",
-          ][step] +
-          "</span>" +
-          button("Sound", c.sound ? "声音开" : "声音关", "back") +
-          '</div><div class="say" role="status"><svg viewBox="0 0 200 196"><use href="#bunny"/></svg><span>' +
-          (c.talk || speak) +
-          "</span></div>" +
-          board +
-          '<div class="tip">' +
-          hint +
-          '</div><div class="actions">' +
-          action +
-          "</div></div>",
-      );
-      panel.classList.add("outing");
-      panel.querySelector(".camp button").focus({ preventScroll: true });
-    }
-    let campAudio;
-    function ping(freq) {
-      if (!lesson.camp.sound || !window.AudioContext) return;
-      campAudio ??= new AudioContext();
-      const osc = campAudio.createOscillator(),
-        gain = campAudio.createGain(),
-        t = campAudio.currentTime;
-      osc.frequency.setValueAtTime(freq, t);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.3, t + 0.1);
-      gain.gain.setValueAtTime(0.07, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
-      osc.connect(gain).connect(campAudio.destination);
-      osc.start();
-      osc.stop(t + 0.2);
-    }
-    function campAct(a, drop) {
-      const c = lesson.camp,
-        n = Number(a.match(/[0-9]+$/)?.[0]);
-      if (c.busy && a !== "Exit") return;
-      c.talk = "";
-      if (a === "Exit") {
-        panel.close();
-        return;
-      }
-      if (a === "Sound") c.sound = !c.sound;
-
-      if (a === "Arrange") {
-        c.step = 6;
-        c.map = {
-          hidden: shuffled(c.layout).slice(0, 3),
-          placed: [],
-          first: [],
-          hinted: [],
-          pick: null,
-        };
-      }
-      if (a === "Cover") c.map.ready = true;
-      if (a === "MapHint") {
-        const m = c.map;
-        m.hint = m.pick ?? m.hidden.find((id) => !m.placed.includes(id));
-        if (!m.hinted.includes(m.hint)) m.hinted.push(m.hint);
-        c.talk = "淡淡的轮廓就是它的位置。";
-      }
-      if (a === "Next") {
-        c.step = short ? 5 : c.step === 6 ? 2 : c.step + 1;
-        c.sequence = 0;
-      }
-      if (c.step === 6 && (a.startsWith("Spot") || a.startsWith("Item"))) {
-        const m = c.map;
-        if (!m.ready) return;
-        if (a.startsWith("Item")) {
-          if (!m.hidden.includes(n) || m.placed.includes(n)) return;
-          m.pick = n;
-          c.talk = propNames[n] + "原来在哪里？";
-        }
-        const pos = a.startsWith("Spot") ? n : drop?.dataset.drop;
-        if (pos != null) {
-          if (m.pick === null) c.talk = "先选下面的一件。";
-          else {
-            const id = m.pick,
-              correct = id === c.layout[pos];
-            if (!m.first.some((x) => x.id === id))
-              m.first.push({ id, correct, hint: m.hinted.includes(id) });
-            if (correct) {
-              m.placed.push(id);
-              m.pick = null;
-              if (m.hint === id) m.hint = null;
-              c.talk =
-                m.placed.length === 3
-                  ? "全放回去了！你是怎么记住的？"
-                  : propNames[id] + "放对了！";
-            } else c.talk = "这个位置不对，再想想旁边是什么。";
-          }
-        }
-      }
-      if (a === "Wind") {
-        c.removed = shuffled(c.layout).slice(0, 2);
-        c.tray = shuffled([...c.removed, 6, 7, 8]);
-        c.selection = null;
-        c.busy = true;
-        ping(310);
-        c.removed.forEach((id) =>
-          panel.querySelector('[data-prop="' + id + '"]').classList.add("wind"),
-        );
-        setTimeout(
-          () => {
-            if (c !== lesson.camp) return;
-            c.busy = false;
-            c.step = 1;
-            saveLesson();
-            if (panel.open && panel.classList.contains("outing")) campPage();
-          },
-          matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
-        );
-        return;
-      }
-      if (a === "Hint") {
-        c.clue = true;
-        const id = c.removed.find((i) => !c.returned.includes(i));
-        c.talk = [
-          "能在纸上画线。",
-          "红红的，咬起来脆脆的。",
-          "可以量长度。",
-          "圆圆的，上面有巧克力豆。",
-          "能擦掉铅笔印。",
-          "弯弯的黄水果。",
-        ][id];
-      }
-      if (a === "Check") {
-        const miss = required().filter((i) => !c.pack.includes(i));
-        c.talk =
-          "还缺" +
-          namesOf(0, miss) +
-          "。" +
-          (c.pack.some((v) => v % 2) ? "把吃的放回垫子吧。" : "再找一找。");
-      }
-      if (a.startsWith("Photo") && n > c.sequence) {
-        if (n === c.sequence + 1) {
-          c.sequence++;
-          c.talk = [
-            "",
-            "先是种子。",
-            "对，嫩芽探出头！",
-            "三幅图排好了！讲给小兔听吧。",
-          ][c.sequence];
-        } else {
-          c.changes++;
-          c.talk = "再看看，哪一幅发生得更早？";
-        }
-      }
-      if (a.startsWith("Item") && c.step !== 6) {
-        if (c.step === 0) {
-          const pair = drop?.dataset.prop;
-          if (pair == null && c.selection === null) {
-            c.selection = n;
-            c.talk = "再选一件，和" + propNames[n] + "换位置。";
-          } else {
-            const from = c.layout.indexOf(pair == null ? c.selection : n),
-              to = c.layout.indexOf(pair == null ? n : Number(pair));
-            [c.layout[from], c.layout[to]] = [c.layout[to], c.layout[from]];
-            c.selection = null;
-            c.talk = c.layout
-              .slice(0, 3)
-              .every((v) => v % 2 === c.layout[0] % 2)
-              ? "画具一排，食物一排！按组记一记。"
-              : "摆好了，闭上眼睛想一想。";
-          }
-        } else if (c.step === 1) {
-          if (
-            c.layout.includes(n) &&
-            (!c.removed.includes(n) || c.returned.includes(n))
-          )
-            return;
-          c.tries.push(n);
-          if (c.tries.length === 1) c.firstHint = c.clue;
-          if (c.removed.includes(n)) {
-            c.returned.push(n);
-            c.talk =
-              c.returned.length === 2
-                ? "找齐了！小兔的东西一样都没少。"
-                : propNames[n] + "回来了！再找一件。";
-          } else c.talk = propNames[n] + "原来不在垫子上。再看看空位。";
-        } else if (c.step === 2) {
-          if (c.pack.includes(n)) c.pack = c.pack.filter((v) => v !== n);
-          else if (c.pack.length === 3) {
-            if (drop?.closest(".pack") && drop.dataset.prop != null)
-              c.pack[c.pack.indexOf(+drop.dataset.prop)] = n;
-            else c.talk = "装满了。先点一件取出，或拖到它上面。";
-          } else c.pack.push(n);
-          if (c.pack.length === 3) {
-            c.first ??= [...c.pack];
-            if (!c.talk && c.pack.some((v) => v % 2))
-              c.talk = "画纸铺好了。试试能一次拿齐画具吗？";
-          }
-        } else if (c.step === 3 && c.growth < 3) {
-          if (n === 9 + c.growth) c.growth++;
-          else {
-            c.changes++;
-            c.talk = [
-              "空花盆里先放什么？",
-              "种子还在等水呢。",
-              "让嫩芽晒晒太阳吧。",
-            ][c.growth];
-          }
-        }
-      }
-      ping(c.talk.includes("再看") ? 210 : 450);
-      campPage();
-    }
-    let held = null;
-    panel.addEventListener("pointerdown", (e) => {
-      const src = e.target.closest(".camp [data-prop]");
-      if (!src || !e.isPrimary || e.button !== 0) return;
-      held = { src, x: e.clientX, y: e.clientY, id: e.pointerId };
-      src.setPointerCapture(e.pointerId);
-    });
-    function dropTarget(e) {
-      const t = document.elementFromPoint(e.clientX, e.clientY);
-      return t?.closest(".thing,.hole,.pack,.rug,.sprouts");
-    }
-    panel.addEventListener("pointermove", (e) => {
-      if (!held || held.id !== e.pointerId) return;
-      if (
-        !held.ghost &&
-        Math.hypot(e.clientX - held.x, e.clientY - held.y) > 7
-      ) {
-        const ghost = document.createElement("div");
-        ghost.className = "floatingProp";
-        ghost.innerHTML = held.src.innerHTML;
-        panel.append(ghost);
-        held.ghost = ghost;
-        held.src.style.opacity = ".25";
-      }
-      if (!held.ghost) return;
-      held.ghost.style.left = e.clientX + "px";
-      held.ghost.style.top = e.clientY + "px";
-      panel.querySelector(".target")?.classList.remove("target");
-      dropTarget(e)?.classList.add("target");
-    });
-    function clearGrab() {
-      if (held) {
-        held.src.style.opacity = "";
-        held.ghost?.remove();
-        held = null;
-      }
-      panel.querySelector(".target")?.classList.remove("target");
-    }
-    panel.addEventListener("pointercancel", clearGrab);
-    panel.addEventListener("close", () => {
-      clearGrab();
-      panel.classList.remove("outing");
-    });
-    panel.addEventListener("pointerup", (e) => {
-      if (!held || held.id !== e.pointerId) return;
-      const { src, ghost } = held;
-      const t = dropTarget(e);
-      clearGrab();
-      if (!ghost) return;
-      src.addEventListener("click", (e) => e.stopPropagation(), { once: true });
-      const step = lesson.camp.step;
-      if (
-        (step === 6 && t?.dataset.drop != null) ||
-        (step === 0 && t?.dataset.prop != null) ||
-        (step === 1 && t?.closest(".rug")) ||
-        (step === 2 && t?.closest(src.closest(".pack") ? ".rug" : ".pack")) ||
-        (step === 3 && t?.closest(".sprouts"))
-      )
-        campAct("Item" + src.dataset.prop, t);
-      else campPage();
-    });
-
     function memoryPage(focusAction) {
-      if (lesson.camp) return campPage();
       const previousScroll = panel.scrollTop;
       saveLesson();
       const r = stage <= 3 ? 0 : stage <= 7 ? 1 : 2,
@@ -3859,9 +2750,7 @@
                     : "还可以放 " + (3 - lesson.pack.length) + " 件。")
                 : "点物品放入上层，再点一次取出。";
         html =
-          "<p>" +
-          (index ? "先徒步，再下水。徒步" : "先画画，再野餐。画画") +
-          "要用" +
+          "<p>先徒步，再下水。徒步要用" +
           namesOf(0, needed) +
           "。上层只能放三件。</p>" +
           '<div class="shelf">' +
@@ -3954,9 +2843,7 @@
                 ? "按前后顺序想，最开始埋下了什么？"
                 : r
                   ? "哪些可以写字，哪些可以用来活动？"
-                  : index
-                    ? "路上用什么？下水用什么？"
-                    : "画画用什么？野餐吃什么？") +
+                  : "路上用什么？下水用什么？") +
               "</p>"
             : "") +
           btn("mReveal", "打开核对") +
@@ -4112,7 +2999,7 @@
       else if (a === "mDone") {
         stage = 0;
         done = true;
-        latest = backpack[index][0];
+        latest = seaside[0];
         saveLesson();
         render();
         panel.close();
@@ -4177,21 +3064,6 @@
       );
     }
     function act(a, b) {
-      if (a === "repeatOuting")
-        return openPanel(
-          "再去一次？",
-          "<p>物品会重新摆放，开始后替换本次手记。</p>" +
-            btn("newOuting", "重新出发") +
-            btn("close", "保留手记", true),
-        );
-      if (a === "newOuting") {
-        index = stage = 0;
-        done = false;
-        latest = "";
-        return act("start");
-      }
-      if (a.startsWith("camp")) return campAct(a.slice(4));
-      if (a === "mDone" && lesson.camp) lesson.share = $("campShare").checked;
       if (age === 1 && /^m[A-Z]/.test(a)) return memoryAction(a);
       if (a === "erase")
         return openPanel(
@@ -4248,11 +3120,11 @@
       if (a === "swap") {
         if (stage || (age === 1 && done))
           return openPanel(
-            "换一个练习？",
+            age === 1 ? "重新练习？" : "换一个练习？",
             (age === 1
-              ? "<p>换题会清除这次回想和分享记录。</p>"
+              ? "<p>重新练习会清除这次回想和分享记录。</p>"
               : "<p>换题会结束这次试做。</p>") +
-              btn("switch", "换一个") +
+              btn("switch", age === 1 ? "重新练习" : "换一个") +
               btn(
                 done ? "close" : "resume",
                 done ? "保留记录" : "接着做",
@@ -4262,15 +3134,14 @@
         a = "switch";
       }
       if (a === "switch") {
-        index = 1 - index;
         stage = 0;
         selected.clear();
         done = false;
         if (age === 1) {
-          lesson = freshLesson();
           latest = "";
-          saveLesson();
+          return act("start");
         }
+        index = (index + 1) % plans[age].length;
         panel.close();
         render();
         return;
@@ -4284,7 +3155,6 @@
               lesson.share ? "从家长中心收回" : "给家长看成果卡和记录",
               true,
             ) +
-            (lesson.camp ? btn("repeatOuting", "再去一次春游", true) : "") +
             btn("close", "收好"),
         );
       if (a === "toggleFamily") {
@@ -4302,10 +3172,7 @@
         );
       if (["quick", "start", "resume", "restart", "next"].includes(a)) {
         if (!stage || a === "restart") {
-          if (age === 1) {
-            lesson = freshLesson();
-            if (!index) lesson.camp = freshCamp();
-          }
+          if (age === 1) lesson = freshLesson();
           short = a !== "start";
           stage = 1;
           selected.clear();
@@ -4434,15 +3301,5 @@
     });
     restoreLesson();
     render();
-    if (location.hash === "#spring") {
-      if ((!stage && !done && !index) || lesson.camp) act("start");
-      else
-        openPanel(
-          "出发去春游？",
-          "<p>当前标签页有之前的记录。开始新版春游会替换这次记录。</p>" +
-            btn("newOuting", "开始新版春游") +
-            btn("close", "保留记录", true),
-        );
-    }
   </script>
 </html>

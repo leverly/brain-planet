@@ -71,7 +71,38 @@ const { chromium } = require("playwright"),
             if (w === 390)
               await page.screenshot({ path: "/tmp/recall-" + name + ".png" });
           };
-          await doSteps("swap", "start", "mMove0", "mMove1", "mHide", "close");
+          assert.equal(
+            await page.locator("#title").innerText(),
+            "去海边带什么？",
+          );
+          assert.equal(await page.locator(".swap").isVisible(), false);
+          await doSteps("start", "mMove0", "mMove1", "mHide", "close");
+          if (w === 390) {
+            // 旧版按题目位置保存。下架的题不可串到当前练习，仍在用的题应能续做。
+            const restoreOld = async (index) => {
+              await page.evaluate((index) => {
+                const key = "learning.recall.v2";
+                const record = JSON.parse(sessionStorage.getItem(key));
+                delete record.topic;
+                sessionStorage.setItem(
+                  key,
+                  JSON.stringify({ ...record, index }),
+                );
+              }, index);
+              await page.reload();
+            };
+            await restoreOld(0);
+            assert.equal(await page.locator("#start").innerText(), "开始练习");
+            assert.equal(
+              await page.evaluate(() =>
+                sessionStorage.getItem("learning.recall.v2"),
+              ),
+              null,
+            );
+            await doSteps("start", "mMove0", "mMove1", "mHide", "close");
+            await restoreOld(1);
+            assert.equal(await page.locator("#start").innerText(), "继续练习");
+          }
           await page.reload();
           await click("start");
           assert.match(await contents(), /轻声说/);
@@ -145,7 +176,6 @@ const { chromium } = require("playwright"),
             "growth",
             "erase",
             "eraseYes",
-            "swap",
             "quick",
             "mHide",
             "mReveal",
@@ -162,13 +192,18 @@ const { chromium } = require("playwright"),
             "start",
             "toggleFamily",
             "close",
-            "growth",
-            "erase",
-            "eraseYes",
+            "swap",
+            "close",
           );
+          assert.equal(
+            await page.locator("#start").innerText(),
+            "看我的成果卡",
+          );
+          await doSteps("swap", "switch");
+          assert.match(await contents(), /泳镜/);
+          await doSteps("close", "growth", "erase", "eraseYes");
           if (w === 390) {
             await doSteps(
-              "swap",
               "quick",
               "mHide",
               "mReveal",

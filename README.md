@@ -2,7 +2,7 @@
 
 ## 学习力天天练
 
-[分龄首页](产品设计/学习力天天练首页.html)覆盖小一二、小三四、小五六和初中四个学段。孩子可以从六项能力中选一项练习，也可以直接进入[小学三四年级春游样课](产品设计/学习力天天练首页.html#spring)。下载后用浏览器打开单个 HTML 文件即可体验。
+[分龄首页](产品设计/学习力天天练首页.html)覆盖小一二、小三四、小五六和初中四个学段。孩子可以开始今日练习，也可以自主选择六项能力中的一项练习。下载后用浏览器打开单个 HTML 文件即可体验。
 
 ## 探险图鉴
 
@@ -115,7 +115,6 @@ node tests/migration.cjs
 
 ```sh
 node tests/learning-home.cjs
-node tests/spring-lesson.cjs
 node tests/atlas-touch.cjs
 node tests/atlas-play.cjs
 node tests/finish-browser.cjs
