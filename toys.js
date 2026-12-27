@@ -15,6 +15,12 @@ function pieceToy(p, i, turn) {
 }
 function setupToys(i) {
   const panel = $(".stage");
+  if (voyageFor(i)?.studio) {panel.classList.add("studio");return;}
+  if (voyageFor(i)) {
+    panel.classList.add("voyage");
+    panel.style.setProperty("--atlas-y", 0.32 + (i - firstFleet) * 33.12 + "%");
+    return;
+  }
   // Reef has its own full-bleed painting. Other phones use portrait backgrounds.
   const scene = i > 3 ? i - 1 : i;
   panel.style.setProperty(

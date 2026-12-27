@@ -9,6 +9,7 @@ const names = [
   "闪烁方格",
   "找异类",
   "七巧板",
+  ...voyages.map((v) => v.name),
 ];
 const types = [
     "全部游戏",
@@ -17,8 +18,11 @@ const types = [
     "逻辑策略",
     "记忆训练",
     "空间想象",
+    "科学编程",
+    "语言文字",
+    "规划自主",
   ],
-  cat = [1, 2, 3, 3, 2, 5, 4, 4, 1, 5],
+  cat = [1, 2, 3, 3, 2, 5, 4, 4, 1, 5, ...voyages.map((v) => v.type)],
   ages = [
     "7–15",
     "9–15",
@@ -30,6 +34,7 @@ const types = [
     "7–15",
     "7–12",
     "7–15",
+    ...voyages.map((v) => v.age),
   ];
 const bg = [
   "#84ccff",
@@ -42,6 +47,7 @@ const bg = [
   "#989aff",
   "#87e2e2",
   "#93c4ff",
+  ...voyages.map((v) => v.sky),
 ];
 const icons = {
   home: "M3 10L12 3L21 10V20H15V14H9V20H3Z",
@@ -67,7 +73,7 @@ const $ = (s) => document.querySelector(s),
   dlg = $("dialog");
 let data = JSON.parse(localStorage.brain1 || "null") || {
     fav: [],
-    done: Array(10).fill(0),
+    done: [],
     minutes: 15,
   },
   tab = 0,
@@ -77,6 +83,7 @@ let data = JSON.parse(localStorage.brain1 || "null") || {
   level = 0,
   token = 0,
   last = Date.now();
+data.done = names.map((_, i) => data.done?.[i] ?? 0);
 function save() {
   localStorage.brain1 = JSON.stringify(data);
 }
@@ -90,7 +97,7 @@ function modal(s) {
 function head() {
   $("#bar").innerHTML =
     btn(
-      svg("-65 -50 130 100", planet(0, 0, 1)) + "脑力星球",
+      compassMark() + "脑力星球",
       "home(0,0)",
       "brand",
     ) +
@@ -124,28 +131,37 @@ function parentPanel() {
           ),
         )
         .join("") +
-      "<p>提醒可关闭，不强制锁屏。回到大厅再开局或刷新后重新计时。收藏和完成次数只保存在本机浏览器。</p>" +
+      "<p>提醒会在练习下方显示 10 秒，无需确认。回到大厅再开局或刷新后重新计时。收藏和完成次数只保存在本机浏览器。</p>" +
       btn("完成", "dlg.close()", "primary"),
   );
 }
-let startTime = 0;
-setInterval(() => {
-  if (id >= 0 && !dlg.open && Date.now() - startTime >= data.minutes * 60000) {
-    startTime = Date.now();
-    modal(
-      "<h2>休息一下吧</h2><p>放松双手，看看远处。</p>" +
-        btn("回到大厅", "home(0,0)", "primary") +
-        btn("继续本局", "dlg.close()"),
-    );
+let startTime = 0, restUntil = 0;
+function showRestNote() {
+  if (id < 0) return;
+  const now = Date.now();
+  const note = $(".rest-note");
+  if (!ended && !dlg.open && data.minutes > 0 && now - startTime >= data.minutes * 60000) {
+    startTime = now;
+    restUntil = now + 10000;
   }
-}, 1000);
+  if (now >= restUntil) {
+    note?.remove();
+    return;
+  }
+  // No focus, scrolling or acknowledgement. A new round only inherits
+  // the remaining display time, never a fresh timer or a second reminder.
+  if (!note)
+    $(".play").insertAdjacentHTML(
+      "beforeend",
+      '<div class="rest-note" role="status">放松双手，看看远处吧。</div>',
+    );
+}
+setInterval(showRestNote, 1000);
 function matches(i) {
+  const [low, high] = ages[i].split("–").map(Number);
   return (
-    (!age ||
-      age == 2 ||
-      (age == 1 && i != 1) ||
-      (age == 3 && ages[i].endsWith("15"))) &&
-    (!filter || filter == cat[i]) &&
+    (!age || (low <= [0, 9, 12, 15][age] && high >= [0, 7, 10, 13][age])) &&
+    (!filter || (filter === -1 ? !!voyageFor(i)?.studio : filter === cat[i])) &&
     (tab != 1 || data.fav.includes(i))
   );
 }
@@ -158,6 +174,7 @@ function fav(i) {
 }
 function home(t = tab, f = filter) {
   token++;
+  restUntil = 0;
   dlg.close();
   stars = loadStars();
   run = null;
@@ -167,16 +184,10 @@ function home(t = tab, f = filter) {
   head();
   let list = names.map((_, i) => i).filter(matches);
   main.innerHTML =
-    (tab == 0
-      ? '<section class="hero"><div><small>✦　7–15 岁益智乐园</small><h1>开启脑力大冒险<span>！</span></h1><p>动动脑，试一试，发现你的拿手游戏。</p>' +
-        btn(icon("play", "currentColor") + "随机推荐", "randomGame()", "sun") +
-        "</div>" +
-        hero() +
-        "</section>"
-      : "") +
+    (tab === 0 ? coverStory(list) : "") +
     '<div class="line"><h2>' +
     icon(["pad", "heart", "chart"][tab]) +
-    ["游戏大厅", "我的收藏", "成长记录"][tab] +
+    ["探索图鉴", "我的收藏", "成长记录"][tab] +
     "</h2>" +
     (tab == 2
       ? "累计完成 " + names.reduce((a, _, i) => a + countWins(i), 0) + " 局"
@@ -198,9 +209,13 @@ function home(t = tab, f = filter) {
     (tab == 2
       ? ""
       : '<div class="chips">' +
-        types
-          .map((x, i) =>
-            btn(x, "home(tab," + i + ")", filter == i ? "primary" : ""),
+        [0, -1, ...types.slice(1).map((_, i) => i + 1)]
+          .map((i) =>
+            btn(
+              i === -1 ? "本期上新" : types[i],
+              "home(tab," + i + ")",
+              filter === i ? "primary" : i === -1 ? "newFilter" : "",
+            ),
           )
           .join("") +
         "</div>") +
@@ -214,7 +229,7 @@ function home(t = tab, f = filter) {
           '"><div style="background:linear-gradient(145deg,#ffffff40,transparent),' +
           bg[i] +
           '">' +
-          art(i) +
+          plate(i) +
           '<small class="levelPatch">' +
           cardProgress(i) +
           "</small>" +
@@ -244,6 +259,8 @@ function home(t = tab, f = filter) {
         btn("浏览全部", "age=0;home(0,0)", "primary") +
         "</center>"
       : "");
+  const active=$(".chips .primary");
+  if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-44);
 }
 function randomGame() {
   let l = names.map((_, i) => i).filter(matches);

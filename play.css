@@ -13,7 +13,7 @@ main:has(.stage) {
   min-height: 100svh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   --height: clamp(385px, 39vw, 66svh);
   font-weight: 600;
 }
@@ -340,7 +340,7 @@ main:has(.stage) {
     0 6px #87cfe8,
     0 11px 23px #14386980;
 }
-#area svg path {
+:where(.stage:not(.voyage,.studio)) #area svg path {
   stroke: white;
   stroke-width: 1.5;
   cursor: pointer;

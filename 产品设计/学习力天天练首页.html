@@ -1,0 +1,4448 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>学习力天天练</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f7ff;
+      color: #21294d;
+      font:
+        16px/1.55 "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      --violet: #5945de;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 16px;
+      touch-action: manipulation;
+    }
+    button:focus-visible {
+      outline: 3px solid #2784e5;
+      outline-offset: 3px;
+    }
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+    .ic {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #eceefa;
+    }
+    .bar,
+    main {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    .bar,
+    nav,
+    .profile,
+    .row,
+    .tag,
+    .actions,
+    .brand,
+    .sectionHead,
+    h2 {
+      display: flex;
+      align-items: center;
+    }
+    .bar,
+    .row,
+    .sectionHead {
+      justify-content: space-between;
+    }
+    .bar {
+      height: 78px;
+    }
+    .brand {
+      gap: 10px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #5036cf;
+      letter-spacing: 1px;
+    }
+    .brand svg {
+      width: 49px;
+    }
+    nav {
+      gap: 14px;
+    }
+    nav button,
+    .adult {
+      padding: 0 18px;
+      color: #646d91;
+    }
+    nav .selected,
+    .adult {
+      color: var(--violet);
+      background: #f0edff;
+    }
+    .profile {
+      gap: 18px;
+    }
+    .face {
+      border-radius: 50%;
+      background: #cbebff;
+      box-shadow:
+        0 0 0 2px white,
+        0 0 0 4px #e1e5ff;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+    }
+    main {
+      padding: 28px 0 50px;
+    }
+    .hero {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse at 75% 70%, #b295ff 0, transparent 47%),
+        linear-gradient(116deg, #4935c2, #6550e5 45%, #866aff);
+      color: white;
+      box-shadow: 0 8px 18px #5245aa16;
+      padding: 38px 46px 41px;
+    }
+    .cosmos {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 59%;
+      height: 94%;
+      top: 5%;
+      z-index: -1;
+    }
+    .tag {
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .tag span,
+    .tag strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag strong {
+      background: #ffffff25;
+      border-radius: 30px;
+      padding: 6px 14px;
+    }
+    .tag span {
+      color: #f3eeff;
+    }
+    .tag .ic {
+      width: 18px;
+      height: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(35px, 4vw, 52px);
+      line-height: 1.2;
+      margin: 22px 0 10px;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    .hero p {
+      font-size: 18px;
+      margin: 0;
+      color: #f5f2ff;
+      max-width: 48%;
+    }
+    .actions {
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .go {
+      background: linear-gradient(#ffed86, #ffd44c);
+      color: #573610;
+      box-shadow:
+        0 5px #eca529,
+        inset 0 2px #fff7ae;
+      padding: 0 30px;
+      height: 56px;
+      font-size: 20px;
+      border-radius: 20px;
+    }
+    .short {
+      border: 1.5px solid #ffffff65;
+      background: #35228f50;
+      padding: 0 18px;
+      height: 53px;
+      border-radius: 19px;
+    }
+    .swap {
+      position: absolute;
+      right: 24px;
+      top: 22px;
+      background: #32239156;
+      padding: 0 14px;
+      font-size: 14px;
+      min-height: 44px;
+      border-radius: 24px;
+    }
+    .swap .ic {
+      width: 18px;
+    }
+    h2 {
+      font-size: 23px;
+      margin: 0;
+      gap: 10px;
+      letter-spacing: 0.4px;
+    }
+    h2 .ic {
+      color: #7156ed;
+      width: 26px;
+      height: 26px;
+      stroke-width: 2.2;
+    }
+    .sectionHead {
+      margin: 26px 0 13px;
+    }
+    .link {
+      color: var(--violet);
+      font-size: 15px;
+      gap: 4px;
+    }
+    .link .ic {
+      width: 17px;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+    }
+    .tile {
+      flex-direction: column;
+      gap: 5px;
+      background: linear-gradient(155deg, var(--t), #fff 105%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 3px 0 var(--line);
+      padding: 14px 0 18px;
+      font-size: 18px;
+    }
+    .pic {
+      width: 88px;
+      height: 78px;
+      filter: drop-shadow(0 4px 3px #2e30641c);
+    }
+    .tile small {
+      font-size: 13px;
+      color: #69728c;
+      font-weight: 500;
+    }
+    .note {
+      border: 1px solid #e4e7f7;
+      padding: 18px 25px;
+      background: #fff;
+      box-shadow: 0 3px #e9eaf9;
+      border-radius: 24px;
+      display: flex;
+      gap: 19px;
+      align-items: center;
+    }
+    .note h3 {
+      font-size: 19px;
+      margin: 0 0 4px;
+    }
+    .note p {
+      margin: 0;
+      color: #616d8c;
+    }
+    .note button {
+      margin-left: auto;
+      background: #efebff;
+      color: #5a43d8;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+    .note > svg {
+      width: 66px;
+    }
+    dialog {
+      border: 0;
+      border-radius: 27px;
+      width: min(440px, 92vw);
+      max-height: 85dvh;
+      padding: 24px;
+      color: inherit;
+      box-shadow: 0 12px 80px #1710373b;
+    }
+    dialog::backdrop {
+      background: #19154277;
+      backdrop-filter: blur(4px);
+    }
+    dialog p {
+      color: #525c7e;
+    }
+    dialog h2 {
+      font-size: 21px;
+    }
+    dialog .close {
+      width: 44px;
+      background: #f3f3ff;
+    }
+    dialog button.wide {
+      background: #644ae7;
+      color: white;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+    }
+    dialog button.pale {
+      background: #f0edff;
+      color: #5036cf;
+    }
+    .box {
+      background: #f6f6ff;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+      line-height: 1.8;
+    }
+    .opts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .opts button {
+      background: #eef0ff;
+      padding: 8px 12px;
+    }
+    .opts [aria-pressed="true"] {
+      background: #6044d6;
+      color: white;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .items span {
+      padding: 14px 3px;
+      border-radius: 16px;
+      background: #eef2ff;
+      text-align: center;
+      font-weight: 700;
+    }
+    .items span:nth-child(even) {
+      background: #fff2d9;
+    }
+    textarea {
+      font: inherit;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cad0ed;
+      resize: vertical;
+      padding: 12px;
+    }
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+    .list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f5f5ff;
+      padding: 13px;
+      border-radius: 12px;
+    }
+    input {
+      accent-color: var(--violet);
+      width: 20px;
+      height: 20px;
+    }
+    dialog small {
+      color: #596584;
+    }
+    button:hover {
+      filter: brightness(0.97);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: transform 0.16s;
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      @media (hover: hover) {
+        .tile:hover,
+        .go:hover {
+          transform: translateY(-3px);
+        }
+      }
+    }
+    @media (max-width: 950px) {
+      nav {
+        gap: 3px;
+      }
+      nav button,
+      .adult {
+        padding: 0 10px;
+        font-size: 14px;
+      }
+      .hero {
+        padding: 30px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      .cosmos {
+        width: 57%;
+        top: 10px;
+      }
+      .tiles {
+        gap: 10px;
+      }
+      .tile {
+        font-size: 16px;
+      }
+      .pic {
+        width: 72px;
+        height: 64px;
+      }
+      .face {
+        display: none;
+      }
+      .actions {
+        gap: 10px;
+      }
+      .go {
+        font-size: 17px;
+        padding: 0 19px;
+      }
+      .short {
+        padding: 0 12px;
+        font-size: 15px;
+      }
+    }
+    @media (max-width: 760px) {
+      .bar {
+        height: 64px;
+      }
+      .brand {
+        font-size: 20px;
+        gap: 6px;
+      }
+      .brand svg {
+        width: 39px;
+      }
+      .adult {
+        background: none;
+        padding: 0 4px;
+        min-height: 44px;
+      }
+      .adult .ic {
+        width: 18px;
+      }
+      .bar,
+      main {
+        width: min(92%, 540px);
+      }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-top: 1px solid #eaebf6;
+        padding: 6px 4% max(7px, env(safe-area-inset-bottom));
+        z-index: 2;
+        justify-content: space-around;
+        box-shadow: 0 -4px 18px #44378108;
+      }
+      nav button {
+        font-size: 12px;
+        flex-direction: column;
+        gap: 1px;
+        width: 30%;
+        padding: 4px 0;
+        border-radius: 15px;
+      }
+      nav button.selected {
+        background: none;
+      }
+      nav .ic {
+        width: 24px;
+        height: 24px;
+      }
+      main {
+        padding: 14px 0 calc(95px + env(safe-area-inset-bottom));
+      }
+      .hero {
+        padding: 18px 19px 21px;
+        border-radius: 25px;
+      }
+      .tag {
+        gap: 8px;
+        font-size: 12px;
+      }
+      .tag strong {
+        padding: 5px 10px;
+      }
+      .tag .ic {
+        width: 15px;
+        height: 15px;
+      }
+      .swap {
+        top: 11px;
+        right: 11px;
+        font-size: 13px;
+        gap: 4px;
+        padding: 0 9px;
+        background: none;
+        min-height: 44px;
+      }
+      .hero h1 {
+        font-size: clamp(26px, 7.4vw, 35px);
+        margin: 14px 0 6px;
+      }
+      .hero p {
+        max-width: none;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .cosmos {
+        position: relative;
+        inset: auto;
+        width: calc(100% + 38px);
+        margin: 5px -19px 0;
+        height: clamp(157px, 46vw, 218px);
+      }
+      .actions {
+        margin-top: 0;
+        gap: 10px;
+      }
+      .actions button {
+        height: 48px;
+        border-radius: 16px;
+        white-space: nowrap;
+      }
+      .go {
+        flex: 1;
+        gap: 5px;
+        padding: 0 10px;
+        font-size: 17px;
+      }
+      .short {
+        font-size: 14px;
+        gap: 5px;
+        min-width: 37%;
+        padding: 0 10px;
+      }
+      .actions .ic {
+        width: 18px;
+      }
+      .sectionHead {
+        margin: 14px 2px 7px;
+      }
+      h2 {
+        font-size: 19px;
+        gap: 7px;
+      }
+      h2 .ic {
+        width: 22px;
+        height: 22px;
+      }
+      .link {
+        font-size: 13px;
+        min-height: 44px;
+      }
+      .tiles {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px 10px;
+      }
+      .tile {
+        padding: 8px 0 10px;
+        gap: 0;
+        border-radius: 18px;
+        font-size: 15px;
+      }
+      .tile small {
+        display: none;
+      }
+      .pic {
+        width: 66px;
+        height: 58px;
+      }
+      .note {
+        padding: 13px 12px;
+        gap: 10px;
+        border-radius: 18px;
+      }
+      .note > svg {
+        width: 44px;
+      }
+      .note p {
+        font-size: 13px;
+      }
+      .note h3 {
+        font-size: 16px;
+      }
+      .note button {
+        font-size: 13px;
+        padding: 0 10px;
+      }
+      .note .ic {
+        display: none;
+      }
+      dialog {
+        padding: 18px;
+      }
+    }
+
+    .grade {
+      display: flex;
+      align-items: center;
+      margin-right: auto;
+      margin-left: 22px;
+      position: relative;
+    }
+    .grade select {
+      appearance: none;
+      background: #f3f4fc;
+      color: #3b4570;
+      border: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 0 31px 0 13px;
+      border-radius: 13px;
+      height: 44px;
+      cursor: pointer;
+    }
+    .grade:after {
+      content: "";
+      position: absolute;
+      right: 13px;
+      top: 17px;
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      border: solid #697393;
+      border-width: 0 2px 2px 0;
+      pointer-events: none;
+    }
+    nav {
+      margin-right: auto;
+    }
+    .hero {
+      padding: 28px 40px 34px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 3.5vw, 46px);
+      margin: 17px 0 9px;
+    }
+    .actions {
+      margin-top: 22px;
+    }
+    .tag strong {
+      background: #38239b65;
+    }
+    .tag span {
+      color: white;
+    }
+    .hero .cosmos {
+      width: 56%;
+    }
+    .sectionHead {
+      margin: 22px 0 12px;
+    }
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .skill {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto 1fr auto;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      align-items: start;
+      justify-items: start;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: linear-gradient(115deg, var(--light), var(--color));
+      border-radius: 22px;
+      box-shadow: 0 3px var(--line);
+      padding: 18px 21px;
+      gap: 5px;
+      color: #222944;
+    }
+    .skill b {
+      font-size: 21px;
+      letter-spacing: 0.6px;
+    }
+    .skill span {
+      font-size: 15px;
+      color: #3d4965;
+      font-weight: 550;
+      grid-column: 1;
+    }
+    .skill small {
+      grid-column: 1;
+      font-size: 13px;
+      color: var(--ink);
+      background: #ffffffc9;
+      padding: 4px 11px;
+      border-radius: 21px;
+      margin-top: 7px;
+    }
+    .skill .pic {
+      width: 93px;
+      height: 87px;
+      grid-area: 1/2/4/3;
+      align-self: center;
+    }
+    .skill:before,
+    .skill:after {
+      content: "";
+      position: absolute;
+      right: -3%;
+      top: 3%;
+      width: 137px;
+      height: 137px;
+      border-radius: 50%;
+      background: #ffffff44;
+      z-index: -1;
+    }
+    .skill:after {
+      transform: rotate(-28deg);
+      width: 162px;
+      height: 54px;
+      top: 34%;
+      border: 2px solid #ffffff87;
+      background: none;
+    }
+    .skill:hover {
+      transform: translateY(-2px);
+    }
+    .tile {
+      background: white;
+      box-shadow: 0 2px #e5e9fa;
+      border-color: #e6eaf6;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: row;
+      padding: 10px 4px;
+      font-size: 15px;
+      gap: 7px;
+    }
+    .tile .pic {
+      width: 40px;
+      height: 40px;
+    }
+    .tile small {
+      display: none;
+    }
+    .link {
+      font-size: 14px;
+    }
+    .badge {
+      font-size: 13px;
+      color: #5650a8;
+      background: #efeefe;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-weight: 600;
+    }
+    .skill .task {
+      display: block;
+      text-align: left;
+      grid-area: 1/1/3/2;
+    }
+    .task span {
+      display: block;
+      margin-top: 4px;
+    }
+    .task::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .skill .apply {
+      position: relative;
+      grid-column: 1;
+      color: var(--ink);
+    }
+    .skill .apply small {
+      margin: 0;
+      font-weight: 650;
+    }
+    .apply:hover small {
+      background: white;
+    }
+    #practice {
+      scroll-margin-top: 16px;
+    }
+    #panel h3 {
+      font-size: 16px;
+      margin: 17px 0 5px;
+    }
+    .box p {
+      margin: 0;
+    }
+    .box p + p {
+      margin-top: 10px;
+    }
+    .itemLine {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .itemLine b {
+      width: 85px;
+      flex-shrink: 0;
+    }
+    .items {
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    }
+    body[data-age="0"] .items span {
+      font-size: 29px;
+    }
+    body[data-age="3"] .hero {
+      background: linear-gradient(108deg, #17294b, #1d4771 62%, #137f95);
+      border-radius: 19px;
+    }
+    body[data-age="3"] .skill {
+      background: linear-gradient(125deg, #fff, var(--light));
+      border-radius: 15px;
+      box-shadow: none;
+    }
+    body[data-age="3"] .skill:after,
+    body[data-age="3"] .skill:before,
+    body[data-age="3"] .cosmos,
+    body[data-age="3"] .face {
+      display: none;
+    }
+    .diagram {
+      display: none;
+    }
+    body[data-age="3"] .diagram {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      right: 8%;
+      height: 86%;
+      width: 40%;
+      top: 8%;
+    }
+    body[data-age="3"] .go {
+      background: #93f7da;
+      box-shadow: none;
+      border-radius: 13px;
+      color: #12445b;
+    }
+    body[data-age="3"] .profile {
+      gap: 0;
+    }
+    @media (max-width: 980px) {
+      .grade {
+        margin-left: 10px;
+      }
+      .hero {
+        padding: 25px;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+      .skill {
+        padding: 14px;
+        gap: 4px;
+      }
+      .skill b {
+        font-size: 18px;
+      }
+      .skill span {
+        font-size: 13px;
+      }
+      .skill .pic {
+        width: 63px;
+        height: 65px;
+      }
+      .skill:before {
+        width: 99px;
+        height: 99px;
+        top: 14%;
+      }
+      .skill:after {
+        width: 112px;
+        height: 44px;
+      }
+      .tile .pic {
+        width: 30px;
+      }
+      .tile {
+        gap: 3px;
+        font-size: 14px;
+      }
+      .brand {
+        font-size: 20px;
+      }
+      .brand svg {
+        width: 38px;
+      }
+      .profile {
+        gap: 0;
+      }
+      .face {
+        display: none;
+      }
+    }
+    @media (max-width: 760px) {
+      .brand {
+        font-size: 18px;
+        gap: 5px;
+        letter-spacing: 0;
+      }
+      .grade select {
+        font-size: 13px;
+        padding: 0 24px 0 10px;
+      }
+      .grade:after {
+        right: 9px;
+      }
+      .bar {
+        height: 60px;
+      }
+      .adult {
+        font-size: 13px;
+        gap: 4px;
+      }
+      .hero {
+        padding: 16px 16px 18px;
+      }
+      .hero h1 {
+        font-size: clamp(24px, 6vw, 30px);
+        margin: 14px 0 6px;
+      }
+      .hero p {
+        max-width: 60%;
+        min-height: 48px;
+      }
+      .hero .cosmos,
+      body[data-age="3"] .diagram {
+        position: absolute;
+        inset: auto -13% 19% auto;
+        width: 68%;
+        height: 63%;
+        margin: 0;
+      }
+      .hero
+        .cosmos
+        > g:not(:nth-of-type(6)):not(:nth-of-type(7)):not(:nth-of-type(8)),
+      .hero .cosmos > path {
+        display: none;
+      }
+      .hero .cosmos {
+        width: 69%;
+        right: -12%;
+        bottom: 26%;
+        height: 54%;
+      }
+      .hero .cosmos > g:nth-of-type(8) {
+        display: none;
+      }
+      .hero p {
+        max-width: 57%;
+      }
+      .tag {
+        font-size: 12px;
+        gap: 6px;
+      }
+      .tag strong {
+        padding: 5px 8px;
+      }
+      .swap {
+        font-size: 12px;
+        top: 8px;
+        right: 6px;
+      }
+      .actions {
+        margin-top: 16px;
+      }
+      .actions button {
+        height: 44px;
+      }
+      .actions .go {
+        font-size: 16px;
+      }
+      .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .skill {
+        padding: 12px 11px 11px;
+        border-radius: 17px;
+        display: block;
+        min-height: 114px;
+      }
+      .skill b {
+        display: block;
+        font-size: 17px;
+        letter-spacing: 0;
+      }
+      .skill span {
+        display: block;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .skill small {
+        font-size: 11px;
+        padding: 3px 7px;
+        display: inline-block;
+        margin-top: 9px;
+      }
+      .skill .pic {
+        position: absolute;
+        width: 47px;
+        height: 45px;
+        right: 4px;
+        bottom: 4px;
+        z-index: -1;
+      }
+      .skill:before {
+        top: auto;
+        right: -16px;
+        bottom: -12px;
+        width: 74px;
+        height: 74px;
+      }
+      .skill:after {
+        top: auto;
+        bottom: 8px;
+        right: -18px;
+        width: 88px;
+        height: 29px;
+      }
+      .sectionHead {
+        margin: 11px 0 6px;
+      }
+      .sectionHead h2 {
+        font-size: 18px;
+      }
+      .link {
+        font-size: 13px;
+      }
+      .tiles {
+        gap: 8px;
+      }
+      .tile {
+        padding: 6px 2px;
+      }
+      .tile .pic {
+        width: 29px;
+        height: 31px;
+      }
+      .badge {
+        font-size: 12px;
+      }
+      body[data-age="3"] .diagram {
+        width: 43%;
+        right: -2%;
+        height: 56%;
+        bottom: 22%;
+      }
+      body[data-age="3"] .hero h1 {
+        font-size: clamp(19px, 5.8vw, 23px);
+      }
+    }
+    @media (max-width: 370px) {
+      .brand svg {
+        width: 30px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      .grade {
+        margin-left: 5px;
+      }
+      .grade select {
+        font-size: 12px;
+      }
+      .adult {
+        font-size: 12px;
+      }
+      .hero h1 {
+        font-size: 21px;
+      }
+      .hero p {
+        font-size: 13px;
+      }
+      .skill .pic {
+        width: 32px;
+        height: 32px;
+        right: 1px;
+        bottom: 3px;
+      }
+      .skill {
+        padding: 10px 8px;
+      }
+      .skill span {
+        font-size: 12px;
+      }
+      .skill small {
+        font-size: 10px;
+      }
+      .tile {
+        font-size: 13px;
+      }
+      .hero .cosmos {
+        bottom: 26%;
+        height: 48%;
+      }
+      .hero .tag .ic {
+        display: none;
+      }
+      .tag {
+        font-size: 11px;
+      }
+      .skill small {
+        padding: 3px 5px;
+      }
+      .hero h1 {
+        font-size: 20px;
+      }
+    }
+    .bar {
+      white-space: nowrap;
+    }
+    @media (min-width: 761px) and (max-width: 1030px) {
+      .bar .ic,
+      .bar .face {
+        display: none;
+      }
+      .bar button {
+        padding: 0 8px;
+        font-size: 15px;
+      }
+      .bar .brand {
+        font-size: 18px;
+        letter-spacing: 0;
+      }
+      .bar .grade {
+        margin-left: 8px;
+      }
+      .bar nav {
+        gap: 2px;
+      }
+    }
+    @media (max-width: 440px) {
+      .brand svg,
+      .adult .ic {
+        display: none;
+      }
+      .brand {
+        font-size: 16px;
+        letter-spacing: 0;
+      }
+      .adult {
+        padding: 0 3px;
+      }
+    }
+    @media (max-width: 350px) {
+      .brand {
+        font-size: 14px;
+      }
+      .grade select {
+        padding-left: 5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skill:hover {
+        transform: none;
+      }
+    }
+    .memo {
+      background: #f3f6ff;
+      color: #34396d;
+      padding: 13px 15px;
+      border-left: 4px solid #9581ef;
+      border-radius: 12px;
+      margin: 12px 0;
+      line-height: 1.65;
+    }
+    .recall-grid,
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .recall-grid button {
+      padding: 8px 3px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+    .shelf span,
+    .shelf button {
+      text-align: center;
+      padding: 10px 0;
+      border: 1px dashed #9e7333;
+      background: #fff6dc;
+      color: #785216;
+      border-radius: 10px;
+    }
+    .share {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .share input {
+      height: 22px;
+      width: 22px;
+      accent-color: #6044d6;
+    }
+    #panel .row {
+      position: sticky;
+      top: -16px;
+      background: #fff;
+      z-index: 2;
+      padding: 6px 0;
+    }
+    @media (max-width: 370px) {
+      #panel {
+        padding: 16px;
+      }
+      #panel .row {
+        top: -16px;
+      }
+      .recall-grid button {
+        font-size: 13px;
+      }
+    }
+    .trail {
+      display: flex;
+      gap: 5px;
+      margin: 3px 0 6px;
+    }
+    .trail i {
+      flex: 1;
+      height: 5px;
+      background: #ebeaf7;
+      border-radius: 5px;
+    }
+    .trail i.past {
+      background: #7bcab0;
+    }
+    .trail i.here {
+      background: #7753eb;
+    }
+    .illustrated {
+      display: grid;
+      gap: 4px;
+      justify-items: center;
+    }
+    .illustrated i,
+    .finding i {
+      font: normal 26px/1.2 system-ui;
+    }
+    .buddy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #edf9f4;
+      border: 1px solid #bfe7db;
+      color: #175b50;
+      padding: 9px 11px;
+      border-radius: 16px;
+      line-height: 1.5;
+      font-size: 15px;
+      margin: 12px 0;
+    }
+    .buddy svg {
+      width: 44px;
+      height: 44px;
+    }
+    .retell {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px dashed #bfbadf;
+    }
+    .retell p {
+      text-align: center;
+      font-size: 14px;
+    }
+    .harvest {
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #dfdcfa;
+      margin: 12px 0;
+      background: white;
+      color: #31375c;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .harvest header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(120deg, #4b3bb3, #8365eb);
+      padding: 14px 15px;
+      color: white;
+      position: static;
+    }
+    .harvest header svg {
+      width: 72px;
+      height: 72px;
+    }
+    #panel .harvest h3 {
+      font-size: 21px;
+      color: white;
+      margin: 3px 0;
+    }
+    #panel .harvest small {
+      color: #f1edff;
+    }
+    .finding {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px dashed #dfdcfa;
+      margin: 0 13px;
+      padding: 11px 0;
+    }
+    .finding i {
+      font-size: 22px;
+    }
+    .takeaway {
+      padding: 12px 14px;
+      color: #155c50;
+      background: #e6f8ef;
+    }
+    #panel details {
+      margin: 12px 0;
+    }
+    #panel summary {
+      color: #5241ad;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .buddy,
+      .harvest {
+        animation: popIn 0.22s ease-out;
+      }
+      .recall-grid [aria-pressed="true"] i {
+        animation: popIn 0.2s ease-out;
+      }
+      @keyframes popIn {
+        from {
+          transform: translateY(4px) scale(0.97);
+          opacity: 0.65;
+        }
+      }
+    }
+    #panel.outing {
+      background: #b6ebff;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      overflow: auto;
+      color: #1b4647;
+      font-family: ui-rounded, "PingFang SC", sans-serif;
+    }
+    .outing > .row {
+      display: none;
+    }
+    .outing #body {
+      min-height: 100%;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(
+        #76d4fc 0%,
+        #dbfaff 42%,
+        #b7df68 43%,
+        #86cb55
+      );
+    }
+    .viewHill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .camp {
+      width: min(94vw, 760px);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 max(14px, env(safe-area-inset-bottom));
+      gap: clamp(7px, 1.7vh, 18px);
+      --piece: clamp(65px, min(24vw, 14vh), 130px);
+    }
+    .camp .toolbar,
+    .camp .say,
+    .camp .actions,
+    .camp .tray,
+    .camp .pack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .camp .toolbar {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .camp .toolbar button,
+    .camp .back,
+    .camp .phase {
+      background: #ffffffe6;
+      box-shadow: 0 3px 0 #225e722b;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: 23px;
+      color: #225774;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .camp .phase {
+      display: flex;
+      align-items: center;
+      color: #18614f;
+    }
+    .camp .say {
+      font-weight: 800;
+      font-size: clamp(16px, 3.5vw, 23px);
+      margin-top: 4px;
+      text-align: left;
+      line-height: 1.4;
+      max-width: 96%;
+      color: #18475b;
+    }
+    .say svg {
+      width: clamp(64px, 13vw, 108px);
+      height: auto;
+      filter: drop-shadow(0 5px 0 #14587925);
+    }
+    .say span {
+      background: #fffdf4;
+      padding: 13px 18px;
+      border-radius: 24px 24px 24px 5px;
+      box-shadow: 0 5px 0 #285f7328;
+    }
+    .camp .rug {
+      display: grid;
+      grid-template-columns: repeat(3, var(--piece));
+      gap: clamp(6px, 1.6vw, 16px);
+      justify-items: center;
+      padding: clamp(10px, 2vh, 22px);
+      background-color: #fff3da;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          #ef695536 0 15px,
+          transparent 15px 30px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          #ef695536 0 15px,
+          transparent 15px 30px
+        );
+      border: 5px solid #fff4d8;
+      box-shadow:
+        0 6px 0 #d87b57,
+        0 16px 0 #27613733,
+        0 20px 30px #395c2736;
+      border-radius: 28px;
+      outline: 2px dashed #e5856688;
+      outline-offset: -9px;
+      margin: 0 0 10px;
+    }
+    .camp .thing,
+    .camp .hole {
+      width: var(--piece);
+      height: var(--piece);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .camp .thing svg,
+    .floatingProp svg {
+      width: 93%;
+      height: 93%;
+      filter: drop-shadow(0px 5px 2px #753b2440);
+      pointer-events: none;
+      overflow: visible;
+    }
+    .camp .thing:focus-visible,
+    .camp .thing:hover,
+    .camp .chosen {
+      background: #fffbd996;
+      box-shadow: 0 0 0 3px #fff;
+    }
+    .camp .hole {
+      border: 3px dashed #a55f4d88;
+      color: #935442;
+      background: #fff8e497;
+      border-radius: 24%;
+      font-size: 32px;
+    }
+    .camp .tray {
+      background: #fffbe9f5;
+      padding: 6px 10px;
+      border-radius: 28px;
+      box-shadow: 0 6px 0 #356b413d;
+      gap: 3px;
+      --piece: clamp(45px, min(16vw, 11vh), 95px);
+    }
+    .camp .pack {
+      position: relative;
+      --piece: clamp(60px, min(19vw, 10vh), 90px);
+      border: 7px solid #1e7981;
+      border-top: 12px solid #215564;
+      background: #368e8c;
+      border-radius: 15px 15px 36px 36px;
+      padding: 9px 26px;
+      box-shadow:
+        inset 0 6px #254f61,
+        0 7px #164957,
+        0 13px #254f6126;
+    }
+    .pack:before,
+    .pack:after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      background: #ffbf49;
+      border: 3px solid #a96535;
+      border-radius: 8px;
+      height: 32px;
+      width: 14px;
+      left: 4px;
+    }
+    .pack:after {
+      left: auto;
+      right: 4px;
+    }
+    .camp .pack .hole {
+      background: #246575;
+      border-color: #fff9;
+      color: white;
+    }
+    .camp .go {
+      border-radius: 30px;
+      background: linear-gradient(#ffe588, #ffbf36);
+      box-shadow:
+        inset 0 3px #fff3ac,
+        0 5px #c77a25,
+        0 9px #3a702855;
+      padding: 10px 24px;
+      color: #69380d;
+      font-size: 18px;
+      font-weight: 850;
+      min-height: 49px;
+    }
+    .camp .go:active {
+      transform: translateY(4px);
+    }
+    .camp .actions {
+      margin: 6px 0;
+      flex-wrap: wrap;
+    }
+    .camp .tip {
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 25px;
+      background: #144e3ed9;
+      color: #fff;
+      padding: 7px 17px;
+      text-align: center;
+    }
+    .camp .target {
+      outline: 4px solid #fff689;
+    }
+    .floatingProp {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -65%) rotate(-10deg);
+    }
+    .camp .dim {
+      opacity: 0.32;
+    }
+    .camp .sprouts {
+      width: min(90vw, 52vh, 445px);
+      height: auto;
+      overflow: visible;
+    }
+    .camp .growing {
+      transform-origin: 180px 216px;
+    }
+    .camp .found:after {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: #12765a;
+      color: white;
+      border-radius: 50%;
+      width: 25px;
+      line-height: 25px;
+      font-size: 16px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .camp .thing:hover svg {
+        transform: rotate(-6deg) scale(1.08);
+      }
+      .camp .growing,
+      .camp .found svg {
+        animation: unfold 0.54s cubic-bezier(0.18, 0.82, 0.33, 1.4);
+      }
+      .camp .say svg {
+        animation: breathe 3s ease-in-out infinite;
+      }
+      .camp .wind {
+        animation: windOut 0.56s ease-in forwards;
+      }
+      .camp .cloud {
+        animation: drift 24s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translateX(115px);
+        }
+      }
+      @keyframes breathe {
+        50% {
+          transform: translateY(-5px) rotate(4deg);
+        }
+      }
+      @keyframes unfold {
+        from {
+          opacity: 0;
+          transform: scale(0.35);
+        }
+      }
+      @keyframes windOut {
+        to {
+          transform: translate(42vw, -27vh) rotate(166deg);
+          opacity: 0;
+        }
+      }
+    }
+    @media (max-width: 380px), (max-height: 660px) {
+      .camp {
+        gap: 7px;
+        --piece: min(22vw, 12vh);
+      }
+      .camp .say span {
+        padding: 9px 12px;
+      }
+      .camp .toolbar button,
+      .camp .phase {
+        font-size: 12px;
+        padding: 0 10px;
+      }
+      .camp .go {
+        font-size: 16px;
+        padding: 7px 16px;
+      }
+      .camp .tip {
+        font-size: 13px;
+      }
+      .camp .rug {
+        padding: 10px;
+      }
+    }
+
+    .harvest .finding svg {
+      width: 44px;
+      height: 44px;
+    }
+    .camp .photo {
+      --piece: min(26vw, 176px);
+    }
+    .camp .photo .thing {
+      border-radius: 12px;
+      background: #ddf6fc;
+    }
+    .camp .photo .thing svg {
+      height: 96%;
+      width: 96%;
+    }
+    body:has(dialog.outing[open]) {
+      overflow: hidden;
+    }
+    .camp .hole svg {
+      width: 80%;
+      height: 80%;
+      opacity: 0.45;
+    }
+    @media (max-height: 670px) {
+      #panel:has(#campShare) {
+        max-height: 98dvh;
+        padding: 10px 15px;
+      }
+      #panel:has(#campShare) .finding {
+        padding: 5px 0;
+      }
+      #panel:has(#campShare) .harvest header {
+        padding: 6px 14px;
+      }
+      #panel:has(#campShare) .harvest header svg {
+        width: 46px;
+        height: 46px;
+      }
+      #panel:has(#campShare) .harvest {
+        margin: 3px 0;
+        font-size: 13px;
+      }
+      #panel:has(#campShare) .row {
+        top: -10px;
+      }
+    }
+    #panel:has(#campShare) {
+      max-height: 98dvh;
+    }
+    #panel:has(#campShare) .finding {
+      padding: 7px 0;
+    }
+    #panel:has(#campShare) .harvest {
+      margin: 4px 0;
+    }
+    #panel:has(#campShare) details {
+      margin: 0;
+      font-size: 14px;
+    }
+    #panel:has(#campShare) button.wide {
+      margin-top: 4px;
+    }
+    @media (max-height: 680px) {
+      #panel:has(#campShare) .harvest header {
+        display: none;
+      }
+      #panel:has(#campShare) .finding {
+        padding: 4px 0;
+      }
+      #panel:has(#campShare) .takeaway {
+        padding: 6px 10px;
+      }
+      #panel:has(#campShare) .finding svg {
+        width: 33px;
+        height: 33px;
+      }
+    }
+  </style>
+  <svg
+    style="position: absolute; width: 0; height: 0"
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <path
+        id="star"
+        d="M0-16Q2-2 14 0Q2 2 0 16Q-2 2-14 0Q-2-2 0-16"
+        fill="currentColor"
+      />
+      <symbol id="planet" viewBox="0 0 60 50">
+        <circle cx="30" cy="25" r="21" fill="#7454f7" />
+        <path d="M10 30A21 21 0 0 1 47 12Q25 13 10 30" fill="#a590ff" />
+        <ellipse
+          cx="30"
+          cy="25"
+          rx="30"
+          ry="7"
+          transform="rotate(-26 30 25)"
+          stroke="#ffbd25"
+          stroke-width="4"
+          fill="none"
+        />
+        <path d="M10 27Q11 14 23 8L45 11L51 18Q30 18 10 27" fill="#9879ff" />
+        <circle cx="23" cy="15" r="3" fill="#fff" />
+      </symbol>
+      <linearGradient id="fur" x2="0.3" y2="1">
+        <stop stop-color="#fff" />
+        <stop offset=".7" stop-color="#fffafd" />
+        <stop offset="1" stop-color="#d6d9ff" />
+      </linearGradient>
+      <linearGradient id="gold" x2=".3" y2="1">
+        <stop stop-color="#fff097" />
+        <stop offset=".52" stop-color="#ffca36" />
+        <stop offset="1" stop-color="#ff8c32" />
+      </linearGradient>
+      <linearGradient id="sea" x2=".4" y2="1">
+        <stop stop-color="#8cfff9" />
+        <stop offset="1" stop-color="#13b5bf" />
+      </linearGradient>
+      <linearGradient id="berry" x2=".4" y2="1">
+        <stop stop-color="#ffbba2" />
+        <stop offset="1" stop-color="#fb525f" />
+      </linearGradient>
+      <linearGradient id="sky" x2=".4" y2="1">
+        <stop stop-color="#a2e6ff" />
+        <stop offset="1" stop-color="#4281ee" />
+      </linearGradient>
+      <linearGradient id="grape" x2=".4" y2="1">
+        <stop stop-color="#cfacff" />
+        <stop offset="1" stop-color="#8556f2" />
+      </linearGradient>
+      <symbol id="bunny" viewBox="0 0 200 196">
+        <g fill="url(#fur)">
+          <rect
+            x="46"
+            y="0"
+            width="42"
+            height="115"
+            rx="23"
+            transform="rotate(-11 67 58)"
+          />
+          <rect
+            x="110"
+            y="0"
+            width="42"
+            height="115"
+            rx="23"
+            transform="rotate(11 131 58)"
+          />
+        </g>
+        <g fill="#ffb0be">
+          <rect
+            x="57"
+            y="11"
+            width="20"
+            height="83"
+            rx="13"
+            transform="rotate(-11 67 58)"
+          />
+          <rect
+            x="121"
+            y="11"
+            width="20"
+            height="83"
+            rx="13"
+            transform="rotate(11 131 58)"
+          />
+        </g>
+        <path
+          d="M18 134C18 32 176 32 182 134"
+          stroke="#4a398f"
+          stroke-width="12"
+          fill="none"
+        />
+        <path
+          d="M12 131C12 27 181 27 188 131"
+          stroke="#ffc73f"
+          stroke-width="11"
+          fill="none"
+        />
+        <rect x="0" y="107" width="56" height="55" rx="21" fill="#fb9831" />
+        <rect x="144" y="107" width="56" height="55" rx="21" fill="#fb9831" />
+        <rect x="5" y="108" width="43" height="46" rx="19" fill="url(#gold)" />
+        <rect
+          x="152"
+          y="108"
+          width="43"
+          height="46"
+          rx="19"
+          fill="url(#gold)"
+        />
+        <path
+          d="M19 138C19 88 51 61 99 61S181 87 181 138C181 175 146 193 99 193S19 175 19 138"
+          fill="url(#fur)"
+        />
+        <g fill="#fc9cae">
+          <ellipse cx="48" cy="149" rx="13" ry="8" />
+          <ellipse cx="152" cy="149" rx="13" ry="8" />
+        </g>
+        <g fill="#352b60">
+          <ellipse cx="66" cy="130" rx="9" ry="12" />
+          <ellipse cx="134" cy="130" rx="9" ry="12" />
+        </g>
+        <circle cx="69" cy="126" r="3.3" fill="white" />
+        <circle cx="137" cy="126" r="3.3" fill="white" />
+        <path
+          d="M88 142Q100 149 112 142Q108 161 100 161Q91 161 88 142"
+          fill="#fa8696"
+          stroke="#372554"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg viewBox="0 0 60 50"><use href="#planet" /></svg>学习力天天练
+      </div>
+      <label class="grade"
+        ><select id="grade" aria-label="切换学段预览">
+          <option>小学一二年级</option>
+          <option selected>小学三四年级</option>
+          <option>小学五六年级</option>
+          <option>初中</option>
+        </select></label
+      >
+      <nav>
+        <button class="selected" data-do="home">
+          <i data-i="home"></i>今日练习</button
+        ><button data-do="practice"><i data-i="bag"></i>六大能力</button
+        ><button data-do="growth"><i data-i="leaf"></i>我的成长</button>
+      </nav>
+      <div class="profile">
+        <button class="adult" data-do="adult">
+          <i data-i="shield"></i>家长中心</button
+        ><svg class="face" viewBox="0 0 40 40">
+          <use href="#bunny" x="1" y="4" width="38" height="40" />
+        </svg>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="tag">
+        <strong
+          ><i data-i="spark"></i><span id="tag">今日 · 记忆提取</span></strong
+        ><span><i data-i="clock"></i>约 15 分钟</span>
+      </div>
+      <button class="swap" data-do="swap"><i data-i="swap"></i>换一个</button>
+      <h1 id="title">春游背包装什么？</h1>
+      <p id="intro">铺好野餐垫，帮小兔找回被风吹走的东西。</p>
+      <svg class="cosmos" viewBox="0 0 600 324" aria-hidden="true">
+        <g fill="#fff" opacity=".8">
+          <circle cx="119" cy="32" r="3" />
+          <circle cx="197" cy="67" r="2" />
+          <circle cx="492" cy="101" r="3" />
+          <circle cx="547" cy="225" r="2" />
+          <circle cx="160" cy="199" r="3" />
+          <circle cx="569" cy="114" r="2" />
+          <circle cx="17" cy="115" r="2" />
+          <circle cx="41" cy="279" r="3" />
+          <circle cx="437" cy="26" r="3" />
+        </g>
+        <g color="#ffed85">
+          <use href="#star" x="156" y="104" />
+          <use href="#star" x="435" y="85" />
+          <use href="#star" x="518" y="255" />
+          <use href="#star" x="99" y="246" />
+        </g>
+        <g color="white">
+          <use href="#star" transform="translate(465 146) scale(.65)" />
+          <use href="#star" transform="translate(70 168) scale(.7)" />
+          <use href="#star" transform="translate(212 26) scale(.6)" />
+        </g>
+        <path
+          d="M35 205C-26 116 203 128 421 206S598 267 584 197"
+          stroke="#fff"
+          stroke-opacity=".52"
+          stroke-dasharray="6 10"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <g transform="translate(85 82) rotate(-23)">
+          <circle r="31" fill="url(#sea)" />
+          <ellipse
+            rx="50"
+            ry="10"
+            stroke="#bafffa"
+            fill="none"
+            stroke-width="6"
+          />
+          <path d="M-30 -4A31 31 0 0 1 30-4" fill="url(#sea)" />
+          <ellipse cx="-10" cy="-19" rx="8" ry="4" fill="#fff" opacity=".7" />
+        </g>
+        <g transform="translate(533 168) rotate(19)">
+          <circle r="31" fill="url(#gold)" />
+          <path
+            d="M-30 -5Q0 -16 30 -5M-27 13Q0 3 27 13"
+            stroke="#ff9971"
+            stroke-width="8"
+            fill="none"
+          />
+          <ellipse cx="-10" cy="-19" rx="9" ry="4" fill="#fff6ba" />
+        </g>
+        <ellipse
+          cx="303"
+          cy="299"
+          rx="157"
+          ry="12"
+          fill="#4936c1"
+          opacity=".32"
+        />
+        <g transform="rotate(7 340 200)">
+          <ellipse cx="346" cy="226" rx="68" ry="62" fill="url(#fur)" />
+          <path
+            d="M286 191Q334 180 402 181L397 233Q341 256 289 234"
+            fill="url(#sky)"
+          />
+          <ellipse
+            cx="386"
+            cy="269"
+            rx="30"
+            ry="23"
+            fill="url(#fur)"
+            transform="rotate(-23 386 269)"
+          />
+          <path
+            d="M388 203Q437 200 455 156"
+            stroke="url(#fur)"
+            fill="none"
+            stroke-width="32"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="457"
+            cy="150"
+            rx="21"
+            ry="26"
+            fill="#fffaf8"
+            transform="rotate(31 457 150)"
+          />
+          <path
+            d="M478 128l11-8m-4 24 13-1m-39-28 3-12"
+            stroke="#fff095"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path d="M272 175q51 38 122 12l-6 24q-77 20-118-9" fill="#ff6960" />
+          <use href="#bunny" x="218" y="4" width="215" height="211" />
+        </g>
+        <g transform="translate(150 123) rotate(-12 84 90)">
+          <path
+            d="M57 43V25Q57 1 83 1T109 25V46"
+            fill="none"
+            stroke="#f89336"
+            stroke-width="14"
+          />
+          <rect x="3" y="39" width="168" height="136" rx="46" fill="#cb5429" />
+          <rect
+            x="4"
+            y="30"
+            width="153"
+            height="136"
+            rx="41"
+            fill="url(#gold)"
+          />
+          <rect x="-14" y="90" width="29" height="61" rx="11" fill="#fb8c23" />
+          <rect x="153" y="94" width="27" height="59" rx="11" fill="#e77825" />
+          <path
+            d="M3 71Q4 24 56 24H102Q156 24 157 67V82Q82 122 3 82Z"
+            fill="#e88227"
+          />
+          <path
+            d="M3 65Q4 18 56 18H102Q156 18 157 63V76Q82 111 3 76Z"
+            fill="url(#gold)"
+          />
+          <path
+            d="M18 51Q26 29 52 29H99"
+            stroke="#fff2ae"
+            stroke-width="6"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <rect x="32" y="101" width="99" height="57" rx="17" fill="#ce542c" />
+          <rect
+            x="30"
+            y="97"
+            width="99"
+            height="56"
+            rx="17"
+            fill="url(#berry)"
+          />
+          <path
+            d="M42 114H116m-15 2v9"
+            stroke="#a93929"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M79 40L88 56L107 59L93 72L96 91L79 82L62 91L65 72L51 59L70 56Z"
+            fill="#fff8ce"
+            stroke="#eb8926"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+        </g>
+        <ellipse
+          cx="291"
+          cy="224"
+          rx="24"
+          ry="18"
+          transform="rotate(38 291 224)"
+          fill="url(#fur)"
+        />
+        <g transform="translate(111 161) rotate(26)">
+          <rect width="15" height="68" rx="3" fill="#ffce4b" />
+          <rect width="15" height="14" rx="3" fill="#ff7874" />
+          <path d="M0 15H15" stroke="#fff" stroke-width="5" />
+          <path d="M0 68H15L8 84Z" fill="#ffe2b4" />
+          <path d="M4 76H11L8 84Z" fill="#363375" />
+        </g>
+        <g transform="translate(452 251) rotate(14)">
+          <path
+            d="M0-13q-3-16-12-19"
+            stroke="#50315d"
+            stroke-width="5"
+            fill="none"
+          />
+          <path d="M-2-20Q-2-38 20-36Q17-18-2-20" fill="#9ef085" />
+          <path
+            d="M0-14C-40-32-25 31-6 23Q0 20 6 23C27 30 39-32 0-14"
+            fill="url(#berry)"
+          />
+          <ellipse cx="-13" cy="-5" rx="4" ry="7" fill="#ffe1b3" />
+        </g>
+      </svg>
+      <svg class="diagram" viewBox="0 0 360 225" aria-hidden="true">
+        <g fill="none" stroke="#7ff1dc" opacity=".4">
+          <ellipse
+            cx="177"
+            cy="110"
+            rx="126"
+            ry="87"
+            transform="rotate(-18 177 110)"
+          />
+          <ellipse
+            cx="177"
+            cy="110"
+            rx="162"
+            ry="51"
+            transform="rotate(-32 177 110)"
+          />
+          <circle cx="177" cy="110" r="60" />
+          <path
+            d="M33 172L120 62L177 110L240 165L313 59L120 62Z"
+            stroke-dasharray="5 6"
+          />
+        </g>
+        <g fill="#fbdf82">
+          <circle cx="120" cy="62" r="8" />
+          <circle cx="240" cy="165" r="8" />
+          <circle cx="313" cy="59" r="5" />
+        </g>
+        <g transform="translate(177 110) rotate(-18)">
+          <circle r="43" fill="url(#sea)" />
+          <path
+            d="M-42-7C-113 12 104 12 42-7"
+            fill="none"
+            stroke="#fff"
+            stroke-width="5"
+          />
+        </g>
+      </svg>
+      <div class="actions">
+        <button class="go" data-do="start">
+          <i data-i="play"></i><span id="start">开始练习</span></button
+        ><button class="short" data-do="quick">
+          <i data-i="bolt"></i>练 5 分钟
+        </button>
+      </div>
+    </section>
+    <section id="practice">
+      <div class="sectionHead">
+        <h2><i data-i="spark"></i>六大能力练习</h2>
+        <button class="link" data-do="guide">
+          怎么练<i data-i="arrow"></i>
+        </button>
+      </div>
+      <div class="skills" id="skills"></div>
+    </section>
+    <section>
+      <div class="sectionHead">
+        <h2><i data-i="leaf"></i>我的成长</h2>
+        <button class="link" data-do="growth">
+          练习记录<i data-i="arrow"></i>
+        </button>
+      </div>
+      <div class="note">
+        <svg viewBox="0 0 80 80">
+          <g transform="rotate(-13 40 40)">
+            <rect x="9" y="9" width="55" height="63" rx="11" fill="#ac9af7" />
+          </g>
+          <rect
+            x="19"
+            y="8"
+            width="53"
+            height="64"
+            rx="11"
+            fill="#fff7dc"
+            stroke="#fbc34b"
+            stroke-width="3"
+          />
+          <path
+            d="M45 17L50 27L61 29L53 37L55 48L45 43L35 48L37 37L29 29L40 27Z"
+            fill="url(#gold)"
+          />
+          <path
+            d="M32 56h26m-26 6h18"
+            stroke="#efa647"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div>
+          <h3 id="cardname">今天的方法卡 · 盖住再想</h3>
+          <p id="methodDesc">先回想，再揭开，看看漏了什么。</p>
+        </div>
+        <button data-do="method">看方法卡<i data-i="arrow"></i></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="panel">
+    <div class="row">
+      <h2 id="heading"></h2>
+      <button aria-label="关闭" data-do="close" class="close">✕</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      icons = {
+        home: "M3 10 12 3 21 10V20H15V14H9V20H3Z",
+        bag: "M3 9Q3 7 5 7H19Q21 7 21 9V19Q21 21 19 21H5Q3 21 3 19ZM8 7V5Q8 3 10 3H14Q16 3 16 5V7M3 12H21M9 11V14M15 11V14",
+        leaf: "M12 21V12C12 5 16 3 22 3Q22 13 12 13M12 17Q2 17 2 8Q12 8 12 17M7 21H17",
+        shield: "M12 2 21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12L11 15L16 9",
+        spark:
+          "M10 2Q10 11 2 12Q10 12 10 22Q10 12 18 12Q10 11 10 2M19 2V8M16 5H22",
+        clock: "M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6V12L16 15",
+        play: "M6 4L20 12L6 20Z",
+        bolt: "M14 2L4 14H11L10 22L20 10H13Z",
+        swap: "M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9",
+        arrow: "M9 5L16 12L9 19",
+      };
+    document.querySelectorAll("i").forEach((i) => {
+      let k = i.dataset.i;
+      i.outerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="' +
+        icons[k] +
+        '" fill="' +
+        (k === "play" ? "currentColor" : "none") +
+        '"/></svg>';
+    });
+    const tools = [
+      [
+        "想记住",
+        "回想卡",
+        "#e1f2ff",
+        "#daeafc",
+        '<g transform="rotate(-15 45 40)"><rect x="16" y="10" width="44" height="56" rx="9" fill="#5985e7"/><rect x="16" y="7" width="44" height="56" rx="9" fill="url(#sky)"/></g><g transform="rotate(11 50 42)"><rect x="32" y="14" width="45" height="56" rx="9" fill="#3a67cb"/><rect x="32" y="10" width="45" height="56" rx="9" fill="#fff" stroke="#599bf4" stroke-width="4"/><path d="M54 22L60 32L71 34L63 42L64 54L54 49L44 54L46 42L38 34L49 32Z" fill="url(#gold)"/></g>',
+        ["挑一段想记住的内容", "盖上书，先想一遍", "打开对一对，看看漏了什么"],
+      ],
+      [
+        "讲清楚",
+        "故事条",
+        "#ffedda",
+        "#fbe5d8",
+        '<path d="M42 26Q23 15 7 19V60Q24 57 43 67Q60 57 81 60V19Q61 15 42 26" fill="#e0673d"/><path d="M44 22Q28 10 9 14V55Q26 51 44 63Q60 51 79 55V14Q62 10 44 22" fill="url(#gold)"/><path d="M44 20Q31 8 14 10V50Q31 49 44 60Q55 49 74 50V10Q58 8 44 20" fill="#fffdf0"/><path d="M44 20V58M20 23L36 28M20 33L34 37M52 28L68 23M52 37L64 33" stroke="#f7a455" stroke-width="4" stroke-linecap="round"/>',
+        ["发生了什么？", "为什么会这样？", "后来怎么样了？"],
+      ],
+      [
+        "理头绪",
+        "关系图",
+        "#eee7ff",
+        "#eae1fe",
+        '<path d="M44 20V43H19V55M44 43H69V55" stroke="#976be5" stroke-width="7" fill="none" stroke-linejoin="round"/><rect x="25" y="6" width="38" height="27" rx="9" fill="url(#grape)"/><rect x="5" y="48" width="30" height="22" rx="7" fill="url(#berry)"/><rect x="54" y="48" width="30" height="22" rx="7" fill="url(#gold)"/><path d="M34 15H50M12 55H20M61 55H69" stroke="white" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>',
+        [
+          "在纸上画出已知的东西",
+          "有关系的连一条线",
+          "对照题目，检查有没有漏掉的关系",
+        ],
+      ],
+      [
+        "排顺序",
+        "三步计划板",
+        "#d9f7ee",
+        "#d6eee7",
+        '<g transform="rotate(9 44 40)"><rect x="18" y="9" width="52" height="62" rx="10" fill="#209f9d"/><rect x="18" y="6" width="52" height="62" rx="10" fill="url(#sea)"/><rect x="24" y="12" width="40" height="50" rx="5" fill="white"/><rect x="32" y="3" width="24" height="13" rx="5" fill="url(#gold)"/><path d="M30 27L33 30L38 24M30 39L33 42L38 36M30 51L33 54L38 48M45 28H56M45 40H56M45 52H56" fill="none" stroke="#34b5ab" stroke-width="3" stroke-linecap="round"/></g>',
+        ["先做什么？", "接下来做什么？", "最后怎样检查？"],
+      ],
+      [
+        "找遗漏",
+        "核对卡",
+        "#ffeadf",
+        "#fce1d7",
+        '<g transform="rotate(-6 45 40)"><path d="M55 49L72 69" stroke="#cf4a47" stroke-width="15" stroke-linecap="round"/><path d="M55 47L72 66" stroke="#ff7867" stroke-width="13" stroke-linecap="round"/><circle cx="37" cy="31" r="27" fill="#e66b4a"/><circle cx="37" cy="28" r="25" fill="#e0f5ff" stroke="url(#berry)" stroke-width="7"/><path d="M24 26Q25 18 35 16" stroke="white" fill="none" stroke-width="6" stroke-linecap="round"/></g>',
+        ["这件事要我做什么？", "有哪些条件？", "一条条检查，有漏掉的吗？"],
+      ],
+      [
+        "改错误",
+        "反思卡",
+        "#ffefc7",
+        "#faeacb",
+        '<g transform="rotate(-40 44 40)"><rect x="14" y="19" width="61" height="41" rx="9" fill="#df6376"/><rect x="14" y="14" width="61" height="41" rx="9" fill="url(#berry)"/><path d="M43 14H66Q75 14 75 23V46Q75 55 66 55H43Z" fill="url(#sky)"/><path d="M42 14V55" stroke="white" stroke-width="6"/><path d="M22 24H32" stroke="#ffd6d9" stroke-width="5" stroke-linecap="round"/></g>',
+        [
+          "找出第一个不同的地方",
+          "想一个改法试试",
+          "从头检查，看看结果有没有变",
+        ],
+      ],
+    ];
+    const pic = (t) =>
+      '<svg class="pic" viewBox="0 0 88 76" aria-hidden="true">' +
+      t[4] +
+      "</svg>";
+    const btn = (a, t, p = false) =>
+        '<button class="wide ' +
+        (p ? "pale" : "") +
+        '" data-do="' +
+        a +
+        '">' +
+        t +
+        "</button>",
+      panel = $("panel");
+    function openPanel(h, b) {
+      panel.classList.remove("outing");
+      $("heading").textContent = h;
+      $("body").innerHTML = b;
+      if (!panel.open) panel.showModal();
+      panel.scrollTop = 0;
+      panel.querySelector(".close").focus({ preventScroll: true });
+    }
+    const backpack = [
+      [
+        "春游背包装什么？",
+        "铺好野餐垫，帮小兔找回被风吹走的东西。",
+        ["铅笔", "苹果", "尺子", "饼干", "橡皮", "香蕉"],
+        "先画画，再野餐。哪些放在最上面好拿？",
+        "可以把铅笔、尺子和橡皮放在上面。看看你的办法有什么不同。",
+      ],
+      [
+        "去海边带什么？",
+        "记住 6 件装备，再想想先用哪几件。",
+        ["水壶", "泳镜", "帽子", "毛巾", "地图", "泳圈"],
+        "先徒步，再下水。哪些东西路上就要用？",
+        "可以先取出帽子、水壶和地图。你也可以有不同的安排。",
+      ],
+    ];
+    const names = [
+      "专注观察",
+      "记忆提取",
+      "阅读表达",
+      "数理逻辑",
+      "计划执行",
+      "自主学习",
+    ];
+    const full = [
+      "专注与观察",
+      "记忆与提取",
+      "阅读理解与表达",
+      "数量、空间与逻辑",
+      "计划与执行",
+      "检查与自主学习",
+    ];
+    const toolFor = [4, 0, 1, 2, 3, 5];
+    const paint = [
+      ["#fff4df", "#ffe1a2", "#f9ddaa", "#925321"],
+      ["#eaf2ff", "#cce6ff", "#cee1fa", "#2858a2"],
+      ["#f5ecff", "#e9d7ff", "#e7d8fa", "#6d43a8"],
+      ["#e2fbf3", "#baf1e0", "#c4ede2", "#176855"],
+      ["#ffedef", "#ffd3db", "#ffdae3", "#9a3a55"],
+      ["#e9ecff", "#d9dbff", "#daddff", "#4d50a8"],
+    ];
+    const ages = ["7–8 岁", "9–10 岁", "11–12 岁", "13–15 岁"];
+    // 每行是一项教研样例。首次作答前不展示方法和参考结果。
+    const samples = [
+      [
+        [
+          "听指令找图形",
+          "🔴　🟦　🔵　🟥",
+          "找出蓝色的圆形。换成红色的方形呢？",
+          "先找颜色，再看形状。蓝圆在第 3 个，红方在第 4 个。",
+          "出门时找出一双有条纹的袜子。",
+        ],
+        [
+          "把物品分两袋",
+          "🍎　🧢　🍌　🧤",
+          "把能吃的和能穿戴的分开放，再遮住回想。",
+          "苹果、香蕉一组，帽子、手套一组。也可以换一种记法。",
+          "把自己的书包分成两类再回想。",
+        ],
+        [
+          "三幅图讲故事",
+          "🌱　🌧️　🌻",
+          "小芽、下雨、开花。按顺序讲一遍。",
+          "可以说小芽淋了雨，后来开花了。故事可以有不同说法。",
+          "用三幅图讲一讲放学后做了什么。",
+        ],
+        [
+          "拼出大方块",
+          "🟦 🟨<br>🟩 ⬜",
+          "四格拼成一个大正方形。右下角还空着，缺几块？",
+          "缺一块小正方形。试着用四张方纸拼出来。",
+          "用小拼片拼出一张桌面的形状。",
+        ],
+        [
+          "先打开书包吗",
+          "🎒　📘　🔒",
+          "拉链关着。打开书包、放进书、拉好拉链，先做什么？",
+          "打开书包后才能放书，最后再拉上拉链。",
+          "自己决定明天第一件要准备的事。",
+        ],
+        [
+          "找出哪步变了",
+          "🐟 🐟 🐚<br>🐟 🐚 🐚",
+          "上下两排，从左边数，第一处不同在哪儿？",
+          "第二个位置，上面是鱼，下面是贝壳。",
+          "对着样子检查自己摆的三件物品。",
+        ],
+      ],
+      [
+        [
+          "排除多余线索",
+          "7 号车装着 24 个包，其中 6 个不卸，剩下的送往 3 个站。",
+          "哪些数字决定了能卸下多少个包？",
+          "用 24 和 6 就可以。车号和站数都不会改变卸下的总量。",
+          "读一张活动通知，划出决定能否参加的条件。",
+        ],
+        [
+          "分组回想装备",
+          "铅笔、苹果、尺子、饼干、橡皮、香蕉",
+          "试试把有关系的放一起，再盖住回想。",
+          "可以分成文具和食物。回想完再对照，看看哪件漏了。",
+          "背一组新词时，试着自己给它们分组。",
+        ],
+        [
+          "找出故事原因",
+          "风吹倒了路牌。小队走错了路，所以晚到了。",
+          "小队为什么晚到？哪句话能支持你的解释？",
+          "直接原因是走错了路。还可以往前追问，路牌怎么了？",
+          "读一段故事，找一句能支持你想法的话。",
+        ],
+        [
+          "画图分配物资",
+          "有 18 张贴纸，留 6 张做样品。其余平均分给 3 人。",
+          "画一条线把样品分开，每人能分多少？",
+          "先留出 6 张，剩下 12 张，分成 3 份，每份 4 张。",
+          "遇到分配题，先画出哪些能用。",
+        ],
+        [
+          "给营地排步骤",
+          "先铺垫子才能搭帐篷，取水随时可以。马上要下雨了。",
+          "你会先做什么？如果雨停了，能换一种安排吗？",
+          "铺垫子要在搭帐篷前。可先搭好帐篷再取水，雨停后也可先取水。",
+          "给放学后的三件事排个顺序。",
+        ],
+        [
+          "定位第一处错",
+          "目标　右 → 右 → 上<br>实际　右 → 上 → 上",
+          "第一次走偏是哪一步？只改一处试一试。",
+          "第二步应该向右。改完再从起点重走。",
+          "从头看一次解题步骤，只圈出第一处不同。",
+        ],
+      ],
+      [
+        [
+          "核对表格例外",
+          "普通票 20 元。学生半价。特别场次均按普通票价。",
+          "学生参加特别场次需要多少元？哪条规则起作用？",
+          "特别场次的例外优先，价格为 20 元。",
+          "看一张时刻表，找出周末的例外说明。",
+        ],
+        [
+          "重建知识关系",
+          "阳光帮助植物生长。雨水湿润土壤，根从土壤吸收水分。",
+          "合上文字，用关键词和箭头画出两条关系。",
+          "可画阳光→生长，雨水→土壤→根。对照材料补漏。",
+          "复习时用空白纸重画知识关系。",
+        ],
+        [
+          "分清事实与猜想",
+          "观察记录说叶片缺了一角。日记里写着“可能是小虫咬的”。",
+          "哪些信息可以确认？还缺什么证据？",
+          "缺角有记录，虫咬是推测。还需要直接观察等证据。",
+          "用不同符号标记事实和解释。",
+        ],
+        [
+          "比较分配比例",
+          "48 升水先留出四分之一，其余按 1∶2 分给甲乙两队。",
+          "用条形图表示各队所得，并核对总数。",
+          "留用 12 升，甲队 12 升，乙队 24 升，合计 48 升。",
+          "用一张图比较两种分配方案。",
+        ],
+        [
+          "重排时间预算",
+          "布置 12 分钟，讲解 8 分钟，整理 5 分钟。现场只有 20 分钟。",
+          "布置可提前做，至少要提前完成多少分钟？",
+          "总计 25 分钟，至少提前做 5 分钟布置。",
+          "给一次展示活动留出机动时间。",
+        ],
+        [
+          "判断错因再验算",
+          "全程 24 千米，已走四分之一。小队把剩余路程写成 24÷4＝6 千米。",
+          "是计算出了错，还是求错了量？",
+          "6 是已走路程。还剩 18 千米。用两段相加核对。",
+          "检查错题时写清“算的是什么”。",
+        ],
+      ],
+      [
+        [
+          "识别规则冲突",
+          "场地要求每组至少 4 人。设备操作规定每组最多 3 人。",
+          "同一时段同一组能同时满足两项要求吗？",
+          "不能。先确认两条规则是否指同一类分组，再申请调整。",
+          "对照两个版本的项目要求列出冲突。",
+        ],
+        [
+          "设计提取问题",
+          "蒸发在液面发生，沸腾在液体内部和表面同时发生。",
+          "写出一个能区分两者的自测问题，再合上材料回答。",
+          "可以问“发生的位置有何不同？”根据漏掉的部分安排再次回想。",
+          "把课本一段话改成两道自测题。",
+        ],
+        [
+          "限定结论范围",
+          "甲班自愿参与的 12 人里，9 人喜欢晨读。报道说“全校大多数人喜欢晨读”。",
+          "这份材料能支持多大范围的结论？",
+          "只能描述这 12 人，不能从自愿样本推出全校偏好。",
+          "核对一篇报道的样本和结论。",
+        ],
+        [
+          "检验边界条件",
+          "车载重 120 千克，器材重 18 千克，每箱 8 千克，还要留至少 10 千克余量。",
+          "最多能装几箱？请验证再多一箱会怎样。",
+          "11 箱时剩 14 千克，12 箱时只剩 6 千克。",
+          "验证最值题时多试相邻的一个数。",
+        ],
+        [
+          "调整项目关键步骤",
+          "周一采集资料，周二分析，周三汇报。资料改到周二上午才有，分析需半天。",
+          "哪些工作可以提前，哪些必须等资料到手？",
+          "提前列分析框架，周二下午分析，周三汇报。解释依赖关系。",
+          "给自己的跨日项目标出不可交换的步骤。",
+        ],
+        [
+          "构造反例自查",
+          "有人说“两个数的和大于零，这两个数就都大于零”。",
+          "你会怎样用一个例子检验这个结论？",
+          "例如 −1 与 2 的和为 1，但其中一个数是负数。",
+          "给一个刚学的结论找边界或反例。",
+        ],
+      ],
+    ];
+    const plans = [
+      [
+        [
+          "小熊的两个口袋",
+          "记住 4 件东西，想想怎么分。",
+          ["🍎", "🧢", "🍌", "🧤"],
+          "哪些是可以吃的？",
+          "苹果和香蕉可以放进食物袋。",
+        ],
+        [
+          "去海边野餐",
+          "记住 4 件东西，找出吃的。",
+          ["🍞", "🧦", "🍓", "👒"],
+          "哪些可以放进餐盒？",
+          "面包和草莓可以一起放。",
+        ],
+      ],
+      backpack,
+      [
+        [
+          "重建植物关系图",
+          "用 6 个关键词，画出两条有联系的路线。",
+          ["阳光", "生长", "雨水", "土壤", "根", "水分"],
+          "选出和根吸收水分有关的词。",
+          "一种画法是雨水→土壤→根吸收水分。另一条是阳光帮助植物生长。",
+        ],
+        [
+          "重建水循环",
+          "盖住关键词，试着画出水的旅行。",
+          ["海洋", "蒸发", "水汽", "凝结", "云", "降水"],
+          "挑出水从海洋变成水汽用到的词。",
+          "海洋中的水蒸发成为水汽，水汽凝结形成云滴。",
+        ],
+      ],
+      [
+        [
+          "把笔记变成自测题",
+          "读完两条线索，合上笔记自测。",
+          ["蒸发发生在液面", "沸腾发生在液体内部和表面"],
+          "选出发生在液面和液体内部的现象。",
+          "可以问“发生的位置有何不同？”对照答案，只复习刚才漏掉的部分。",
+        ],
+        [
+          "设计一组对照问题",
+          "从两个定义中找出最能区分它们的条件。",
+          ["速度描述运动快慢和方向", "速率只描述运动快慢"],
+          "选出需要描述运动方向的量。",
+          "试问“物体转向但快慢不变，哪个量发生改变？”速度改变，速率不变。",
+        ],
+      ],
+    ];
+    const guide = [
+      "逐项找条件，再检查有没有例外。",
+      "先回想，再揭开，看看漏了什么。",
+      "把前因和结果连起来讲一遍。",
+      "摆一摆或画一画，让关系看得见。",
+      "先排出必须的顺序，变化后再调整。",
+      "找到第一处不同，换种办法再检查。",
+    ];
+    let age = 1,
+      index = 0,
+      stage = 0,
+      short = false,
+      done = false,
+      latest = "",
+      used = new Set(),
+      selected = new Set();
+    const gradeName = () => $("grade").selectedOptions[0].textContent;
+    function render() {
+      document.body.dataset.age = age;
+      let c = plans[age][index];
+      const spring = age === 1 && !index;
+
+      const duration = document.querySelector(".hero .tag > span");
+      if (duration)
+        duration.lastChild.textContent = spring ? "自由体验" : "约 15 分钟";
+      document.querySelector(".short").lastChild.textContent = spring
+        ? "短练"
+        : "练 5 分钟";
+      $("title").textContent = done ? "今天练好了" : c[0];
+      $("intro").textContent = done ? "到「我的成长」回看今天的记录。" : c[1];
+      $("tag").textContent = age === 0 ? "今日 · 记一记" : "今日 · 记忆提取";
+      $("start").textContent = done
+        ? age === 1
+          ? "看我的成果卡"
+          : "看看方法卡"
+        : stage
+          ? "继续练习"
+          : spring
+            ? "出发去春游"
+            : "开始练习";
+      document.querySelector(".short").style.display = done ? "none" : "";
+      $("cardname").textContent =
+        (latest ? "已收藏" : "今天的方法卡") +
+        " · " +
+        ["分一分再记", "盖住再想", "关键词连线", "提取练习"][age];
+      $("methodDesc").textContent = [
+        "给东西分个家，盖住再想。",
+        guide[1],
+        "把关键词连起来，找找漏了哪一步。",
+        "合上笔记，回答自己提出的问题。",
+      ][age];
+      $("skills").innerHTML = names
+        .map((n, i) => {
+          const [light, color, line, ink] = paint[i],
+            t = toolFor[i];
+          return (
+            '<article class="skill" style="--light:' +
+            light +
+            ";--color:" +
+            color +
+            ";--line:" +
+            line +
+            ";--ink:" +
+            ink +
+            '"><button class="task" data-do="s' +
+            i +
+            '"><b>' +
+            n +
+            "</b><span>" +
+            samples[age][i][0] +
+            "</span></button>" +
+            pic(tools[t]) +
+            '<button class="apply" data-do="t' +
+            t +
+            '"><small>用' +
+            tools[t][1] +
+            " ›</small></button></article>"
+          );
+        })
+        .join("");
+    }
+    function practice(i, reveal = false) {
+      const [task, material, question, example, apply] = samples[age][i],
+        t = toolFor[i];
+      openPanel(
+        full[i],
+        '<p><span class="badge">' +
+          gradeName() +
+          "</span>　" +
+          task +
+          '</p><div class="box"><p id="material">' +
+          material +
+          "</p><p>" +
+          question +
+          "</p></div>" +
+          (i === 1 && !reveal ? btn("cover", "盖住材料", true) : "") +
+          (reveal
+            ? "<h3>一种参考</h3><p>" +
+              example +
+              "</p><h3>带到学习中</h3><p>" +
+              apply +
+              "</p>" +
+              btn("t" + t, "用" + tools[t][1])
+            : btn("reveal" + i, "想好了，自己核对") +
+              btn("t" + t, "用" + tools[t][1], true)),
+      );
+    }
+    // 小三四。回想由孩子自查，摆放和提示单独记录。
+    const memoryKey = "learning.recall.v2";
+    const methods = ["分成几组", "串成故事", "自己的办法"];
+    const examples = [
+      "水杯和果汁放一起，外套和帽子放一起。盖住后，一组一组想。",
+      "小猫戴上帽子，抱着水杯去看花。试着在脑海里放一遍。",
+      "闭眼想画面、轻声念一遍，或把最容易忘的放在开头。",
+    ];
+    const textParts = ["种子", "嫩芽", "新叶"];
+    const newRound = () => ({
+      order: [0, 1, 2, 3, 4, 5],
+      missed: null,
+      help: false,
+      recheck: false,
+    });
+    function freshLesson() {
+      return {
+        rounds: [newRound(), newRound(), newRound()],
+        method: null,
+        pack: [],
+        first: null,
+        checked: false,
+        choice: null,
+        share: false,
+      };
+    }
+    let lesson = freshLesson();
+    const words = (r) =>
+      [
+        backpack[index][2],
+        ["红笔", "积木", "蓝笔", "皮球", "黑笔", "跳绳"],
+        textParts,
+      ][r];
+    const required = () => [0, 2, 4];
+    const namesOf = (r, ids) => ids.map((i) => words(r)[i]).join("、");
+    const miniArt = (shapes) =>
+      '<svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true">' +
+      shapes +
+      "</svg>";
+    const art = {
+      铅笔: "✏️",
+      苹果: "🍎",
+      尺子: "📏",
+      饼干: "🍪",
+      橡皮: miniArt(
+        '<g transform="rotate(-28 16 14)"><rect x="2" y="6" width="28" height="16" rx="4" fill="#ee7688"/><rect x="2" y="6" width="14" height="16" rx="3" fill="#ffc6cb"/><path d="M14 6h7v16h-7z" fill="white"/><path d="M5 18h22" stroke="#b5576f" opacity=".45" stroke-width="2"/></g>',
+      ),
+      香蕉: "🍌",
+      水壶: miniArt(
+        '<rect x="11" y="1" width="10" height="6" rx="2" fill="#ed8c2e"/><rect x="8" y="6" width="16" height="21" rx="5" fill="#36b2d1"/><path d="M8 13h16v7H8z" fill="#fff"/><circle cx="16" cy="16.5" r="3" fill="#eda92f"/>',
+      ),
+      泳镜: "🥽",
+      帽子: "🧢",
+      毛巾: miniArt(
+        '<rect x="3" y="3" width="26" height="21" rx="3" fill="#29979b"/><rect x="3" y="3" width="21" height="23" rx="2" fill="#6dcfc9"/><path d="M4 19h19M4 22h19" stroke="white" stroke-width="2"/>',
+      ),
+      地图: "🗺️",
+      泳圈: "🛟",
+      红笔: "🖍️",
+      积木: "🧱",
+      蓝笔: "🖊️",
+      皮球: "⚽",
+      黑笔: "🖋️",
+      跳绳: miniArt(
+        '<path d="M5 8C0 31 30 31 27 8" stroke="#eb7450" stroke-width="3" fill="none"/><path d="M6 3L4 11M26 3L28 11" stroke="#2176c6" stroke-linecap="round" stroke-width="5"/>',
+      ),
+      种子: "🫘",
+      嫩芽: "🌱",
+      新叶: "🌿",
+    };
+    const picture = (word) =>
+      art[word]
+        ? '<span class="illustrated"><i aria-hidden="true">' +
+          art[word] +
+          "</i>" +
+          word +
+          "</span>"
+        : word;
+    const buddy = (message) =>
+      '<div class="buddy" role="status"><svg viewBox="0 0 200 196" aria-hidden="true"><use href="#bunny"/></svg><span>' +
+      message +
+      "</span></div>";
+    const parts = [
+      "第一次回想",
+      "选个办法",
+      "换组物品",
+      "整理背包",
+      "读小短文",
+      "我的收获",
+    ];
+    function ribbon() {
+      const current =
+        stage <= 3
+          ? 0
+          : stage === 4
+            ? 1
+            : stage <= 7
+              ? 2
+              : stage === 8
+                ? 3
+                : stage < 12
+                  ? 4
+                  : 5;
+      const path = short ? [0, 1, 2, 5] : [0, 1, 2, 3, 4, 5];
+      return (
+        '<div class="trail">' +
+        path
+          .map(
+            (i) =>
+              '<i class="' +
+              (i === current ? "here" : i < current ? "past" : "") +
+              '"></i>',
+          )
+          .join("") +
+        "</div><small>" +
+        (short ? "短练" : "记忆提取") +
+        " · " +
+        parts[current] +
+        "</small>"
+      );
+    }
+    function patternFeedback(line) {
+      const pens = line.filter((i) => i % 2 === 0).length;
+      if (line.length === 6) return "都在一排了。想把其中几件分出来吗？";
+      if (line.length === 3 && (pens === 0 || pens === 3))
+        return "三支笔刚好在同一排！记住「笔」这个线索，就能一起想。";
+      if (pens === line.length) return "你把笔放在一起了。还有哪支也能放进来？";
+      return "给这两排各起一个名字，再盖住回想。";
+    }
+    function sorting(item) {
+      const line = item.line || [],
+        story = lesson.method === 1;
+      const idea = story
+        ? "依次点几件物品，编一句有趣的话。"
+        : "把想放在一起的物品点到第一排，其余留在第二排。";
+      const display = story
+        ? line.length
+          ? "我的故事线 · " + namesOf(1, line).replaceAll("、", " → ")
+          : "从谁开始讲？"
+        : "第一排 · " +
+          (namesOf(1, line) || "等你来选") +
+          "<br>第二排 · " +
+          (namesOf(
+            1,
+            item.order.filter((i) => !line.includes(i)),
+          ) || "空");
+      return (
+        "<p>" +
+        idea +
+        "再点可撤回。</p>" +
+        grid(words(1), line, "mLine") +
+        buddy(display) +
+        (line.length >= 2
+          ? "<small>" +
+            (story
+              ? "开头是" +
+                words(1)[line[0]] +
+                "，结尾是" +
+                words(1)[line.at(-1)] +
+                "。中间发生了什么？"
+              : patternFeedback(line)) +
+            "</small>"
+          : "")
+      );
+    }
+    function retell(item) {
+      const path = item.sequence || [],
+        labels = [2, 0, 1];
+      const caption = [
+        "先从埋在土里的那一粒开始。",
+        "种子入土了！接下来，什么会探出头？",
+        "嫩芽探出头了！最后会长出什么？",
+        "你把三个词串起来了。现在用自己的话讲一遍吧。",
+      ];
+      return (
+        '<div class="retell"><b>给小兔讲讲这株小苗</b><p>' +
+        [0, 1, 2]
+          .map((i) =>
+            path.includes(i) ? art[textParts[i]] + textParts[i] : " · · · ",
+          )
+          .join(" → ") +
+        "</p>" +
+        (path.length < 3
+          ? grid(
+              labels.map((i) => textParts[i]),
+              path.map((i) => labels.indexOf(i)),
+              "mSeq",
+            )
+          : "") +
+        buddy(
+          item.tryAgain
+            ? "看看前一步，再选一个词。" + caption[path.length]
+            : caption[path.length],
+        ) +
+        "</div>"
+      );
+    }
+    function harvest(adult = false) {
+      const [one, two, three] = lesson.rounds,
+        lines = [];
+      const add = (icon, label, description) =>
+        lines.push(
+          '<div class="finding"><i>' +
+            icon +
+            "</i><div><b>" +
+            label +
+            "</b><br>" +
+            description +
+            "</div></div>",
+        );
+      const marked = lesson.rounds.findIndex((x) => x.missed?.length);
+      if (marked >= 0) {
+        const x = lesson.rounds[marked];
+        add(
+          "🔎",
+          "发现遗漏",
+          (adult ? "孩子自查时标出漏了" : "我第一次漏了") +
+            namesOf(marked, x.missed) +
+            (x.recovered?.length
+              ? (adult ? "。补想后，孩子说想起了" : "。补想后，我想起了") +
+                namesOf(marked, x.recovered) +
+                "。"
+              : x.recheck
+                ? "，又核对了一次"
+                : "。"),
+        );
+      } else if (lesson.rounds.some((x) => x.missed?.length === 0))
+        add("💭", "盖住再想", "有一次自查时选了「我都想起来了」。");
+      if (two.line?.length >= 2)
+        add(
+          lesson.method === 1 ? "📖" : "🧺",
+          lesson.method === 1 ? "我的故事线" : "我放在一起的物品",
+          namesOf(1, two.line).replaceAll(
+            "、",
+            lesson.method === 1 ? " → " : "、",
+          ),
+        );
+      else if (one.swaps)
+        add(
+          "↔️",
+          "我的摆法",
+          namesOf(0, one.order.slice(0, 3)) +
+            " / " +
+            namesOf(0, one.order.slice(3)),
+        );
+      if (lesson.first && lesson.checked) {
+        const diff = (ids) => required().filter((i) => !ids.includes(i)).length;
+        add(
+          "🎒",
+          adult ? "上层能直接拿到的物品" : "我从上层能拿到",
+          lesson.first.join() === lesson.pack.join()
+            ? 3 - diff(lesson.pack) + " / 3 件"
+            : "第一次 " +
+                (3 - diff(lesson.first)) +
+                " 件 → 调整后 " +
+                (3 - diff(lesson.pack)) +
+                " 件",
+        );
+      }
+      if (three.sequence?.length === 3)
+        add(
+          "🌱",
+          adult ? "核对后排出的生长顺序" : "我按顺序排出了小苗的变化",
+          "种子 → 嫩芽 → 新叶" + (three.corrected ? "（调整过顺序）" : ""),
+        );
+      if (!lines.length)
+        add(
+          "📖",
+          "留给下次的办法",
+          "读完一段话，盖住书，试着说出三个词，再翻开核对。",
+        );
+      const tip =
+        lesson.choice === 0
+          ? "复习时把相关的词放在一起，按组回想。"
+          : lesson.choice === 1
+            ? "把三个关键词串成一句话，合上书再讲一次。"
+            : "合上书回想，翻开核对，漏掉的再想一次。";
+      return (
+        '<section class="harvest"><header><div><small>记忆提取　/　' +
+        (short ? "短练" : "今日练习") +
+        "</small><h3>" +
+        (adult ? "孩子的学习收获" : "我的学习收获") +
+        "</h3>" +
+        backpack[index][0] +
+        '</div><svg viewBox="0 0 200 196"><use href="#bunny"/></svg></header>' +
+        lines.join("") +
+        '<div class="takeaway"><b>下次复习' +
+        (lesson.choice !== null ? " · " + methods[lesson.choice] : "") +
+        "</b><br>" +
+        tip +
+        "</div></section>"
+      );
+    }
+    const grid = (labels, pressed, action) =>
+      '<div class="opts recall-grid">' +
+      labels
+        .map(
+          (label, i) =>
+            '<button data-do="' +
+            action +
+            i +
+            '" aria-pressed="' +
+            pressed.includes(i) +
+            '">' +
+            picture(label) +
+            "</button>",
+        )
+        .join("") +
+      "</div>";
+    const box = (x) => '<div class="memo">' + x + "</div>";
+    function saveLesson() {
+      if (age !== 1) return;
+      try {
+        sessionStorage.setItem(
+          memoryKey,
+          JSON.stringify({ lesson, short, stage, done, index }),
+        );
+      } catch {
+        /* 页面内仍可继续 */
+      }
+    }
+    function restoreLesson() {
+      try {
+        const data = JSON.parse(sessionStorage.getItem(memoryKey));
+        if (
+          !data ||
+          ![0, 1].includes(data.index) ||
+          !Number.isInteger(data.stage) ||
+          data.stage < 0 ||
+          data.stage > 13 ||
+          !Array.isArray(data.lesson?.rounds) ||
+          data.lesson.rounds.length !== 3
+        )
+          return;
+        ({ lesson, short, stage, done, index } = data);
+        latest = done ? backpack[index][0] : "";
+      } catch {}
+    }
+    function recallFacts(r) {
+      const item = lesson.rounds[r];
+      if (!item.started) return "";
+      const reported =
+        item.missed === null
+          ? "未记录回想结果"
+          : item.missed.length
+            ? "自查标出漏了" + namesOf(r, item.missed)
+            : "自述都想起来了";
+      return (
+        "<p><b>" +
+        ["出行清单", "换组物品", "短文关键词"][r] +
+        "</b> · " +
+        (item.help ? "看过提示" : "本轮未查看提示") +
+        "<br>" +
+        reported +
+        (item.recheck
+          ? item.retryHelp
+            ? "，补想时查看提示后再次核对"
+            : "，已再次核对"
+          : "") +
+        "。</p>"
+      );
+    }
+    function memoryReport(adult = false) {
+      if (adult && (!done || !lesson.share))
+        return box("暂无孩子选给家长看的记录。");
+      if (lesson.camp)
+        return (
+          campCard() +
+          (adult
+            ? "<small>这里只记录本次选择，现场帮助未知。下次可以换一份清单让孩子试试。</small>"
+            : "")
+        );
+      const missing = (ids) => required().filter((i) => !ids.includes(i));
+      let pack = "";
+      if (lesson.first) {
+        const then = missing(lesson.first),
+          now = missing(lesson.pack);
+        pack =
+          "<p><b>取用顺序</b> · 首次" +
+          (then.length ? "还差" + namesOf(0, then) : "备齐三件") +
+          (lesson.checked && lesson.first.join() != lesson.pack.join()
+            ? "。调整后" + (now.length ? "还差" + namesOf(0, now) : "备齐三件")
+            : "") +
+          "。</p>";
+      }
+      return (
+        harvest(adult) +
+        "<details" +
+        (adult ? " open" : "") +
+        "><summary>查看每次自查和提示记录</summary>" +
+        [0, 1, 2].map(recallFacts).join("") +
+        pack +
+        (lesson.choice !== null
+          ? "<p>下次想试 · " + methods[lesson.choice] + "</p>"
+          : "") +
+        "</details>" +
+        (adult
+          ? "<small>回想内容由孩子自查，未采集声音。取物只反映这次选择。现场帮助未知。</small>" +
+            box(
+              "下次可以试试 · " +
+                (lesson.rounds[2].missed === null
+                  ? "读一小段课文，合上书说出三个关键词。"
+                  : lesson.rounds[2].missed.length
+                    ? "先用两个关键词回忆一句话，再打开核对。"
+                    : "换一段新课文，让孩子自己选记法，再用三个词复述。"),
+            )
+          : "")
+      );
+    }
+    // 春游课的图形、场景和学习记录与原有练习分开。
+    const props = [
+      '<g transform="rotate(36 50 50)"><path fill="#ffc135" d="M37 19h26v55L50 95 37 74Z"/><path fill="#ff8d27" stroke="none" d="M54 21h7v52h-7Z"/><path fill="#ffdba0" d="M37 74l13 21 13-21-7-5-6 5-6-5z"/><path fill="#38445c" d="M46 88h8l-4 7Z"/><rect x="37" y="5" width="26" height="19" rx="7" fill="#ff8781"/><path fill="#bee5ee" d="M37 18h26v10H37z"/><path stroke="#fff4b2" d="M44 35v28"/></g>',
+      '<path fill="#f35345" d="M50 29C15 10 2 49 19 77Q31 98 50 88Q72 97 83 74C99 38 79 12 50 29Z"/><path d="M49 34q3-19-9-25" stroke-width="6"/><path fill="#93ca43" d="M51 24Q50 2 76 7Q72 25 51 24"/><path d="M25 53q0-11 9-14" stroke="#ffdfb3" stroke-width="7"/>',
+      '<g transform="rotate(-35 50 50)"><rect x="5" y="32" width="90" height="36" rx="5" fill="#ffcc54"/><path d="M15 33v16m9-16v9m9-9v9m9-9v16m9-16v9m9-9v9m9-9v16m9-16v9m9-9v9"/><path stroke="#fff2bf" d="M15 59h71"/></g>',
+      '<circle cx="50" cy="51" r="39" fill="#d6833c"/><circle cx="50" cy="47" r="37" fill="#ffc574"/><path d="M26 35l7-5 6 9-10 3zm31 30 9-7 4 9-9 4zM46 23l8 3-4 6z" fill="#754130"/><g fill="#713e2a"><circle cx="36" cy="63" r="5"/><circle cx="67" cy="40" r="5"/><circle cx="48" cy="46" r="3"/></g>',
+      '<g transform="rotate(-32 50 50)"><rect x="11" y="27" width="78" height="50" rx="10" fill="#e97074"/><rect x="11" y="23" width="78" height="43" rx="9" fill="#ffaaa3"/><path d="M39 23h30v54H39z" fill="#84c7fa"/><path d="M39 66h30M45 32h18" stroke="#fff"/></g>',
+      '<path fill="#ffdb40" d="M14 62Q61 74 70 18L68 9l12-3 2 12Q97 61 55 82Q30 92 10 71Z"/><path stroke="#fff1a0" d="M24 71q40 8 53-37" stroke-width="5"/><path fill="#97622b" d="M10 62h8v11h-8z"/>',
+      '<path fill="#57aae4" d="M10 46h80Q85 90 50 88T10 46Z"/><path fill="#fff" d="M9 45Q23 7 51 16 81 10 91 45Z"/><path d="M30 74h40M39 26h1m14 5h1" stroke="#354b6a"/>',
+      '<path stroke-width="8" d="M30 29l-4 53q-1 9 8 8" /><path fill="#9563df" d="M7 36Q29-3 68 24L96 45 61 62 40 44Z"/><path fill="#c0a2ff" d="M11 33Q34 14 66 24L42 44Z"/>',
+      '<path fill="#649ae5" d="M17 20h55v65H17z"/><path fill="#a4d6ff" d="M25 13h55v65H25z"/><path d="M36 31h31m-31 12h31m-31 12h22" stroke="white" stroke-width="5"/>',
+      '<path fill="#c48a44" d="M36 79Q5 56 35 34L75 17Q86 72 36 79Z"/><path d="M34 67q16-5 27-25" stroke="#ffd992" stroke-width="6"/>',
+      '<path fill="#76d2ec" d="M18 42h51l14-25 10 5-19 54H23Z"/><path d="M20 50Q-6 30 16 21T42 40" stroke="#356f9e" stroke-width="8"/><rect x="20" y="36" width="52" height="45" rx="10" fill="#7fdfed"/><path d="M35 48v17" stroke="white" stroke-width="6"/>',
+      '<path stroke="#e88718" stroke-width="6" d="M50 5v10m0 70v10M5 50h10m70 0h10M18 18l7 7m50 50 7 7m-64 0 7-7m50-50 7-7"/><circle fill="#ffda43" cx="50" cy="50" r="27"/><path d="M40 46v2m20-2v2M42 58q8 8 16 0"/>',
+    ];
+    const propNames = [
+      ...backpack[0][2],
+      "米饭",
+      "雨伞",
+      "本子",
+      "种子",
+      "水",
+      "阳光",
+    ];
+    const propSvg = (id) =>
+      '<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#623d36" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+      props[id] +
+      "</g></svg>";
+    const landscape =
+      '<svg class="viewHill" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="785" cy="130" r="83" fill="#fff8af"/><g class="cloud" fill="#fff" opacity=".78">' +
+      [
+        [-30, 168],
+        [290, 90],
+        [620, 235],
+        [900, 160],
+      ]
+        .map(
+          ([x, y]) =>
+            '<path transform="translate(' +
+            x +
+            " " +
+            y +
+            ')" d="M0 0Q-6-33 44-31C55-89 147-91 152-35Q215-35 212 0Z"/>',
+        )
+        .join("") +
+      '</g><path fill="#81c7b1" d="M0 410Q183 118 450 357T867 281L1100 188V800H0Z"/><path fill="#cae967" d="M0 340Q208 245 524 377T1100 298V800H0Z"/><path fill="#98d351" d="M0 448Q337 321 690 423T1100 351V800H0Z"/>' +
+      [120, 259, 876, 997]
+        .map(
+          (x, i) =>
+            '<g transform="translate(' +
+            x +
+            " " +
+            (295 + (i % 2) * 43) +
+            ')"><path stroke="#90623d" stroke-width="20" d="M0 0v126"/><path fill="#318b68" d="M0 72Q-82 79-52-18Q0-173 54-17Q93 78 0 72"/><ellipse cx="-11" cy="-22" rx="41" ry="55" fill="#50af69"/></g>',
+        )
+        .join("") +
+      '<path fill="#74be59" d="M0 691Q265 514 550 665T1100 558V800H0Z"/>' +
+      Array.from(
+        { length: 46 },
+        (_, i) =>
+          '<g transform="translate(' +
+          ((i * 197) % 1100) +
+          " " +
+          (460 + ((i * 117) % 330)) +
+          ')"><path d="M-9-7L0 0 6-13" stroke="#489959" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+          (i % 3
+            ? ""
+            : '<circle cy="-16" r="10" fill="white"/><circle cy="-16" r="5" fill="#ffbf27"/>') +
+          "</g>",
+      ).join("") +
+      "</svg>";
+    function orchard(state) {
+      return (
+        '<svg class="sprouts" viewBox="0 0 360 274" aria-label="' +
+        ["花盆", "种子入土", "嫩芽探头", "两片新叶"][state] +
+        '"><ellipse cx="180" cy="252" rx="128" ry="17" fill="#184f422e"/><path d="M98 159L115 244Q180 270 245 244L262 159Z" fill="#dc6945" stroke="#974932" stroke-width="5"/><path d="M130 182l8 48" stroke="#ffad74" stroke-width="14" stroke-linecap="round"/><rect x="83" y="144" width="194" height="40" rx="17" fill="#ff9362" stroke="#98482e" stroke-width="5"/><ellipse cx="180" cy="150" rx="91" ry="14" fill="#704333"/><path d="M162 207v5m35-5v5m-24 8q7 8 15 0" stroke="#682d2d" stroke-width="6" stroke-linecap="round" fill="none"/><g class="growing">' +
+        (state === 1
+          ? '<ellipse cx="180" cy="147" rx="17" ry="10" fill="#e4b259" stroke="#7c511c" stroke-width="4"/>'
+          : state === 2
+            ? '<path d="M180 149q-6-60 32-47" fill="none" stroke="#267739" stroke-width="10" stroke-linecap="round"/><path d="M210 101q42-15 27 22-20 8-27-22" fill="#91d548" stroke="#377b42" stroke-width="4"/>'
+            : state === 3
+              ? '<path d="M180 149Q187 96 170 54" stroke="#39894a" stroke-width="13" fill="none"/><g stroke="#297345" stroke-width="5"><path d="M178 106Q89 120 81 44Q165 31 178 106Z" fill="#9cdc40"/><path d="M178 81Q178 8 275 15Q274 90 178 81Z" fill="#61c54c"/><path fill="none" d="M177 106L113 66M178 81L243 35"/></g>'
+              : "") +
+        "</g></svg>"
+      );
+    }
+    const shuffled = (ids) => {
+      const out = [...ids];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    };
+    function freshCamp() {
+      return {
+        step: 0,
+        layout: shuffled([0, 1, 2, 3, 4, 5]),
+        removed: [],
+        returned: [],
+        selection: null,
+        tries: [],
+        tray: [],
+        clue: false,
+        pack: [],
+        first: null,
+        growth: 0,
+        changes: 0,
+        talk: "",
+        replay: 0,
+      };
+    }
+    function campCard() {
+      const c = lesson.camp;
+      const fact = (icon, title, body) =>
+        '<div class="finding">' +
+        propSvg(icon) +
+        "<div><b>" +
+        title +
+        "</b><br>" +
+        body +
+        "</div></div>";
+      return (
+        '<section class="harvest"><header><div><small>春游手记　/　' +
+        (short ? "短练" : "记忆与计划") +
+        '</small><h3>我带回来的发现</h3></div><svg viewBox="0 0 200 196"><use href="#bunny"/></svg></header>' +
+        (c.removed.length
+          ? fact(
+              c.removed[0],
+              "野餐垫上的空位",
+              c.returned.length
+                ? "找回了" + namesOf(0, c.returned)
+                : "还在找。",
+            )
+          : "") +
+        (c.map?.first.length
+          ? fact(
+              8,
+              "照原样摆回去",
+              "摆回 " +
+                c.map.placed.length +
+                " 件，查看轮廓 " +
+                c.map.hinted.length +
+                " 件",
+            )
+          : "") +
+        (c.first
+          ? fact(
+              0,
+              "画画要用的三件东西",
+              "第一次拿到 " +
+                c.first.filter((i) => i % 2 === 0).length +
+                " 件" +
+                (c.first.join() === c.pack.join()
+                  ? ""
+                  : " → 调整后 " +
+                    c.pack.filter((i) => i % 2 === 0).length +
+                    " 件"),
+            )
+          : "") +
+        (c.growth === 3
+          ? fact(
+              9,
+              "我种的小苗",
+              "种子 → 嫩芽 → 新叶" + (c.changes ? "，试过不同顺序。" : "。"),
+            )
+          : "") +
+        '<div class="takeaway"><b>下次收书包</b><br>想想第一节课要用什么，合上书包再回想。</div></section>' +
+        (c.tries.length
+          ? "<details><summary>看第一次尝试和提示记录</summary>第一次选了" +
+            propNames[c.tries[0]] +
+            "。" +
+            (c.firstHint
+              ? "首次选择前看过提示。"
+              : c.clue
+                ? "首次选择后看过提示。"
+                : "未点提示。") +
+            (c.map?.first.length
+              ? "<br>记位置时，每件第一次摆放的情况<br>" +
+                c.map.first
+                  .map(
+                    (x) =>
+                      propNames[x.id] +
+                      " · " +
+                      (x.correct ? "位置相同" : "位置不同") +
+                      (x.hint ? "（看过轮廓）" : "（未看轮廓）"),
+                  )
+                  .join("<br>")
+              : "") +
+            "</details>"
+          : "")
+      );
+    }
+    function campPage() {
+      const c = lesson.camp,
+        step = c.step;
+      saveLesson();
+      if (step === 5) {
+        return openPanel(
+          "我的春游手记",
+          campCard() +
+            '<label class="share"><input type="checkbox" id="campShare" ' +
+            (lesson.share ? "checked" : "") +
+            ">也给家长看这张手记</label>" +
+            btn("mDone", "收好手记"),
+        );
+      }
+      let hint = "",
+        action = "",
+        board = "",
+        speak = "";
+      const button = (a, t, cls = "go") =>
+        '<button class="' +
+        cls +
+        '" data-do="camp' +
+        a +
+        '">' +
+        t +
+        "</button>";
+      const piece = (id, k = "") =>
+        '<button class="thing ' +
+        k +
+        '" aria-label="' +
+        propNames[id] +
+        '" data-prop="' +
+        id +
+        '" data-do="campItem' +
+        id +
+        '">' +
+        propSvg(id) +
+        "</button>";
+      const hole = (i, icon = "?") =>
+        '<button class="hole" data-drop="' +
+        i +
+        '" aria-label="空位 ' +
+        (i + 1) +
+        '">' +
+        icon +
+        "</button>";
+      if (step === 6) {
+        const m = c.map;
+        speak = m.ready
+          ? "照原样摆回这三件。"
+          : "记住上下两排，等会儿有三件要放回原位。";
+        board =
+          '<div class="rug">' +
+          c.layout
+            .map((id, i) =>
+              m.ready && m.hidden.includes(id) && !m.placed.includes(id)
+                ? '<button class="hole" data-do="campSpot' +
+                  i +
+                  '" data-drop="' +
+                  i +
+                  '" aria-label="空位' +
+                  (i + 1) +
+                  '">' +
+                  (m.hint === id ? propSvg(id) : "?") +
+                  "</button>"
+                : piece(id, m.placed.includes(id) ? "found" : "dimMap"),
+            )
+            .join("") +
+          "</div>";
+        if (!m.ready) {
+          action = button("Cover", "盖住三件");
+          hint = "试试一排一排记";
+        } else if (m.placed.length < 3) {
+          board +=
+            '<div class="tray">' +
+            m.hidden
+              .map((id) =>
+                m.placed.includes(id)
+                  ? '<div class="hole">✓</div>'
+                  : piece(id, id === m.pick ? "chosen" : ""),
+              )
+              .join("") +
+            "</div>";
+          hint = "拖到原位，或先点物品再点空位";
+          action =
+            button("MapHint", "看一个位置", "back") +
+            button("Next", "先到这里", "back");
+        } else {
+          hint = "六件物品都回到了原位";
+          action = button("Next", short ? "看我的手记" : "收拾背包");
+        }
+      } else if (step < 2) {
+        const solved = step === 1 && c.returned.length === c.removed.length;
+        speak =
+          step === 0
+            ? "帮我摆一摆，记住这六样东西。"
+            : solved
+              ? "都找回来了！准备出发。"
+              : "风吹走了两样！哪两样不见了？";
+        board =
+          '<div class="rug">' +
+          c.layout
+            .map((id, i) =>
+              step === 1 && c.removed.includes(id) && !c.returned.includes(id)
+                ? hole(i)
+                : piece(
+                    id,
+                    c.selection === id
+                      ? "chosen"
+                      : c.returned.includes(id)
+                        ? "found"
+                        : "",
+                  ),
+            )
+            .join("") +
+          "</div>";
+        if (!step) {
+          hint = "拖动换位置，或依次点两件";
+          action = button("Wind", "记好了，让风吹一吹");
+        } else if (!solved) {
+          board +=
+            '<div class="tray">' +
+            c.tray
+              .map((id) =>
+                c.returned.includes(id)
+                  ? '<div class="hole">✓</div>'
+                  : piece(id),
+              )
+              .join("") +
+            "</div>";
+          hint = "拖回野餐垫，或点下面的物品";
+          action = button("Hint", "给我线索", "back");
+        } else {
+          hint = "找回了" + namesOf(0, c.removed);
+          action =
+            button("Arrange", "再试记位置", "back") +
+            button("Next", short ? "看我的手记" : "收拾背包");
+        }
+      } else if (step === 2) {
+        const ready = c.pack.length === 3 && c.pack.every((v) => v % 2 === 0);
+        speak = ready
+          ? "铅笔、尺子、橡皮都在上层！"
+          : "先画画，再野餐。上层只能放三件。";
+        board =
+          '<div class="pack">' +
+          [0, 1, 2]
+            .map((i) => (c.pack[i] == null ? hole(i, "＋") : piece(c.pack[i])))
+            .join("") +
+          '</div><div class="rug">' +
+          c.layout
+            .map((id, i) => (c.pack.includes(id) ? hole(i, "·") : piece(id)))
+            .join("") +
+          "</div>";
+        hint = "把画画用品拖进背包，点一下可取出";
+        action = ready
+          ? button("Next", "去种小苗")
+          : button("Check", "试着拿画具");
+      } else if (step === 3) {
+        speak = [
+          "把种子放进土里吧。",
+          "土好干，怎样让它湿润？",
+          "嫩芽探出头了，它需要光！",
+          "新叶长出来了！你还记得它的变化吗？",
+        ][c.growth];
+        board = orchard(c.growth);
+        if (c.growth < 3)
+          board +=
+            '<div class="tray">' +
+            [11, 9, 10]
+              .map((id) => piece(id, id - 9 < c.growth ? "dim" : ""))
+              .join("") +
+            "</div>";
+        hint = [
+          "拖到花盆里，或点一下",
+          "种子已经入土",
+          "种子 → 嫩芽",
+          "种子 → 嫩芽 → 新叶",
+        ][c.growth];
+        if (c.growth === 3) action = button("Next", "合上观察本");
+      } else {
+        speak = "小苗是怎么长大的？按顺序点图。";
+        board =
+          '<div class="tray photo">' +
+          [3, 1, 2]
+            .map(
+              (v) =>
+                '<button data-do="campPhoto' +
+                v +
+                '" aria-label="' +
+                ["", "种子", "嫩芽", "新叶"][v] +
+                '" class="thing ' +
+                (v <= c.sequence ? "found" : "") +
+                '">' +
+                orchard(v) +
+                "</button>",
+            )
+            .join("") +
+          "</div>";
+        hint = c.sequence === 3 ? "种子 → 嫩芽 → 新叶" : "把三幅图连起来讲一讲";
+        if (c.sequence === 3) action = button("Next", "看看我的收获");
+      }
+      openPanel(
+        "春游",
+        landscape +
+          '<div class="camp"><div class="toolbar">' +
+          button("Exit", "‹ 暂停", "back") +
+          '<span class="phase">' +
+          [
+            "铺野餐垫",
+            "找回物品",
+            "收拾背包",
+            "种一株苗",
+            "回想变化",
+            "",
+            "记住位置",
+          ][step] +
+          "</span>" +
+          button("Sound", c.sound ? "声音开" : "声音关", "back") +
+          '</div><div class="say" role="status"><svg viewBox="0 0 200 196"><use href="#bunny"/></svg><span>' +
+          (c.talk || speak) +
+          "</span></div>" +
+          board +
+          '<div class="tip">' +
+          hint +
+          '</div><div class="actions">' +
+          action +
+          "</div></div>",
+      );
+      panel.classList.add("outing");
+      panel.querySelector(".camp button").focus({ preventScroll: true });
+    }
+    let campAudio;
+    function ping(freq) {
+      if (!lesson.camp.sound || !window.AudioContext) return;
+      campAudio ??= new AudioContext();
+      const osc = campAudio.createOscillator(),
+        gain = campAudio.createGain(),
+        t = campAudio.currentTime;
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.3, t + 0.1);
+      gain.gain.setValueAtTime(0.07, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+      osc.connect(gain).connect(campAudio.destination);
+      osc.start();
+      osc.stop(t + 0.2);
+    }
+    function campAct(a, drop) {
+      const c = lesson.camp,
+        n = Number(a.match(/[0-9]+$/)?.[0]);
+      if (c.busy && a !== "Exit") return;
+      c.talk = "";
+      if (a === "Exit") {
+        panel.close();
+        return;
+      }
+      if (a === "Sound") c.sound = !c.sound;
+
+      if (a === "Arrange") {
+        c.step = 6;
+        c.map = {
+          hidden: shuffled(c.layout).slice(0, 3),
+          placed: [],
+          first: [],
+          hinted: [],
+          pick: null,
+        };
+      }
+      if (a === "Cover") c.map.ready = true;
+      if (a === "MapHint") {
+        const m = c.map;
+        m.hint = m.pick ?? m.hidden.find((id) => !m.placed.includes(id));
+        if (!m.hinted.includes(m.hint)) m.hinted.push(m.hint);
+        c.talk = "淡淡的轮廓就是它的位置。";
+      }
+      if (a === "Next") {
+        c.step = short ? 5 : c.step === 6 ? 2 : c.step + 1;
+        c.sequence = 0;
+      }
+      if (c.step === 6 && (a.startsWith("Spot") || a.startsWith("Item"))) {
+        const m = c.map;
+        if (!m.ready) return;
+        if (a.startsWith("Item")) {
+          if (!m.hidden.includes(n) || m.placed.includes(n)) return;
+          m.pick = n;
+          c.talk = propNames[n] + "原来在哪里？";
+        }
+        const pos = a.startsWith("Spot") ? n : drop?.dataset.drop;
+        if (pos != null) {
+          if (m.pick === null) c.talk = "先选下面的一件。";
+          else {
+            const id = m.pick,
+              correct = id === c.layout[pos];
+            if (!m.first.some((x) => x.id === id))
+              m.first.push({ id, correct, hint: m.hinted.includes(id) });
+            if (correct) {
+              m.placed.push(id);
+              m.pick = null;
+              if (m.hint === id) m.hint = null;
+              c.talk =
+                m.placed.length === 3
+                  ? "全放回去了！你是怎么记住的？"
+                  : propNames[id] + "放对了！";
+            } else c.talk = "这个位置不对，再想想旁边是什么。";
+          }
+        }
+      }
+      if (a === "Wind") {
+        c.removed = shuffled(c.layout).slice(0, 2);
+        c.tray = shuffled([...c.removed, 6, 7, 8]);
+        c.selection = null;
+        c.busy = true;
+        ping(310);
+        c.removed.forEach((id) =>
+          panel.querySelector('[data-prop="' + id + '"]').classList.add("wind"),
+        );
+        setTimeout(
+          () => {
+            if (c !== lesson.camp) return;
+            c.busy = false;
+            c.step = 1;
+            saveLesson();
+            if (panel.open && panel.classList.contains("outing")) campPage();
+          },
+          matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
+        );
+        return;
+      }
+      if (a === "Hint") {
+        c.clue = true;
+        const id = c.removed.find((i) => !c.returned.includes(i));
+        c.talk = [
+          "能在纸上画线。",
+          "红红的，咬起来脆脆的。",
+          "可以量长度。",
+          "圆圆的，上面有巧克力豆。",
+          "能擦掉铅笔印。",
+          "弯弯的黄水果。",
+        ][id];
+      }
+      if (a === "Check") {
+        const miss = required().filter((i) => !c.pack.includes(i));
+        c.talk =
+          "还缺" +
+          namesOf(0, miss) +
+          "。" +
+          (c.pack.some((v) => v % 2) ? "把吃的放回垫子吧。" : "再找一找。");
+      }
+      if (a.startsWith("Photo") && n > c.sequence) {
+        if (n === c.sequence + 1) {
+          c.sequence++;
+          c.talk = [
+            "",
+            "先是种子。",
+            "对，嫩芽探出头！",
+            "三幅图排好了！讲给小兔听吧。",
+          ][c.sequence];
+        } else {
+          c.changes++;
+          c.talk = "再看看，哪一幅发生得更早？";
+        }
+      }
+      if (a.startsWith("Item") && c.step !== 6) {
+        if (c.step === 0) {
+          const pair = drop?.dataset.prop;
+          if (pair == null && c.selection === null) {
+            c.selection = n;
+            c.talk = "再选一件，和" + propNames[n] + "换位置。";
+          } else {
+            const from = c.layout.indexOf(pair == null ? c.selection : n),
+              to = c.layout.indexOf(pair == null ? n : Number(pair));
+            [c.layout[from], c.layout[to]] = [c.layout[to], c.layout[from]];
+            c.selection = null;
+            c.talk = c.layout
+              .slice(0, 3)
+              .every((v) => v % 2 === c.layout[0] % 2)
+              ? "画具一排，食物一排！按组记一记。"
+              : "摆好了，闭上眼睛想一想。";
+          }
+        } else if (c.step === 1) {
+          if (
+            c.layout.includes(n) &&
+            (!c.removed.includes(n) || c.returned.includes(n))
+          )
+            return;
+          c.tries.push(n);
+          if (c.tries.length === 1) c.firstHint = c.clue;
+          if (c.removed.includes(n)) {
+            c.returned.push(n);
+            c.talk =
+              c.returned.length === 2
+                ? "找齐了！小兔的东西一样都没少。"
+                : propNames[n] + "回来了！再找一件。";
+          } else c.talk = propNames[n] + "原来不在垫子上。再看看空位。";
+        } else if (c.step === 2) {
+          if (c.pack.includes(n)) c.pack = c.pack.filter((v) => v !== n);
+          else if (c.pack.length === 3) {
+            if (drop?.closest(".pack") && drop.dataset.prop != null)
+              c.pack[c.pack.indexOf(+drop.dataset.prop)] = n;
+            else c.talk = "装满了。先点一件取出，或拖到它上面。";
+          } else c.pack.push(n);
+          if (c.pack.length === 3) {
+            c.first ??= [...c.pack];
+            if (!c.talk && c.pack.some((v) => v % 2))
+              c.talk = "画纸铺好了。试试能一次拿齐画具吗？";
+          }
+        } else if (c.step === 3 && c.growth < 3) {
+          if (n === 9 + c.growth) c.growth++;
+          else {
+            c.changes++;
+            c.talk = [
+              "空花盆里先放什么？",
+              "种子还在等水呢。",
+              "让嫩芽晒晒太阳吧。",
+            ][c.growth];
+          }
+        }
+      }
+      ping(c.talk.includes("再看") ? 210 : 450);
+      campPage();
+    }
+    let held = null;
+    panel.addEventListener("pointerdown", (e) => {
+      const src = e.target.closest(".camp [data-prop]");
+      if (!src || !e.isPrimary || e.button !== 0) return;
+      held = { src, x: e.clientX, y: e.clientY, id: e.pointerId };
+      src.setPointerCapture(e.pointerId);
+    });
+    function dropTarget(e) {
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      return t?.closest(".thing,.hole,.pack,.rug,.sprouts");
+    }
+    panel.addEventListener("pointermove", (e) => {
+      if (!held || held.id !== e.pointerId) return;
+      if (
+        !held.ghost &&
+        Math.hypot(e.clientX - held.x, e.clientY - held.y) > 7
+      ) {
+        const ghost = document.createElement("div");
+        ghost.className = "floatingProp";
+        ghost.innerHTML = held.src.innerHTML;
+        panel.append(ghost);
+        held.ghost = ghost;
+        held.src.style.opacity = ".25";
+      }
+      if (!held.ghost) return;
+      held.ghost.style.left = e.clientX + "px";
+      held.ghost.style.top = e.clientY + "px";
+      panel.querySelector(".target")?.classList.remove("target");
+      dropTarget(e)?.classList.add("target");
+    });
+    function clearGrab() {
+      if (held) {
+        held.src.style.opacity = "";
+        held.ghost?.remove();
+        held = null;
+      }
+      panel.querySelector(".target")?.classList.remove("target");
+    }
+    panel.addEventListener("pointercancel", clearGrab);
+    panel.addEventListener("close", () => {
+      clearGrab();
+      panel.classList.remove("outing");
+    });
+    panel.addEventListener("pointerup", (e) => {
+      if (!held || held.id !== e.pointerId) return;
+      const { src, ghost } = held;
+      const t = dropTarget(e);
+      clearGrab();
+      if (!ghost) return;
+      src.addEventListener("click", (e) => e.stopPropagation(), { once: true });
+      const step = lesson.camp.step;
+      if (
+        (step === 6 && t?.dataset.drop != null) ||
+        (step === 0 && t?.dataset.prop != null) ||
+        (step === 1 && t?.closest(".rug")) ||
+        (step === 2 && t?.closest(src.closest(".pack") ? ".rug" : ".pack")) ||
+        (step === 3 && t?.closest(".sprouts"))
+      )
+        campAct("Item" + src.dataset.prop, t);
+      else campPage();
+    });
+
+    function memoryPage(focusAction) {
+      if (lesson.camp) return campPage();
+      const previousScroll = panel.scrollTop;
+      saveLesson();
+      const r = stage <= 3 ? 0 : stage <= 7 ? 1 : 2,
+        item = lesson.rounds[r],
+        list = words(r);
+      const phase = stage - [0, 4, 8][r];
+      const title = ["出行清单", "换组物品", "读一小段"][r];
+      let heading = title,
+        html = "";
+      if (stage === 4) {
+        heading = "试试另一种记法";
+        html =
+          "<p>哪种方法想试一试？点开看看例子。</p>" +
+          grid(
+            methods,
+            lesson.method === null ? [] : [lesson.method],
+            "mMethod",
+          ) +
+          buddy(
+            lesson.method === null
+              ? "你也可以沿用自己的办法。"
+              : examples[lesson.method],
+          ) +
+          btn("mContinue", short ? "换一组，再记一次" : "换六件物品再试") +
+          btn("mWrap", "今天先练到这里", true);
+      } else if (stage === 8) {
+        heading = "背包上层放什么？";
+        const needed = required(),
+          missing = needed.filter((i) => !lesson.pack.includes(i));
+        const message = lesson.notice
+          ? !lesson.pack.length
+            ? "还没放东西。可以选一件，也可以跳过。"
+            : "三个位置都满了。点上层物品取出，再放新的。"
+          : lesson.checked
+            ? missing.length
+              ? "还要从下层拿出" +
+                namesOf(0, missing) +
+                "。点上层物品取出，再换一件。"
+              : lesson.first?.some((i) => !needed.includes(i))
+                ? "换得好，这次三件一次拿齐了！"
+                : "三件一次拿齐了！"
+            : lesson.first
+              ? "现在能直接拿到 " +
+                (3 - missing.length) +
+                " / 3 件。" +
+                (missing.length
+                  ? "再找找" + namesOf(0, missing) + "。"
+                  : "都放好了，核对一下吧！")
+              : lesson.pack.length
+                ? "已放入 " +
+                  lesson.pack.length +
+                  " 件。" +
+                  (lesson.pack.length === 3
+                    ? "试试能不能一次拿齐。"
+                    : "还可以放 " + (3 - lesson.pack.length) + " 件。")
+                : "点物品放入上层，再点一次取出。";
+        html =
+          "<p>" +
+          (index ? "先徒步，再下水。徒步" : "先画画，再野餐。画画") +
+          "要用" +
+          namesOf(0, needed) +
+          "。上层只能放三件。</p>" +
+          '<div class="shelf">' +
+          [0, 1, 2]
+            .map((i) =>
+              lesson.pack[i] == null
+                ? "<span>空位</span>"
+                : '<button data-do="mPack' +
+                  lesson.pack[i] +
+                  '" aria-label="取出' +
+                  words(0)[lesson.pack[i]] +
+                  '">' +
+                  words(0)[lesson.pack[i]] +
+                  " ×</button>",
+            )
+            .join("") +
+          "</div>" +
+          grid(words(0), lesson.pack, "mPack") +
+          buddy(message) +
+          (lesson.checked
+            ? btn("mRead", "试试课文关键词")
+            : btn("mCheck", "看看能否一次拿齐")) +
+          (lesson.checked ? "" : btn("mSkip", "跳过取物，读短文", true));
+      } else if (stage === 12) {
+        heading = "今天带走什么？";
+        html =
+          memoryReport() +
+          "<p>下次复习想怎么记？可以不选。</p>" +
+          grid(
+            methods,
+            lesson.choice === null ? [] : [lesson.choice],
+            "mChoice",
+          ) +
+          '<label class="share"><input type="checkbox" id="share" ' +
+          (lesson.share ? "checked" : "") +
+          ">把成果卡和自查记录放到家长中心</label><small>只在本标签页展示，不发送消息。</small>" +
+          btn("mDone", "收好学习成果卡");
+      } else if (phase === 1) {
+        item.started = true;
+        saveLesson();
+        html =
+          r === 2
+            ? "<p>读一读，等会儿试着说出三个加粗的词。</p>" +
+              box(
+                "我把一粒<b>种子</b>埋进土里。几天后，一棵<b>嫩芽</b>探出头，又长出了两片<b>新叶</b>。",
+              )
+            : r === 1 && [0, 1].includes(lesson.method)
+              ? sorting(item)
+              : "<p>怎么摆更好记？点两张交换，也可以直接记。</p>" +
+                grid(
+                  item.order.map((i) => list[i]),
+                  item.from == null ? [] : [item.from],
+                  "mMove",
+                ) +
+                (item.from != null
+                  ? buddy(
+                      "选中了" +
+                        list[item.order[item.from]] +
+                        "。再点一张交换。",
+                    )
+                  : item.swaps
+                    ? buddy("位置换好了！看看现在挨着的物品，能一起记吗？")
+                    : "");
+        html += btn("mHide", "盖住，试着回想");
+      } else if (phase === 2) {
+        heading = item.retry ? "再想一次" : "盖住再想";
+        html =
+          box(
+            r === 2
+              ? "从埋进土里到长出叶子，你记得哪三个词？"
+              : "轻声说一遍，或在纸上画下来。想不起的地方可以先空着。",
+          ) +
+          '<div class="opts"><button data-do="mCount">想起一个，点一下 · ' +
+          (item.count || 0) +
+          " / " +
+          list.length +
+          '</button><button data-do="mUndo">撤回</button></div>' +
+          (item.count
+            ? buddy(
+                item.count === list.length
+                  ? "你点满了，揭开看看和原来的一样吗？"
+                  : "已经点了 " +
+                      item.count +
+                      " 次。可以继续想，也可以打开核对。",
+              )
+            : "") +
+          (item.help || item.retryHelp
+            ? "<p>" +
+              (r === 2
+                ? "按前后顺序想，最开始埋下了什么？"
+                : r
+                  ? "哪些可以写字，哪些可以用来活动？"
+                  : index
+                    ? "路上用什么？下水用什么？"
+                    : "画画用什么？野餐吃什么？") +
+              "</p>"
+            : "") +
+          btn("mReveal", "打开核对") +
+          (item.help || item.retryHelp
+            ? ""
+            : btn("mHelp", "给我一点提示", true));
+      } else {
+        heading = item.retry ? "再核对一次" : "自己对一对";
+        html = item.retry
+          ? box(list.join("　")) +
+            (item.missed?.length
+              ? "<p>这次又想起了哪一件？点一点，给自己留个记录。</p>" +
+                grid(
+                  item.missed.map((i) => list[i]),
+                  (item.recovered || []).map((i) => item.missed.indexOf(i)),
+                  "mRecover",
+                ) +
+                (item.recovered?.length
+                  ? buddy(
+                      "你说这次想起了" +
+                        namesOf(r, item.recovered) +
+                        "！下次也可以把漏掉的单独再想想。",
+                    )
+                  : "")
+              : buddy("这次和刚才一样吗？自己对一对。"))
+          : "<p>点出刚才漏掉的" +
+            (r === 2 ? "词" : "物品") +
+            "，再点可取消。</p>" +
+            grid(list, item.missed || [], "mMiss") +
+            (item.missed === null
+              ? btn("mAll", "我都想起来了", true)
+              : buddy(
+                  item.missed.length
+                    ? "你找到了要补想的" +
+                        namesOf(r, item.missed) +
+                        "。试着盖住再说一次。"
+                    : "你说都想起来了！试试倒着说一遍。",
+                ) + btn("mRetry", "再盖住，补想一次", true));
+        if (r === 2) html += retell(item);
+        html += btn(
+          "mNext",
+          (!item.retry && item.missed === null ? "不记录，" : "") +
+            ["看看记法", short ? "看看记录" : "试试装背包", "看看记录"][r],
+        );
+      }
+
+      openPanel(
+        heading,
+        ribbon() +
+          html +
+          "<p><small>关闭后可续做 · 在「我的成长」清除记录</small></p>",
+      );
+      if ($("share"))
+        $("share").onchange = (e) => {
+          lesson.share = e.target.checked;
+          saveLesson();
+        };
+      if (focusAction) {
+        panel.scrollTop = previousScroll;
+        const status = panel.querySelector(
+          focusAction.startsWith("mSeq") ? ".retell .buddy" : ".buddy",
+        );
+        if (
+          status &&
+          status.getBoundingClientRect().bottom >
+            panel.getBoundingClientRect().bottom - 8
+        )
+          panel.scrollTop +=
+            status.getBoundingClientRect().bottom -
+            panel.getBoundingClientRect().bottom +
+            14;
+      }
+      if (focusAction)
+        panel
+          .querySelector('[data-do="' + focusAction + '"]')
+          ?.focus({ preventScroll: true });
+    }
+    function memoryAction(a) {
+      const item = lesson.rounds[stage <= 3 ? 0 : stage <= 7 ? 1 : 2],
+        n = Number(a.slice(-1));
+      const old = stage;
+      if (a === "mCount")
+        item.count = Math.min(stage === 10 ? 3 : 6, (item.count || 0) + 1);
+      else if (a === "mUndo") item.count = Math.max(0, (item.count || 0) - 1);
+      else if (a.startsWith("mLine")) {
+        item.line ??= [];
+        item.line = item.line.includes(n)
+          ? item.line.filter((x) => x !== n)
+          : [...item.line, n];
+      } else if (a.startsWith("mRecover")) {
+        item.recovered ??= [];
+        const id = item.missed[n];
+        item.recovered = item.recovered.includes(id)
+          ? item.recovered.filter((x) => x !== id)
+          : [...item.recovered, id];
+      } else if (a.startsWith("mSeq")) {
+        item.sequence ??= [];
+        const id = [2, 0, 1][n];
+        if (!item.sequence.includes(id)) {
+          item.tryAgain = id !== item.sequence.length;
+          if (item.tryAgain) item.corrected = true;
+          else item.sequence.push(id);
+        }
+      } else if (a.startsWith("mMove")) {
+        if (item.from == null) item.from = n;
+        else {
+          const j = item.from;
+          if (j !== n) item.swaps = true;
+          [item.order[n], item.order[j]] = [item.order[j], item.order[n]];
+          item.from = null;
+        }
+      } else if (a === "mHide" || a === "mReveal") {
+        stage++;
+        if (item.retry) item.recheck = true;
+      } else if (a === "mHelp") {
+        if (item.retry) item.retryHelp = true;
+        else item.help = true;
+      } else if (a.startsWith("mMiss")) {
+        const ids = item.missed || [];
+        item.missed = ids.includes(n)
+          ? ids.filter((i) => i !== n)
+          : ids.concat(n);
+        if (!item.missed.length) item.missed = null;
+      } else if (a === "mAll") item.missed = [];
+      else if (a === "mRetry") {
+        item.count = 0;
+        item.retry = true;
+        stage--;
+      } else if (a === "mNext") stage = stage === 7 && short ? 12 : stage + 1;
+      else if (a.startsWith("mMethod")) lesson.method = n;
+      else if (a === "mContinue") stage = 5;
+      else if (a === "mWrap") stage = 12;
+      else if (a.startsWith("mPack")) {
+        lesson.notice = false;
+        if (lesson.pack.includes(n))
+          lesson.pack = lesson.pack.filter((i) => i !== n);
+        else if (lesson.pack.length === 3) {
+          lesson.notice = true;
+          return memoryPage(a);
+        } else lesson.pack.push(n);
+        lesson.checked = false;
+      } else if (a === "mCheck") {
+        if (!lesson.pack.length) {
+          lesson.notice = true;
+          return memoryPage();
+        }
+        lesson.notice = false;
+        lesson.first ??= [...lesson.pack];
+        lesson.checked = true;
+      } else if (a === "mRead" || a === "mSkip") stage = 9;
+      else if (a.startsWith("mChoice"))
+        lesson.choice = lesson.choice === n ? null : n;
+      else if (a === "mDone") {
+        stage = 0;
+        done = true;
+        latest = backpack[index][0];
+        saveLesson();
+        render();
+        panel.close();
+        return;
+      }
+      render();
+      memoryPage(old === stage ? a : null);
+    }
+    function preview() {
+      if (age === 1) return memoryPage();
+      const c = plans[age][index],
+        items =
+          '<div class="items">' +
+          c[2].map((x) => "<span>" + x + "</span>").join("") +
+          "</div>";
+      const screens = [
+        "<p>" +
+          [
+            "看一看，想个办法记住它们。",
+            "看一看，想个办法记住这些东西。",
+            "想一想，哪些关键词之间有联系？",
+            "读完两条笔记，想好一个自测问题。",
+          ][age] +
+          "</p>" +
+          items +
+          btn("next", "盖住，试着回想"),
+        "<p>" +
+          [
+            "说一说，刚才看见什么了？",
+            "试着说出你记住的东西。",
+            "用纸笔重画关系，记不清的地方先空着。",
+            "合上笔记，先回答自己的问题。",
+          ][age] +
+          "</p>" +
+          btn("next", "打开核对"),
+        items +
+          "<p>对照一下，有没有刚才没想起来的？</p>" +
+          btn(short ? "finish" : "next", short ? "收好方法卡" : "换个角度再试"),
+        "<p>" +
+          c[3] +
+          '</p><div class="opts">' +
+          c[2]
+            .map(
+              (x, j) =>
+                '<button aria-pressed="' +
+                selected.has(j) +
+                '" data-n="' +
+                j +
+                '" data-do="pick">' +
+                x +
+                "</button>",
+            )
+            .join("") +
+          "</div>" +
+          btn("next", "看看一种办法"),
+        "<p>" + c[4] + "</p>" + btn("finish", "收好方法卡"),
+      ];
+      openPanel(
+        (short ? "5 分钟短练" : "今日练习") + " · 试做",
+        screens[stage - 1] +
+          "<p><small>本页仅演示片段，关闭后可以续做。</small></p>",
+      );
+    }
+    function act(a, b) {
+      if (a === "repeatOuting")
+        return openPanel(
+          "再去一次？",
+          "<p>物品会重新摆放，开始后替换本次手记。</p>" +
+            btn("newOuting", "重新出发") +
+            btn("close", "保留手记", true),
+        );
+      if (a === "newOuting") {
+        index = stage = 0;
+        done = false;
+        latest = "";
+        return act("start");
+      }
+      if (a.startsWith("camp")) return campAct(a.slice(4));
+      if (a === "mDone" && lesson.camp) lesson.share = $("campShare").checked;
+      if (age === 1 && /^m[A-Z]/.test(a)) return memoryAction(a);
+      if (a === "erase")
+        return openPanel(
+          "清除本次练习？",
+          "<p>本次回想、取物和家长页记录将一起清除。</p>" +
+            btn("eraseYes", "清除记录") +
+            btn("close", "保留记录", true),
+        );
+      if (a === "eraseYes") {
+        index = 0;
+        lesson = freshLesson();
+        stage = 0;
+        short = false;
+        done = false;
+        latest = "";
+        try {
+          sessionStorage.removeItem(memoryKey);
+        } catch {}
+        render();
+        panel.close();
+        return;
+      }
+
+      if (a === "close") return panel.close();
+      if (a === "cover") {
+        $("material").hidden = !$("material").hidden;
+        b.textContent = $("material").hidden ? "再看一眼" : "盖住材料";
+        return;
+      }
+      if (a === "home") {
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (a === "practice") {
+        if (panel.open) panel.close();
+        $("practice").scrollIntoView();
+        $("skills").querySelector("button").focus({ preventScroll: true });
+        return;
+      }
+      if (a === "guide")
+        return openPanel(
+          "今天想练什么？",
+          "<p>点能力名称，跟着例子练一次。手边有作业，也可以直接点同一张卡上的方法。</p><div class=box>比如，选「计划执行」试着安排时间，或点「用三步计划板」安排自己的事。</div>" +
+            btn("practice", "选一项能力"),
+        );
+      if (/^s[0-5]$/.test(a)) {
+        return practice(+a[1]);
+      }
+      if (a.startsWith("reveal")) {
+        const origin = +a.slice(-1);
+        used.add(origin);
+        return practice(origin, true);
+      }
+      if (a === "swap") {
+        if (stage || (age === 1 && done))
+          return openPanel(
+            "换一个练习？",
+            (age === 1
+              ? "<p>换题会清除这次回想和分享记录。</p>"
+              : "<p>换题会结束这次试做。</p>") +
+              btn("switch", "换一个") +
+              btn(
+                done ? "close" : "resume",
+                done ? "保留记录" : "接着做",
+                true,
+              ),
+          );
+        a = "switch";
+      }
+      if (a === "switch") {
+        index = 1 - index;
+        stage = 0;
+        selected.clear();
+        done = false;
+        if (age === 1) {
+          lesson = freshLesson();
+          latest = "";
+          saveLesson();
+        }
+        panel.close();
+        render();
+        return;
+      }
+      if (a === "start" && done && age === 1)
+        return openPanel(
+          "我的成果卡",
+          memoryReport() +
+            btn(
+              "toggleFamily",
+              lesson.share ? "从家长中心收回" : "给家长看成果卡和记录",
+              true,
+            ) +
+            (lesson.camp ? btn("repeatOuting", "再去一次春游", true) : "") +
+            btn("close", "收好"),
+        );
+      if (a === "toggleFamily") {
+        lesson.share = !lesson.share;
+        saveLesson();
+        return act("start");
+      }
+      if (a === "start" && done) a = "method";
+      if (a === "quick" && stage && !short)
+        return openPanel(
+          "切换到短练？",
+          "<p>切换后将清除当前步骤，重新开始短练。</p>" +
+            btn("restart", "开始短练") +
+            btn("resume", "继续原练习", true),
+        );
+      if (["quick", "start", "resume", "restart", "next"].includes(a)) {
+        if (!stage || a === "restart") {
+          if (age === 1) {
+            lesson = freshLesson();
+            if (!index) lesson.camp = freshCamp();
+          }
+          short = a !== "start";
+          stage = 1;
+          selected.clear();
+        } else if (a === "next") stage++;
+        render();
+        return preview();
+      }
+      if (a === "pick") {
+        const j = +b.dataset.n;
+        if (selected.has(j)) selected.delete(j);
+        else selected.add(j);
+        b.setAttribute("aria-pressed", selected.has(j));
+        return;
+      }
+      if (a === "finish") {
+        latest = plans[age][index][0];
+        stage = 0;
+        done = true;
+        render();
+        panel.close();
+        return;
+      }
+      if (a === "method") a = "t0";
+      if (/^t[0-5]$/.test(a)) {
+        let k = +a[1],
+          t = tools[k],
+          i = toolFor.indexOf(k);
+        let steps =
+          k === 0
+            ? [
+                ["把东西分成两组", "遮住，想一想", "打开再看一遍"],
+                t[5],
+                ["写出关键词", "遮住材料，画出关系", "对照原文，补上遗漏"],
+                ["把笔记改成问题", "合上材料回答", "核对后，安排下次自测"],
+              ][age]
+            : t[5];
+        return openPanel(
+          names[i] + " · " + t[1],
+          "<p>" +
+            samples[age][i][4] +
+            '</p><div class="list">' +
+            steps
+              .map((x) => '<label><input type="checkbox">' + x + "</label>")
+              .join("") +
+            "</div>" +
+            btn("close", "用好了") +
+            btn("s" + i, "也可以练一练 · " + names[i], true),
+        );
+      }
+      if (a === "growth")
+        return openPanel(
+          "我的成长",
+          "<p>" +
+            gradeName() +
+            ' · 点击能力查看练习。</p><div class="opts">' +
+            names
+              .map((x, i) => '<button data-do="s' + i + '">' + x + "</button>")
+              .join("") +
+            '</div><div class="box">' +
+            (latest ? "试做过 · " + latest : "尚未完成今天的试做。") +
+            "<br>看过参考的练习　" +
+            ([...used].map((i) => names[i]).join("、") || "暂无") +
+            "</div><small>仅记录本页操作，不代表能力水平。</small>" +
+            (age === 1 && (stage || done)
+              ? memoryReport() + btn("erase", "清除本次记录", true)
+              : "") +
+            btn("close", "回到今日"),
+        );
+      if (a === "adult")
+        return openPanel(
+          "家长中心 · 设计预览",
+          "<p>" +
+            gradeName() +
+            " · " +
+            ages[age] +
+            "　" +
+            [
+              "用图卡和实物试一次",
+              "用短任务学会方法",
+              "用图表比较不同方案",
+              "独立选择策略并验证",
+            ][age] +
+            "</p>" +
+            (age === 1 ? memoryReport(true) : "") +
+            names
+              .map(
+                (n, i) =>
+                  '<div class="itemLine"><b>' +
+                  n +
+                  "</b><small>" +
+                  samples[age][i][0] +
+                  " → " +
+                  tools[toolFor[i]][1] +
+                  "</small></div>",
+              )
+              .join("") +
+            (age === 1
+              ? ""
+              : "<p>今日观察　" +
+                (latest
+                  ? "已看完记忆练习片段。有没有独立使用方法还需观察。"
+                  : "暂无可比较的记录。") +
+                "</p>") +
+            "<small>正式版需成人验证。这里展示学段规划，不评定能力。</small>" +
+            btn("close", "知道了"),
+        );
+    }
+    const profiles = Array.from({ length: 4 }, () => ({
+      index: 0,
+      stage: 0,
+      short: false,
+      done: false,
+      latest: "",
+      used: new Set(),
+      selected: new Set(),
+    }));
+    $("grade").onchange = () => {
+      profiles[age] = { index, stage, short, done, latest, used, selected };
+      age = $("grade").selectedIndex;
+      ({ index, stage, short, done, latest, used, selected } = profiles[age]);
+      render();
+    };
+    document.addEventListener("click", (e) => {
+      let b = e.target.closest("button[data-do]");
+      if (b) act(b.dataset.do, b);
+    });
+    restoreLesson();
+    render();
+    if (location.hash === "#spring") {
+      if ((!stage && !done && !index) || lesson.camp) act("start");
+      else
+        openPanel(
+          "出发去春游？",
+          "<p>当前标签页有之前的记录。开始新版春游会替换这次记录。</p>" +
+            btn("newOuting", "开始新版春游") +
+            btn("close", "保留记录", true),
+        );
+    }
+  </script>
+</html>

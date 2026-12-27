@@ -8,7 +8,8 @@ const code = [
   src("cards.js"),
   src("puzzles.js"),
   src("shapes.js"),
-  "const names=range(10)",
+  src("voyages.js"),src("studio.js"),
+  "const names=range(10+voyages.length)",
   src("boards.js"),
   src("lessons.js"),
   src("nine.js"),
@@ -37,8 +38,11 @@ function validate() {
       }
     return false;
   }
-  assert.deepEqual([...sizes], [17, 60, 60, 100, 72, 38, 24, 24, 20, 40]);
-  assert.equal(TOTAL, 455);
+  assert.deepEqual(
+    sizes.slice(0, 10),
+    [17, 60, 60, 100, 72, 38, 24, 24, 20, 40],
+  );
+  assert.equal(TOTAL, 651);
   assert.equal(new Set(routes[0].map((p) => p.title)).size, sizes[0]);
   assert.deepEqual(
     routes[5].map((p) => p.count),

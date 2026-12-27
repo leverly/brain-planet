@@ -11,7 +11,9 @@ const assert = require("node:assert/strict");
     });
     const page = await context.newPage(),
       problems = [];
-    const url = pathToFileURL(resolve(__dirname, "../index.html")).href;
+    const url =
+      process.env.STUDIO_URL ||
+      pathToFileURL(resolve(__dirname, "../index.html")).href;
     page.on("pageerror", (e) => problems.push(e.message));
     page.setDefaultTimeout(4000);
     await page.goto(url);
@@ -67,10 +69,11 @@ const assert = require("node:assert/strict");
     await page.waitForSelector(".prize");
     assert.equal(await funds(), 59);
     assert.equal(await page.evaluate(() => countWins(0)), 3);
-    assert.deepEqual(await page.locator("dialog button").allTextContents(), [
-      "回大厅",
-      "进入第 2 关 · −3 分",
-    ]);
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+    assert.deepEqual(
+      await page.locator(".finish-strip button").allTextContents(),
+      ["本关回顾", "下一关 · −3 分"],
+    );
     await page.click(".forward");
     await page.waitForFunction(() => level === 1 && !busy);
     assert.equal(await funds(), 56);
@@ -90,15 +93,41 @@ const assert = require("node:assert/strict");
     await page.locator("nav button").first().click();
     for (const target of [0, 2, 16]) {
       await page.evaluate((l) => begin(0, l), target);
-      await page.waitForSelector("dialog[open]");
+      await page.waitForSelector(".sync-note");
+      assert.equal(await page.locator("dialog[open]").count(), 0);
       assert.equal(await page.evaluate(() => id), -1);
       assert.equal(await funds(), 56);
-      await page.click("dialog button");
+      await page.evaluate(() => home());
     }
     console.log(
       "migration, check-in, entry, paid hint, refresh, restart and first clear passed",
     );
+    await page.addScriptTag({
+      content: require("./studio-paths.cjs").toString(),
+    });
     const result = await page.evaluate(async () => {
+      // Count short-lived interruptions too, including those removed by the
+      // time the final buttons become visible.
+      const panels = [];
+      const watch = new MutationObserver((changes) => {
+        for (const change of changes) {
+          if (
+            change.attributeName === "open" &&
+            change.target.tagName === "DIALOG" &&
+            change.oldValue === null
+          )
+            panels.push("dialog");
+          for (const el of change.addedNodes)
+            if (el.matches?.(".projection, [aria-modal=true]"))
+              panels.push(el.className);
+        }
+      });
+      watch.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ["open"],
+        attributeOldValue: true,
+      });
       const wait = async () => {
         while (busy) await new Promise((resolve) => setTimeout(resolve, 2));
       };
@@ -108,7 +137,7 @@ const assert = require("node:assert/strict");
       const clear = [keyOf(0, 0)];
       // Accelerate the two presentation timers only. Inputs still exercise game actions and storage.
       later = (fn) => fn();
-      for (let i = 0; i < 10; i++)
+      for (let i = 0; i < names.length; i++)
         for (let l = i === 0 ? 1 : 0; l < levels[i].length; l++) {
           const start = stars.balance,
             amount = priceFor(i, l);
@@ -117,7 +146,7 @@ const assert = require("node:assert/strict");
               .querySelectorAll(".localChess button")
               [l - sizes[i]].click();
           else if (id < 0) document.querySelectorAll(".card")[i].click();
-          else $("dialog[open] .forward").click();
+          else $(".finish-strip .forward").click();
           await wait();
           err(id === i && level === l && !ended && !dlg.open, "wrong stage");
           err(
@@ -129,7 +158,8 @@ const assert = require("node:assert/strict");
             stars.balance === start - (i === 0 && l === 1 ? 0 : prices.start),
             "start",
           );
-          err(helper, "no hint");
+          if (i >= 14 && helper?.action) act(0);
+          err(helper && !helper.action, "no paid hint");
           requestHint();
           await wait();
           requestHint();
@@ -146,6 +176,26 @@ const assert = require("node:assert/strict");
           let limit = 70;
           while (!ended && limit-- > 0) {
             const state = snapData();
+            if (i >= 14) {
+              if (helper?.action) {
+                act(0);
+                continue;
+              }
+              const path = studioPath(i - 14, l, run.seed, state.phase);
+              if (state.moves.length === path.length) act(0);
+              else {
+                const x = path[state.moves.length],
+                  button = document.querySelector(
+                    '[data-sx="' + x + '"]:enabled',
+                  );
+                err(
+                  !!button && !button.disabled,
+                  "missing control " + x + " after " + state.moves,
+                );
+                button.click();
+              }
+              continue;
+            }
             switch (i) {
               case 0:
                 tap(index(routes[i][l].order[state.k]));
@@ -210,6 +260,27 @@ const assert = require("node:assert/strict");
                 );
                 break;
               }
+              case 10: {
+                for (const [cell, m] of Object.entries(
+                  beamSolutions(routes[i][l])[0],
+                ))
+                  for (let turn = 0; turn < m; turn++) tap(+cell);
+                break;
+              }
+              case 11: {
+                const p = routes[i][l];
+                for (const cmd of botPlan(p)) act(cmd);
+                act(p.repeat ? 6 : 5);
+                break;
+              }
+              case 12:
+                tap(traceChoices(routes[i][l], state.trail)[0]);
+                break;
+              case 13: {
+                const item = routes[i][l].items[state.turn];
+                tap(item.options.findIndex(([w]) => w === item.word));
+                break;
+              }
               case 9: {
                 helper.mark();
                 const j = Array.from(
@@ -237,6 +308,7 @@ const assert = require("node:assert/strict");
           }
           await wait();
           err(ended, "failed clear");
+          err(!panels.length, "unexpected overlays " + panels);
           err(
             stars.balance ===
               start -
@@ -251,15 +323,50 @@ const assert = require("node:assert/strict");
           err(current === stars.balance, "duplicate win");
           clear.push(ticket());
           err(
-            dlg.querySelectorAll("button").length === (l < sizes[i] ? 2 : 1),
+            !dlg.open &&
+              $("#area").inert &&
+              $("#actions").inert &&
+              $(".prize").textContent.includes("+" + amount + " 分") &&
+              $("#summary").hidden &&
+              $(".finish-strip").children.length === 2 &&
+              !!$(".finish-strip .forward") === l < sizes[i] &&
+              (l < sizes[i] || $(".proceed").innerText === "回大厅"),
             "end actions",
           );
+          const bar = $(".finish-strip").getBoundingClientRect();
+          err(
+            bar.top >= $("#area").getBoundingClientRect().bottom - 1 &&
+              bar.bottom <= innerHeight + 1 &&
+              bar.left >= 0 &&
+              bar.right <= innerWidth &&
+              !$(".reward-spark") &&
+              !$(".marked, .q-mark") &&
+              !$(".pencil")?.getClientRects().length,
+            "finish strip visibility",
+          );
+          if (i === 0)
+            err(
+              cells().every((c) => c.classList.contains("ok")),
+              "last number",
+            );
+          if (i === 4)
+            err(
+              !!$(".final-answer") && !$("#area h1").innerText.includes("?"),
+              "last sum",
+            );
+          if (i === 7)
+            err(
+              document.querySelectorAll(".starlight").length ===
+                routes[i][l].count,
+              "last star",
+            );
+          if (i === 8) err(!!$(".spotted"), "last detail");
           err(
             currentStage(i) === (l < sizes[i] ? (l + 1) % sizes[i] : 0),
             "next stage",
           );
           err(
-            !!dlg.querySelector(".nextSkill") === !!routes[i][l + 1]?.preview,
+            !!$("#summary .nextSkill") === !!routes[i][l + 1]?.preview,
             "skill preview",
           );
           if (l >= sizes[i] - 1) {
@@ -271,11 +378,18 @@ const assert = require("node:assert/strict");
             home();
           }
         }
+      watch.disconnect();
       return [clear.length, stars.balance, names.map((_, i) => completed(i))];
     });
     console.log("completed games and balance", result);
-    assert.equal(result[0], 457);
-    assert.deepEqual(result[2], [17, 60, 60, 100, 72, 38, 24, 24, 20, 40]);
+    assert.equal(result[0], 653);
+    assert.deepEqual(
+      result[2],
+      [
+        17, 60, 60, 100, 72, 38, 24, 24, 20, 40, 26, 28, 18, 16, 4, 4, 3, 4, 4,
+        4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 3, 4, 4, 4, 4, 3, 3,
+      ],
+    );
     await page.click(".card");
     await page.waitForFunction(() => id === 0 && level === 0 && !busy);
     for (let i = 1; i <= 9; i++)
@@ -285,7 +399,7 @@ const assert = require("node:assert/strict");
         .click();
     await page.waitForSelector(".prize");
     assert.equal(await funds(), result[1]);
-    assert.equal(await page.evaluate(() => achieved()), 455);
+    assert.equal(await page.evaluate(() => achieved()), 651);
     await page.reload();
     assert.match(
       await page.locator(".levelPatch").first().innerText(),
@@ -343,7 +457,7 @@ const assert = require("node:assert/strict");
       await page.setViewportSize({ width, height });
       const overflow = await page.evaluate(async () => {
         const errors = [];
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < names.length; i++) {
           const w = loadStars();
           w.balance = 1000;
           w.next[i] = sizes[i] - 1;
@@ -383,7 +497,7 @@ const assert = require("node:assert/strict");
       const gap = currentStage(0);
       begin(0, 15);
       while (busy) await new Promise((resolve) => setTimeout(resolve, 2));
-      const blocked = id === -1 && dlg.open;
+      const blocked = id === -1 && !dlg.open && !!$(".sync-note");
       for (let l = 1; l < 15; l++) w.won[oldKey(0, l)] = 1;
       for (let l = 0; l < 9; l++) w.won[keyOf(1, l)] = 1;
       localStorage.setItem(walletKey, JSON.stringify(w));

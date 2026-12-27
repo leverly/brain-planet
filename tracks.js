@@ -51,11 +51,13 @@ const sources = [
     49,
     ...range(10).map((i) => 50 + i),
   ],
+  ...voyages.map(() => []),
 ];
 const arithmeticSkills = ["拆分两位数", "凑整补差", "提取公因数"];
 const sizes = sources.map(
   (row, i) =>
     row.length +
+    (voyageFor(i)?.stages.length ?? 0) +
     (i === 3 ? nineBoards.length : i === 4 ? arithmeticSkills.length * 4 : 0),
 );
 const TOTAL = sizes.reduce((a, b) => a + b, 0);
@@ -78,6 +80,8 @@ const nineRules = [
   "结合区块和数对排除，找出下一格。",
 ];
 function activePlan(i, l) {
+  if (voyageFor(i))
+    return { ...voyageFor(i).stages[l], tier: rewardBand(i, l) };
   if (!soloStage(i, l)) return plan(i, legacySize + l - sizes[i]);
   const source = sources[i][l];
   if (source !== undefined) {
@@ -123,6 +127,10 @@ function activePlan(i, l) {
   };
 }
 function stageSeed(i, l) {
+  if (voyageFor(i))
+    return (
+      (i + 1) * 4129117 + Number(voyageFor(i).stages[l].uid.slice(1)) * 35171
+    );
   const src = sources[i][l];
   return src === undefined
     ? ((i + 1) * 4129117 + (l + 1) * 35171) >>> 0

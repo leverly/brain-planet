@@ -19,6 +19,7 @@ const rules = [
   "记住亮起的位置，灯灭后点出它们，顺序不限。",
   "找出唯一不同的图案，完成 3 次观察。",
   "拖动或点选拼片，把它放进对应的轮廓。",
+  ...voyages.map((v) => v.stages[0].rule),
 ];
 const hint = (t) => {
     let el = $("#hint");
@@ -74,6 +75,7 @@ function openGame(i, l) {
   );
   entrance();
   updateHint();
+  showRestNote();
 }
 function actions(...labels) {
   $("#actions").innerHTML = labels
@@ -113,18 +115,14 @@ function later(f, ms) {
     if (t == token && !ended) f();
   }, ms);
 }
-function win(s) {
+function win(s, origin, message = s) {
   if (ended) return;
   ended = true;
+  $("#area").inert = $("#actions").inert = true;
+  $(".reset").disabled = $(".clue").disabled = true;
   fx("win");
-  finish(s);
+  finish(s, origin, message);
 }
-dlg.addEventListener("cancel", (e) => {
-  if (id >= 0 && ended) {
-    e.preventDefault();
-    home();
-  }
-});
 const games = [
   (l, state, p) => {
     let n = p?.n ?? [3, 4, 5, 5][l],
@@ -153,11 +151,13 @@ const games = [
     tap = (i) => {
       if (a[i] != k) return hint("再找找数字 " + value(k));
       hint("");
-      if (++k == a.length) win("全部点亮了！");
-      else {
-        draw();
-        hit(i);
+      if (++k == a.length) {
+        const star = $(".board").children[i];
+        star.classList.add("ok");
+        return win("全部点亮了！", star);
       }
+      draw();
+      hit(i);
     };
     draw();
   },
@@ -269,7 +269,7 @@ const games = [
           210,
         ).onfinish = () => fly.remove();
       }
-      if (a.length == 1 && Math.abs(a[0] - 24) < 1e-7) win("正好 24！");
+      if (a.length == 1 && Math.abs(a[0] - 24) < 1e-7) win("正好 24！", result);
     };
     act = (i) => {
       fx();
@@ -349,6 +349,7 @@ const games = [
             '<i style="background:#292343"></i>';
           return win(
             p.moves === 1 && p.tier === 1 ? "防守成功！" : "黑棋连成五子！",
+            $(".board").children[i],
           );
         }
         const reply = turn.reply(i);
@@ -385,6 +386,7 @@ const games = [
           '<i style="background:#292343"></i>';
         return win(
           ["连成五子！", "防守成功！", "造出活四！", "双线进攻成功！"][l],
+          $(".board").children[i],
         );
       }
       draw();
@@ -404,7 +406,7 @@ const games = [
             u += d * x, w += d * y
           )
             c++;
-        if (c >= 5) return win((v == 1 ? "黑" : "白") + "棋连成五子！");
+        if (c >= 5) return win((v == 1 ? "黑" : "白") + "棋连成五子！", $(".board").children[i]);
       }
       if (h.length == a.length) win("平局，势均力敌！");
     };
@@ -553,7 +555,7 @@ const games = [
       draw();
       hit(prev, "bubble");
       pearlDrop(prev, i);
-      if (s == null) win("每一格都填对了！");
+      if (s == null) win("每一格都填对了！", $(".board").children[prev]);
     };
     draw();
   },
@@ -586,11 +588,14 @@ const games = [
       if (a[i] != v)
         return hint(a[i] > v ? "小一点，再算算" : "大一点，再算算");
       hint("");
-      if (++k == rows.length) win("火箭成功升空！");
-      else {
-        draw();
-        hit(i, "launch");
+      if (++k == rows.length) {
+        $("#area h1").textContent = rows[k - 1].q + " = " + v;
+        const answer = $(".board").children[i];
+        answer.classList.add("final-answer");
+        return win("火箭成功升空！", answer);
       }
+      draw();
+      hit(i, "launch");
     };
     draw();
   },
@@ -652,7 +657,7 @@ const games = [
           ],
           165,
         );
-        if (solved()) win(k + " 步，归位成功！");
+        if (solved()) win(k + " 步，归位成功！", cells[prev]);
       }
     };
     draw();
@@ -734,7 +739,7 @@ const games = [
               ]),
             );
           }
-          if (seen.length == a.length) win("全部配对成功！");
+          if (seen.length == a.length) win("全部配对成功！", $(".board").children[i]);
         }, p?.delay ?? 700);
     };
     draw();
@@ -749,7 +754,7 @@ const games = [
     let flashing = -1;
     function draw() {
       helper = null;
-      if (!show) {
+      if (!show && picked.length < s.length) {
         saveRun({ started: true, picked });
         const next = s.find((i) => !picked.includes(i));
         registerHelp(
@@ -810,11 +815,9 @@ const games = [
       }
       picked.push(i);
       hint("");
-      if (picked.length === s.length) {
-        hit(i);
-        return win("星星全找到了！");
-      }
       draw();
+      if (picked.length === s.length)
+        return win("星星全找到了！", $(".board").children[i]);
       hit(i);
     };
     if (show) reveal();
@@ -880,9 +883,12 @@ const games = [
         hit(i);
         return;
       }
-      found = [];
-      if (++k == rounds) win("好眼力！");
-      else {
+      if (++k == rounds) {
+        const target = $(".board").children[i];
+        target.classList.add("spotted");
+        win("好眼力！", target);
+      } else {
+        found = [];
         draw();
         hit(i, "bubble");
         motion($(".board"), [
@@ -1052,7 +1058,7 @@ const games = [
         [{ scale: 0.87, opacity: 0.5 }, { scale: 1.05 }, { scale: 1 }],
         220,
       );
-      if (used.length === 7) win("七块都拼好啦！");
+      if (used.length === 7) win("七块都拼好啦！", $("#area>svg").querySelectorAll("path")[i]);
     };
     draw();
   },

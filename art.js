@@ -128,6 +128,8 @@ function tile(x, y, n, c, w = 40) {
   );
 }
 function art(i) {
+  if (voyageFor(i)?.studio) return studioCover(i);
+  if (voyageFor(i)) return voyageCover(i);
   let a = "";
   if (i == 0 || i == 5 || i == 7 || i == 4) {
     let w = i == 5 ? 36 : 34;

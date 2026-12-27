@@ -1,0 +1,539 @@
+.fresh {
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: 2px;
+  border-radius: 6px;
+  background: #ffebe3;
+  color: #b23a16;
+  padding: 2px 4px;
+  font-size: 11px;
+}
+.chips .newFilter {
+  color: #b13617;
+  background: #fff3e9;
+}
+.stage.voyage {
+  --landscape: url("assets/voyages.png");
+  --height: clamp(340px, 36vw, 60svh);
+  --letter: var(--ink);
+  background: var(--ink);
+}
+.stage.voyage::before {
+  inset: 0;
+  background: var(--landscape) 99% var(--atlas-y) / auto 404% no-repeat;
+}
+.stage.voyage::after {
+  background:
+    linear-gradient(#06143170, #0a122826 38%, var(--ink) 110%),
+    linear-gradient(90deg, #0e173e52, transparent);
+}
+.stage.voyage .land {
+  top: 0;
+  background: var(--landscape) 19% var(--atlas-y) / auto 404% no-repeat;
+  mask-image:
+    linear-gradient(black 60%, transparent 100%),
+    linear-gradient(90deg, black 32%, transparent 58%);
+}
+.stage.voyage .play {
+  --chart: min(46vw, 56svh, 510px);
+}
+.stage.voyage[data-game="11"] .play {
+  --chart: min(44vw, 50svh, 445px);
+}
+.stage.voyage[data-game="13"] .play {
+  --chart: min(48vw, 63svh, 532px);
+}
+.stage.voyage .intro p {
+  max-width: min(91%, 22em);
+  text-wrap: balance;
+  word-break: normal;
+}
+.stage.voyage .readout {
+  font-size: clamp(16px, 2.2svh, 20px);
+}
+.q-frame {
+  position: relative;
+  background-image: url("assets/surfaces.png");
+  background-size: 201% 210%;
+  background-position: 0 0;
+  width: var(--chart);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 4%;
+  box-shadow:
+    0 10px 22px #03092288,
+    0 2px 2px #2e2133;
+}
+[data-game="11"] .q-frame {
+  background-position: 100% 0;
+}
+[data-game="12"] .q-frame {
+  background-position: 0 100%;
+  background-size: 201% 193%;
+}
+[data-game="13"] .q-frame {
+  background-position: 100% 100%;
+  background-size: 201% 193%;
+}
+.q-map,
+.sky-chart,
+.scroll-body {
+  position: absolute;
+  inset: 7%;
+}
+.q-map {
+  display: grid;
+  grid-template: repeat(var(--side), 1fr) / repeat(var(--side), 1fr);
+  border: 1px solid #d3faf377;
+  background: #042a4529;
+}
+[data-game="11"] .q-map {
+  border-color: #283a27a6;
+  background: #ecffbc29;
+}
+.q-cell,
+.sky-chart button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border-radius: 12%;
+  position: relative;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  touch-action: manipulation;
+}
+.q-cell i {
+  background: #b0edfa77;
+  border-radius: 100%;
+  width: 7%;
+  aspect-ratio: 1;
+}
+.q-cell::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 14%;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  button.q-cell:hover::before {
+    background: #85f6fc44;
+    box-shadow: inset 0 0 0 2px #9dedff;
+  }
+}
+button.q-cell:hover,
+.sky-chart button:hover {
+  transform: none;
+}
+.q-cell:focus-visible,
+.sky-chart button:focus-visible {
+  outline: 3px solid #feea7c;
+  z-index: 5;
+}
+.q-piece {
+  position: absolute;
+  inset: 3%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 2px 1px #0a162a88);
+}
+.q-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: visible;
+}
+.q-piece.turned svg {
+  transform: scaleX(-1);
+}
+.q-wire {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+}
+.q-ray {
+  filter: drop-shadow(0 0 7px #ffb512);
+}
+.glint {
+  animation: sail 0.65s linear infinite;
+}
+@keyframes sail {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+.q-cell.charged .q-piece {
+  filter: brightness(1.3) drop-shadow(0 0 6px #ffe44c);
+}
+.q-cell.taken .q-piece {
+  opacity: 0.2;
+}
+.q-piece.runner {
+  z-index: 4;
+  inset: auto;
+  width: calc(100% / var(--side));
+  aspect-ratio: 1;
+  transition:
+    top 0.25s ease,
+    left 0.25s ease;
+}
+.q-start {
+  border: 2px dotted #212c2394;
+  color: #18322b99;
+  width: 66%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.voyage #actions {
+  margin: 12px auto 8px;
+  gap: 9px;
+  max-width: 100%;
+}
+.stage.voyage #actions button,
+.program button,
+.program span {
+  color: #fff5d7;
+  background: #162e46ed;
+  border: 1px solid #ecd99a;
+  border-radius: 12px;
+  box-shadow:
+    0 3px 0 #08132f99,
+    inset 0 0 0 2px #ffffff1f;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.stage.voyage #actions button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.program {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 10px auto 0;
+}
+.program button,
+.program span {
+  min-height: 0;
+  width: min(9.4vw, 41px);
+  padding: 0;
+  aspect-ratio: 1;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.program span {
+  background: #10231ba1;
+  border: 1px dashed #e1fbbb9c;
+  box-shadow: none;
+}
+.program .reading,
+.program button:hover {
+  color: #331c0e;
+  background: #ffe18d;
+}
+.program .collision {
+  background: #a44423;
+  outline: 2px solid #fff7af;
+}
+.stage.voyage[data-game="11"] #actions {
+  gap: 5px;
+  margin-top: 8px;
+}
+.stage.voyage[data-game="11"] #actions button {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 12vw, 53px);
+  min-height: 46px;
+  background: #193828;
+  border: 1px solid #b3dda8;
+  padding: 0;
+  font-size: 24px;
+}
+.stage.voyage[data-game="11"] #actions .execute {
+  width: clamp(55px, 16vw, 76px);
+  font-size: 17px;
+  color: #422d0d;
+  background: #ffdb6b;
+  border-color: #ffeabc;
+}
+.q-mark {
+  outline: 3px solid #fff583;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 14px #ffe155 !important;
+}
+.sky-chart {
+  inset: 5%;
+  touch-action: none;
+  user-select: none;
+}
+.thread {
+  stroke: #cde5ff;
+  stroke-width: 0.86;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2.1;
+}
+.thread.sewn {
+  stroke: #ffdd66;
+  stroke-dasharray: none;
+  stroke-width: 1.35;
+  filter: drop-shadow(0 0 1px #ffa430);
+}
+.sky-chart button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 2;
+}
+.sky-chart .q-piece {
+  inset: 23%;
+  filter: saturate(0) brightness(1.45) drop-shadow(0 0 5px #619bfe);
+}
+.sky-chart .linked .q-piece {
+  inset: 19%;
+  filter: grayscale(0.9) brightness(1.65) drop-shadow(0 0 8px #4efffc);
+}
+.sky-chart .visited .q-piece,
+.sky-chart .current .q-piece {
+  filter: drop-shadow(0 0 5px #ff9c2c);
+}
+.sky-chart .current::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 2px solid #fff794;
+  box-shadow: 0 0 7px #fff599;
+  border-radius: 50%;
+  animation: starlit 1.4s ease-in-out infinite alternate;
+}
+@keyframes starlit {
+  to {
+    scale: 1.15;
+  }
+}
+.scroll-body {
+  inset: 9% 10% 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  color: #45261f;
+  container-type: inline-size;
+}
+.q-chain {
+  font-size: clamp(12px, 4.2cqw, 18px);
+  color: #734226;
+  min-height: 1.5em;
+  letter-spacing: 0.02em;
+}
+.brush-word {
+  font:
+    900 13cqw/1.3 "Kaiti SC",
+    "STKaiti",
+    serif;
+  letter-spacing: 0.1em;
+  color: #342620;
+}
+.brush-word b {
+  display: inline-block;
+  background: #ae321d;
+  color: #fff1be;
+  border-radius: 12%;
+  letter-spacing: 0;
+  padding: 0 0.15em;
+  box-shadow:
+    inset 0 0 0 2px #fff4be,
+    inset 0 0 0 3px #bc4530;
+  rotate: -4deg;
+}
+.meaning {
+  font-size: clamp(16px, 5.65cqw, 23px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.fans {
+  width: 89%;
+  display: grid;
+  gap: clamp(5px, 2cqw, 11px);
+}
+.fans button {
+  font-size: clamp(18px, 6.7cqw, 25px);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: #fff3cf;
+  background: linear-gradient(95deg, #124b43, #206955, #0e4a45);
+  border-radius: 6px;
+  border: 1px solid #715837;
+  box-shadow:
+    inset 0 0 0 2px #195048,
+    inset 0 0 0 3px #ebb86c,
+    0 3px 3px #76492444;
+  padding: 0;
+  min-height: clamp(43px, 14cqw, 57px);
+  position: relative;
+}
+.fans button::before,
+.fans button::after {
+  position: absolute;
+  font-size: 0.7em;
+  content: "◆";
+  color: #ffe39b;
+  top: 50%;
+  translate: 0 -50%;
+  left: 7%;
+}
+.fans button::after {
+  left: auto;
+  right: 7%;
+}
+.fans .faded {
+  background: #625042;
+  color: #eee1cb;
+}
+.fans .faded::before {
+  content: "×";
+}
+.fans .sealed {
+  background: #a42c23;
+  animation: stamp 0.3s ease;
+}
+@keyframes stamp {
+  50% {
+    scale: 1.08;
+    rotate: -2deg;
+  }
+}
+.recap {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 21em;
+  font-weight: 600;
+  font-size: 16px;
+  color: #953827;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .stage.voyage {
+    --height: clamp(148px, 23svh, 233px);
+  }
+  .stage.voyage::before {
+    top: var(--height);
+    opacity: 0.4;
+  }
+  .stage.voyage::after {
+    background: linear-gradient(
+      transparent 2%,
+      var(--ink) var(--height),
+      transparent 109%
+    );
+  }
+  .stage.voyage .land {
+    top: 40px;
+    height: calc(var(--height) - 28px);
+    mask-image: linear-gradient(transparent, #000 15%, #000 70%, transparent);
+    background:
+      linear-gradient(90deg, transparent 25%, #07163680 67%),
+      var(--landscape) 27% var(--atlas-y) / auto 404% no-repeat;
+  }
+  .stage.voyage .intro {
+    padding-top: calc(var(--height) * 0.53 - 57px);
+  }
+  .stage.voyage .intro p {
+    margin: calc(var(--height) * 0.47 - 60px) auto 8px;
+    max-width: 96%;
+  }
+  .stage.voyage .play,
+  .stage.voyage[data-game="13"] .play {
+    --chart: min(96vw, 54svh, 490px);
+  }
+  .stage.voyage[data-game="11"] .play {
+    --chart: min(95vw, 45svh, 460px);
+  }
+  .stage.voyage[data-game="13"] .play {
+    --chart: min(97vw, max(310px, 55svh), 520px);
+  }
+  .stage.voyage .play #hint:not(:empty) {
+    inset: 57px 3% auto;
+    padding: 7px 11px;
+    line-height: 1.45;
+    max-width: 490px;
+    font-size: 15px;
+    margin: 0 auto;
+  }
+  .stage.voyage:has(#hint:not(:empty)) .layout {
+    padding-bottom: 0;
+  }
+  .stage.voyage[data-game="11"] #actions {
+    gap: 3px;
+  }
+  .stage.voyage[data-game="11"] #actions button {
+    width: min(12.1vw, 53px);
+    font-size: 21px;
+  }
+  .stage.voyage[data-game="11"] #actions .execute {
+    width: min(17vw, 70px);
+    font-size: 16px;
+  }
+}
+@media (max-height: 675px) and (max-width: 760px) {
+  .stage.voyage {
+    --height: 118px;
+  }
+  .stage.voyage .hud {
+    padding-block: 5px;
+  }
+  .stage.voyage .land {
+    top: 32px;
+    height: 100px;
+    background-position:
+      center,
+      32% var(--atlas-y);
+  }
+  .stage.voyage .intro {
+    padding-top: 9px;
+  }
+  .stage.voyage .intro small {
+    display: none;
+  }
+  .stage.voyage .intro p {
+    margin: 13px auto 4px;
+    line-height: 1.25;
+    font-size: 13px;
+  }
+  .stage.voyage .play #hint:not(:empty) {
+    top: 49px;
+    font-size: 14px;
+  }
+  .stage.voyage .play .readout {
+    font-size: 14px;
+    margin: 4px auto;
+  }
+  .stage.voyage .play .switch button {
+    padding: 6px 10px;
+  }
+  .stage.voyage .play #actions {
+    margin-top: 6px;
+  }
+  .stage.voyage .program {
+    margin-top: 5px;
+  }
+  .stage.voyage .play {
+    --chart: min(96vw, 52svh);
+  }
+  .stage.voyage[data-game="11"] .play {
+    --chart: min(96vw, 44svh);
+  }
+}

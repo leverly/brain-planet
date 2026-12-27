@@ -31,6 +31,7 @@ function record(w, value, title) {
 const oldKey = (i, l) =>
   i + "-" + (oldSlots.includes(l) ? oldSlots.indexOf(l) : "n" + l);
 function keyOf(i, l) {
+  if (voyageFor(i)) return i + "-" + voyageFor(i).stages[l].uid;
   if (!soloStage(i, l)) return oldKey(i, legacySize + l - sizes[i]);
   const src = sources[i][l];
   return src === undefined
@@ -42,7 +43,7 @@ function migrateCourses(w) {
   w.courseVersion = 4;
   w.oldMedals = 0;
   w.next ??= {};
-  for (let i = 0; i < sizes.length; i++) {
+  for (let i = 0; i < firstFleet; i++) {
     const kept = sources[i],
       next = w.next[i];
     let wins = 0;
@@ -210,7 +211,7 @@ function wallet(note = "") {
         ? btn("今日签到 +" + prices.daily, "checkIn()", "primary")
         : "") +
       (stars.balance < prices.start ? btn("补充积分", "supply()") : "") +
-      btn("知道了", id >= 0 && ended ? "home()" : "dlg.close()") +
+      btn("知道了", "dlg.close()") +
       '<div class="terms">初始 +' +
       prices.initial +
       "　开新局 −" +
@@ -255,7 +256,7 @@ function supply() {
       "</div>" +
       [2, 3, 4, 5].map((i) => btn(i, "refuel(" + (i === num) + ")")).join("") +
       '<p id="retrySupply"></p>' +
-      btn("返回", id >= 0 && ended ? "home()" : "dlg.close()"),
+      btn("返回", "dlg.close()"),
   );
 }
 function refuel(ok) {
@@ -312,7 +313,7 @@ function cardProgress(i) {
 }
 function recommend(i) {
   const l = currentStage(i);
-  modal(`<div class="recommendation" style="--sky:${bg[i]}">${art(i)}
+  modal(`<div class="recommendation" style="--sky:${bg[i]}">${plate(i)}
     <h2>${names[i]}</h2><p>${stars.tickets[keyOf(i, l)] && !stars.tickets[keyOf(i, l)].version ? "从上次停下的地方继续。" : gameRules(i, l, stars.tickets[keyOf(i, l)])}</p>
     ${btn("返回", "dlg.close()")}
     ${btn(cardProgress(i), startAction(i), "primary")}</div>`);
@@ -321,19 +322,6 @@ function localChess() {
   return `<section class="localChess">${art(2)}<h3>五子棋 · 同屏双人</h3>
     ${[9, 13].map((size, j) => btn(entryText(2, sizes[2] + j, size + " 路"), startAction(2, sizes[2] + j))).join("")}
   </section>`;
-}
-function continueButton(i, l) {
-  if (!soloStage(i, l)) return "";
-  const next = currentStage(i);
-  return btn(
-    entryText(
-      i,
-      next,
-      next === 0 ? "再来一轮" : "进入第 " + (next + 1) + " 关",
-    ),
-    startAction(i),
-    "primary forward",
-  );
 }
 function nextSkill(i, l) {
   if (l >= sizes[i] - 1) return "";
@@ -378,6 +366,7 @@ function saveRun(obj) {
   if (!ended && run) localStorage.setItem(snap(), JSON.stringify(obj));
 }
 function resetRun() {
+  if (ended) return;
   modal(
     "<h2>重试同一道题？</h2><p>本局从头开始，不扣积分。已购买的提示可以再看。</p>" +
       btn("继续玩", "dlg.close()") +
@@ -385,17 +374,19 @@ function resetRun() {
   );
 }
 function restartRun() {
+  if (ended) return dlg.close();
   localStorage.removeItem(snap());
   openGame(id, level);
 }
 function stale() {
   home();
-  modal(
-    "<h2>进度已更新</h2><p>请从大厅继续当前关，积分已同步。</p>" +
-      btn("知道了", "dlg.close()", "primary"),
+  main.insertAdjacentHTML(
+    "afterbegin",
+    '<p class="sync-note" role="status">进度和积分已同步，请从大厅继续当前关。</p>',
   );
+  $(".sync-note").scrollIntoView({ block: "nearest" });
 }
-function finish(s) {
+function finish(s, origin, message) {
   const i = id,
     l = level,
     k = ticket(),
@@ -423,44 +414,11 @@ function finish(s) {
       };
     },
     (res) => {
-      if (!res) return stale();
-      localStorage.removeItem("brainRun-" + active);
+      if (res) localStorage.removeItem("brainRun-" + active);
       if (id !== i || level !== l || run?.serial !== active) return;
-      modal(
-        svg(
-          "-80 -85 160 140",
-          star(-62, -28, 0.9) + bunny() + star(64, 0, 0.8),
-        ).replace("<svg", '<svg style="width:96px"') +
-          "<h2>" +
-          s +
-          "</h2><p>" +
-          gameLabel(i, l) +
-          (l === sizes[i] - 1 ? " · 全部通关！" : "") +
-          '</p><div class="prize">' +
-          medal +
-          (res.first ? "首次过关" : "完成本局") +
-          " +" +
-          res.amount +
-          "</div>" +
-          (res.badge
-            ? '<div class="badgeNotice">' +
-              insignia(res.badge) +
-              "获得「" +
-              res.badge[1] +
-              "」徽章</div>"
-            : "") +
-          "<p>开局 −" +
-          prices.start +
-          "　提示 −" +
-          res.tips * prices.hint +
-          "　余额 " +
-          stars.balance +
-          "</p>" +
-          nextSkill(i, l) +
-          btn("回大厅", "home()") +
-          continueButton(i, l),
-      );
-      burst(dlg, 48, dlg);
+      // The same saved round can finish in another tab while this one is
+      // still playing. Keep the scene and follow the authoritative progress.
+      showFinish(i, l, res || { synced: true }, s, message, origin);
     },
   );
 }
@@ -469,21 +427,29 @@ function registerHelp(key, text, mark) {
   helper = { key: String(key), text, mark };
   updateHint();
 }
+// Optional diagnostic actions do not contain a solution step or spend points.
+function registerGuide(label, action) {
+  helper = { label, action };
+  updateHint();
+}
 function updateHint() {
   const owned = helper && run.tips.includes(helper.key);
   const b = $(".clue");
   b.disabled = !helper;
-  b.innerHTML = owned
-    ? "重看提示"
-    : !helper
-      ? id === 1
-        ? "先撤销"
-        : "请稍等"
-      : (mistakes >= 2 ? "看提示 −" : "提示 −") + prices.hint;
+  b.innerHTML =
+    helper?.label ??
+    (owned
+      ? "重看提示"
+      : !helper
+        ? id === 1 || (id === 12 && !ended)
+          ? "先撤销"
+          : "请稍等"
+        : (mistakes >= 2 ? "看提示 −" : "提示 −") + prices.hint);
   b.classList.toggle("nudge", mistakes >= 2);
 }
 function requestHint() {
   if (!helper || ended || busy) return;
+  if (helper.action) return helper.action();
   const k = ticket(),
     active = run.serial,
     clue = helper;
@@ -532,7 +498,8 @@ const collection = [
   [40, "星球大师", "#ed6094"],
   [100, "星海船长", "#3488db"],
   [300, "银河先锋", "#506adb"],
-  [TOTAL, "星际传奇", "#e13379"],
+  [455, "星际传奇", "#e13379"],
+  ...(TOTAL > 543 ? [[543,"万象探索家","#148e96"],[TOTAL,"远航设计师","#9055d4"]] : [[TOTAL,"万象探索家","#148e96"]]),
 ];
 function achieved() {
   return names.reduce((sum, _, i) => sum + completed(i), 0);
@@ -554,7 +521,8 @@ function insignia([n, label, c]) {
   );
 }
 const oldMedal = (n) =>
-  (stars.oldMedals || 0) >= (n === TOTAL ? legacySize * sizes.length : n);
+  (stars.oldMedals || 0) >=
+  (n === TOTAL ? Infinity : n === 455 ? legacySize * firstFleet : n);
 function growth() {
   const k = achieved(),
     next = collection.find(([n]) => n > k && !oldMedal(n));

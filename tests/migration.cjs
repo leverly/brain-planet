@@ -6,7 +6,8 @@ const src = (name) =>
   fs.readFileSync(__dirname + "/../" + name + ".js", "utf8");
 const code = [
   src("games").split("const rules")[0],
-  "const names=range(10),data={done:range(10).fill(0)}",
+  src("voyages"),src("studio"),
+  "const names=range(10+voyages.length),data={done:names.map(()=>0)}",
   ...[
     "puzzles",
     "cards",
@@ -68,7 +69,7 @@ function check() {
   }
   full.tickets["2-4"] = { version: 3, serial: 2, tips: [] };
   stars = migrateCourses(full);
-  assert.equal(achieved(), TOTAL - 72);
+  assert.equal(achieved(), 455 - 72);
   assert.equal(currentStage(3), 40);
   assert.equal(currentStage(4), 60);
   assert.equal(currentStage(0), 0);
@@ -76,7 +77,9 @@ function check() {
   assert.equal(priceFor(2, sizes[2]), prices.duo);
   assert.equal(stars.balance, 55);
   assert.equal(stars.claims[0], "before");
-  assert(oldMedal(TOTAL));
+  assert(oldMedal(455));
+  assert(!oldMedal(TOTAL));
+  for (let i = 10; i < sizes.length; i++) assert.equal(currentStage(i), 0);
   console.log(
     "All 600 previous positions, open tickets, old medals, completed games and local chess passed",
   );

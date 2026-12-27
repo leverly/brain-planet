@@ -12,7 +12,7 @@
 }
 .awards .pins {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(9, 1fr);
   gap: 7px;
 }
 .awards .pins div {
@@ -74,17 +74,6 @@
     padding: 12px 3px;
     font-size: 14px;
   }
-}
-.forward {
-  box-shadow: 0 4px #4e33b5;
-}
-dialog:has(.prize) {
-  width: min(480px, 95%);
-  padding: 24px 14px;
-}
-dialog:has(.prize) button {
-  padding: 12px 14px;
-  font-size: 15px;
 }
 /* Match the bright, rounded artwork used on the ten lobby cards. */
 .stage {
@@ -307,7 +296,7 @@ dialog:has(.prize) button {
 }
 @media (max-width: 960px) {
   .awards .pins {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 }
@@ -378,10 +367,7 @@ dialog:has(.prize) button {
   .stage .play .switch .clue {
     min-width: 75px;
   }
-  dialog:has(.prize) button {
-    font-size: 13px;
-    padding: 11px 9px;
-  }
+
 }
 @media (max-height: 740px) {
   .stage[data-game="9"] #area .tools,

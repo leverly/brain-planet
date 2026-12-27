@@ -369,13 +369,6 @@ body:has(.stage) dialog {
     max-width: 50px;
   }
 }
-dialog:has(.prize) > svg:first-child {
-  background: linear-gradient(145deg, #c1edff, #8873f2);
-  border-radius: 48%;
-  padding: 6px;
-  box-shadow: 0 4px 0 #decaff;
-  margin-bottom: 12px;
-}
 dialog:has(.ledger) .terms {
   font-size: 13px;
   text-wrap: balance;

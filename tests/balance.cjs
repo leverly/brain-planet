@@ -4,7 +4,7 @@ const fs = require("node:fs"),
 const code = fs.readFileSync(__dirname + "/../journey.js", "utf8");
 const { p, record, rewards, TOTAL } = vm.runInNewContext(
   "const range=n=>Array.from({length:n},(_,i)=>i);" +
-    ["nine-boards.js", "tracks.js"]
+    ["voyages.js","studio.js", "nine-boards.js", "tracks.js"]
       .map((n) => fs.readFileSync(__dirname + "/../" + n, "utf8"))
       .join("\n") +
     "\n" +

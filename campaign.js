@@ -187,6 +187,7 @@ function courseFor(i, l, ticket) {
 }
 function gameRules(i, l, ticket) {
   const p = courseFor(i, l, ticket);
+  if (voyageFor(i)) return p.rule;
   if (p.graded) return gradedRule(i, p);
   if (i === 0) return p.rule;
   if (i === 1)

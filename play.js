@@ -9,6 +9,7 @@ const worlds = [
   ["萤光魔法林", "#101242", "#4c40b1", "#83eaff"],
   ["秘境调查局", "#063e36", "#188358", "#c9fb66"],
   ["折纸航海家", "#123777", "#167ad4", "#68f2ed"],
+  ...voyages.map((v) => v.world),
 ];
 icons.sound = "M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19";
 icons.mute = "M3 9H7L12 4V20L7 15H3ZM16 9L22 15M22 9L16 15";
@@ -26,8 +27,11 @@ function fx(type = "click") {
     return;
   }
   if (!window.AudioContext) return;
-  ac ??= new AudioContext();
-  if (ac.state == "suspended") ac.resume();
+  try {
+    ac ??= new AudioContext();
+    if(ac.state==="closed")return;
+    if (ac.state === "suspended") ac.resume().catch(()=>{});
+  }catch{return}
   const t = ac.currentTime;
   function pulse(from, to, len, vol, shape = "sine", delay = 0) {
     let o = ac.createOscillator(),
@@ -58,6 +62,22 @@ function fx(type = "click") {
     s.start();
   }
   switch (type) {
+    case "glass":
+      pulse(1520, 2050, 0.18, 0.045);
+      pulse(2800, 2950, 0.14, 0.021, "sine", 0.02);
+      break;
+    case "gear":
+      brush(0.055, 1400);
+      pulse(240, 105, 0.095, 0.08, "triangle");
+      break;
+    case "spark":
+      pulse(970, 1460, 0.21, 0.045);
+      pulse(1920, 2360, 0.16, 0.025, "sine", 0.03);
+      break;
+    case "ink":
+      brush(0.13, 1800);
+      pulse(425, 225, 0.075, 0.06, "triangle");
+      break;
     case "stone":
       pulse(980, 350, 0.09, 0.13, "triangle");
       pulse(440, 180, 0.07, 0.09);
@@ -142,6 +162,7 @@ function explain() {
         "想象把星星连成一幅图。",
         "先看轮廓，再比较细节。",
         "也可以把拼片拖到相同形状的格子里。",
+        ...voyages.map((v) => v.help),
       ][id] +
       "</p>" +
       btn("知道了", "dlg.close()", "primary"),

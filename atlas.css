@@ -1,0 +1,427 @@
+/* The atlas opens on a full-bleed landscape. The controls sit on uncoated paper. */
+:root {
+  --pine: #123e3d;
+  --paper: #fbf5e6;
+  --clay: #a23c25;
+  --print: #183732;
+  --book: "Songti SC", "STSong", FangSong, serif;
+  --gold: #f6c470;
+}
+body {
+  background: #f6f1e4;
+  color: var(--print);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ed9424;
+  outline-offset: 3px;
+}
+body > header {
+  background: transparent;
+  border: 0;
+}
+#bar {
+  height: 73px;
+}
+#bar .brand {
+  background: transparent;
+  color: var(--pine);
+  font: 900 25px var(--book);
+  letter-spacing: 2px;
+}
+#bar .brand svg {
+  width: 38px;
+  margin-right: 10px;
+}
+#bar .avatar {
+  display: none;
+}
+#bar nav button,
+#bar .parent {
+  color: #466260;
+  background: transparent;
+  font-weight: 600;
+  border-radius: 0;
+}
+#bar nav .active {
+  box-shadow: inset 0 -3px var(--clay);
+  color: var(--clay);
+}
+#bar .bank {
+  background: #ebe4d1;
+  border: 1px solid #e0d5bd;
+  padding: 2px 2px 2px 0;
+}
+#bar .purse {
+  background: none;
+  color: #77512d;
+}
+#bar .sign {
+  color: #fff5df;
+  background: var(--pine);
+  font-size: 13px;
+  padding: 9px 12px;
+}
+#bar .signed {
+  color: var(--pine);
+  background: transparent;
+}
+.atlas-hero {
+  background:
+    linear-gradient(90deg, #061e23ed, #10252459 42%, transparent 70%),
+    url(assets/isles.png) 50% 44% / cover;
+  position: relative;
+  isolation: isolate;
+  color: var(--paper);
+  margin: 5px 0 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 6px 12px #4333211c;
+}
+.atlas-hero:after {
+  position: absolute;
+  content: "";
+  inset: 7px;
+  border: 1px solid #ffe3a975;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.atlas-hero > div {
+  padding: clamp(30px, 3vw, 52px) 5%;
+  text-shadow: 0 2px 5px #071a1a;
+}
+.atlas-hero small {
+  color: #ffdc93;
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+.atlas-hero small svg {
+  width: 25px;
+  margin-right: 9px;
+}
+.atlas-hero h1 {
+  font: 900 clamp(34px, 3.7vw, 53px)/1.18 var(--book);
+  margin: 14px 0;
+  letter-spacing: 2px;
+}
+.atlas-hero p {
+  margin: 0 0 26px;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 29em;
+}
+.expedition {
+  display: flex;
+  gap: 12px;
+}
+.expedition button,
+.studio #actions button:first-child,
+dialog .primary {
+  border: 0;
+  color: #292817;
+  background: #ffd076;
+  box-shadow:
+    inset 0 1px #fff6cc,
+    0 3px 0 #aa622b,
+    0 6px 14px #19161133;
+  border-radius: 10px;
+  padding: 13px 22px;
+}
+.expedition .sun {
+  font-size: 15px;
+  color: #fff7df;
+  background: #102c2b91;
+  box-shadow: inset 0 0 0 1px #ffe2b980;
+}
+.expedition button:active {
+  translate: 0 2px;
+}
+.line {
+  margin: 26px 0 12px;
+}
+.line h2 {
+  font: 900 27px var(--book);
+  letter-spacing: 2px;
+}
+.line h2 svg {
+  display: none;
+}
+.line select {
+  background: transparent;
+  color: var(--pine);
+  border: 1px solid #d0c9b3;
+  border-radius: 8px;
+  min-height: 40px;
+}
+.chips {
+  position: relative;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  gap: 7px;
+  scrollbar-width: none;
+  padding: 1px;
+  margin: 0 0 19px;
+}
+.chips button,
+.chips .newFilter {
+  flex: none;
+  color: #385756;
+  min-height: 42px;
+  padding: 9px 15px;
+  background: none;
+  border: 1px solid #d8d1bc;
+  font-size: 15px;
+  border-radius: 10px;
+}
+.chips .newFilter {
+  color: var(--clay);
+}
+.chips button.primary {
+  background: var(--pine);
+  color: #fff6de;
+  box-shadow: none;
+  border-color: var(--pine);
+}
+.chips button:hover:not(.primary) {
+  background: #e9e1cb;
+  transform: none;
+}
+.cards {
+  gap: 22px 18px;
+  padding-bottom: 30px;
+}
+.cards article {
+  background: #fffaf0;
+  border-radius: 13px;
+  box-shadow:
+    0 2px 6px #3a2d1810,
+    0 0 0 1px #d2c7ad96;
+  transition:
+    translate 0.25s,
+    box-shadow 0.25s;
+}
+.cards .card {
+  padding: 0 0 15px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.card > div {
+  position: relative;
+  aspect-ratio: 1.38;
+}
+.cards .card .plate {
+  height: 100%;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.28, 1);
+}
+.card div .levelPatch {
+  top: auto;
+  left: 7px;
+  bottom: 7px;
+  background: #092626db;
+  color: #fff4d8;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 5px 8px;
+}
+.cards .card strong {
+  font-size: 18px;
+  margin: 13px 0 0 14px;
+  color: var(--pine);
+  letter-spacing: 0.3px;
+}
+.cards .card footer {
+  margin: 4px 0 0 14px;
+  color: #5d675e;
+  font-weight: 500;
+}
+.cards .card b {
+  display: none;
+}
+.cards .fav {
+  width: 39px;
+  height: 39px;
+  background: #14292399;
+  backdrop-filter: blur(6px);
+  color: #fffaf1;
+  top: 7px;
+  right: 7px;
+}
+.cards .fav[aria-pressed="true"] {
+  color: #ffad89;
+  background: #2b180eab;
+}
+.cards .fav svg {
+  margin: 0;
+  width: 20px;
+}
+@media (hover: hover) {
+  .cards article:hover {
+    translate: 0 -4px;
+    box-shadow: 0 11px 19px #39271429;
+  }
+}
+dialog {
+  background: var(--paper);
+  color: var(--print);
+  border-radius: 18px;
+  box-shadow: 0 24px 85px #02171870;
+  max-height: 94svh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #001a1c9c;
+  backdrop-filter: blur(4px);
+}
+dialog p {
+  color: #455a53;
+}
+dialog button,
+.localChess button,
+center button {
+  background: #e6e0cd;
+  border-radius: 10px;
+}
+dialog h2 {
+  font-family: var(--book);
+}
+dialog .recommendation .plate {
+  border-radius: 10px;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.awards,
+.localChess {
+  background: #e9e2ce;
+  color: #193f38;
+  border-radius: 16px;
+}
+@media (max-width: 850px) {
+  #bar {
+    height: auto;
+    row-gap: 2px;
+  }
+  #bar nav {
+    padding-bottom: 5px;
+  }
+  #bar .brand {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+  #bar .brand svg {
+    width: 29px;
+    margin-right: 5px;
+  }
+  .atlas-hero h1 {
+    font-size: 32px;
+  }
+  .atlas-hero p {
+    max-width: 62%;
+  }
+}
+@media (max-width: 630px) {
+  #bar .parent {
+    margin-left: 0;
+  }
+  #bar .bank {
+    margin-left: auto;
+  }
+  #bar nav button {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .atlas-hero {
+    margin-top: 6px;
+    background-position: 62% 38%;
+    border-radius: 14px;
+  }
+  .atlas-hero > div {
+    padding: 26px 19px;
+  }
+  .atlas-hero small {
+    letter-spacing: 1px;
+    font-size: 12px;
+  }
+  .atlas-hero small svg {
+    width: 20px;
+  }
+  .atlas-hero h1 {
+    margin: 10px 0;
+    font-size: clamp(23px, 6.6vw, 32px);
+    letter-spacing: 0;
+  }
+  .atlas-hero p {
+    max-width: 64%;
+    font-size: 14px;
+    margin: 0 0 16px;
+    min-height: 42px;
+  }
+  .expedition button {
+    padding: 10px 14px;
+    font-size: 14px;
+    min-height: 42px;
+  }
+  .line {
+    margin: 17px 0 8px;
+  }
+  .line h2 {
+    font-size: 22px;
+  }
+  .chips {
+    margin-bottom: 13px;
+  }
+  .chips button,
+  .chips button.newFilter {
+    padding: 9px 13px;
+    font-size: 14px;
+  }
+  .cards {
+    gap: 14px 11px;
+  }
+  .cards .card {
+    padding-bottom: 12px;
+  }
+  .cards .card strong {
+    font-size: clamp(15px, 4.3vw, 18px);
+    margin: 9px 0 0 10px;
+  }
+  .cards .card footer {
+    font-size: 12px;
+    margin-left: 10px;
+  }
+  .cards .fav {
+    top: 4px;
+    right: 4px;
+    width: 34px;
+    height: 34px;
+  }
+  .card div .levelPatch {
+    font-size: 11px;
+    left: 5px;
+    bottom: 5px;
+  }
+  dialog .primary {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #bar .brand {
+    font-size: 16px;
+  }
+  #bar .purse,
+  #bar .sign {
+    padding: 8px;
+  }
+  #bar nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 630px) {
+  main.wrap:not(:has(.stage)) {
+    padding-top: 3px;
+  }
+}
