@@ -1,5 +1,7 @@
 # 脑力星球
 
+**[在线体验雾松魔法学院 · 初一第一课《那句“算我一个”》](https://leverly.github.io/brain-planet/mistpine/eighth/)**　约 18 分钟。剪接广播剧，回应两家社团的邀请，保存自己的试约卡。可暂停续做。运行 `node mistpine/eighth/pack.mjs` 可生成离线版，再运行 `node tests/mistpine-eighth.cjs` 可用 Playwright 和 Chrome 验证。
+
 ## 脑力星球 · 思维训练
 
 [在线打开练习大厅](https://leverly.github.io/brain-planet/)。下载仓库后保留文件夹结构，在浏览器打开 [index.html](index.html) 即可离线体验。
