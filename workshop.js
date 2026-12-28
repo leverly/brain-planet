@@ -67,7 +67,7 @@ const Workshop = (() => {
         "gorge",
         posts +
           planks +
-          `<div class="truck">${artFor("🚙")}</div><div class="ruler">${rails}</div><div class="edge" style="left:${pos(span)}%"></div>`,
+          `<div class="truck"><svg viewBox="-38 -33 76 59" role="img" aria-label="货车"><use href="#model-truck"/></svg></div><div class="ruler">${rails}</div><div class="edge" style="left:${pos(span)}%"></div>`,
       ) +
       board(
         "lumber",

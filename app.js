@@ -12,7 +12,7 @@ const names = [
   ...voyages.map((v) => v.name),
 ];
 const types = [
-    "全部游戏",
+    "全部",
     "专注观察",
     "数学计算",
     "逻辑策略",
@@ -97,12 +97,12 @@ function modal(s) {
 function head() {
   $("#bar").innerHTML =
     btn(
-      compassMark() + "脑力星球",
+      '<img src="assets/planet.svg" width="44" height="44" alt="">脑力星球',
       "home(0,0)",
       "brand",
     ) +
     "<nav>" +
-    ["游戏大厅", "我的收藏", "成长记录"]
+    ["练习大厅", "我的收藏", "成长记录"]
       .map((t, i) =>
         btn(
           icon(["home", "heart", "chart"][i]) + t,
@@ -113,10 +113,7 @@ function head() {
       .join("") +
     "</nav>" +
     headerStars() +
-    btn(icon("shield") + "家长中心", "parentPanel()", "parent") +
-    '<span class="avatar">' +
-    svg("-50 -78 100 130", bunny()) +
-    "</span>";
+    btn(icon("shield") + "家长中心", "parentPanel()", "parent");
   $(".parent").setAttribute("aria-label", "家长中心");
 }
 function parentPanel() {
@@ -186,8 +183,8 @@ function home(t = tab, f = filter) {
   main.innerHTML =
     (tab === 0 ? coverStory(list) : "") +
     '<div class="line"><h2>' +
-    icon(["pad", "heart", "chart"][tab]) +
-    ["探索图鉴", "我的收藏", "成长记录"][tab] +
+    ["思维训练", "我的收藏", "成长记录"][tab] +
+    (tab === 2 ? "" : `<small>${list.length} 项</small>`) +
     "</h2>" +
     (tab == 2
       ? "累计完成 " + names.reduce((a, _, i) => a + countWins(i), 0) + " 局"
@@ -212,7 +209,7 @@ function home(t = tab, f = filter) {
         [0, -1, ...types.slice(1).map((_, i) => i + 1)]
           .map((i) =>
             btn(
-              i === -1 ? "本期上新" : types[i],
+              categoryIcon(i) + (i === -1 ? "本期上新" : types[i]),
               "home(tab," + i + ")",
               filter === i ? "primary" : i === -1 ? "newFilter" : "",
             ),
@@ -222,52 +219,28 @@ function home(t = tab, f = filter) {
     (tab === 2 ? growth() : "") +
     '<div class="cards">' +
     (tab == 2 ? names.map((_, i) => i) : list)
-      .map(
-        (i) =>
-          '<article><button class="card" onclick="' +
-          startAction(i) +
-          '"><div style="background:linear-gradient(145deg,#ffffff40,transparent),' +
-          bg[i] +
-          '">' +
-          plate(i) +
-          '<small class="levelPatch">' +
-          cardProgress(i) +
-          "</small>" +
-          "</div><strong>" +
-          names[i] +
-          "</strong><footer>" +
-          (tab == 2
-            ? completed(i) + "/" + sizes[i] + " 关 · " + countWins(i) + " 局"
-            : types[cat[i]] + " · " + ages[i] + " 岁") +
-          "</footer><b>" +
-          icon("play", "currentColor") +
-          '</b></button><button aria-label="收藏' +
-          names[i] +
-          '" aria-pressed="' +
-          data.fav.includes(i) +
-          '" class="fav" onclick="fav(' +
-          i +
-          ')">' +
-          icon("heart", data.fav.includes(i) ? "currentColor" : "none") +
-          "</button></article>",
-      )
+      .map((i) => exerciseCard(i, tab === 2))
       .join("") +
     "</div>" +
     (tab === 0 && list.includes(2) ? localChess() : "") +
     (tab != 2 && !list.length
-      ? "<center>这里还没有游戏，点卡片上的爱心即可收藏。<br>" +
+      ? "<center>这里还没有练习，点卡片上的爱心即可收藏。<br>" +
         btn("浏览全部", "age=0;home(0,0)", "primary") +
         "</center>"
       : "");
-  const active=$(".chips .primary");
-  if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-44);
+  const active = $(".chips .primary");
+  if (active) {
+    active.setAttribute("aria-pressed", "true");
+    active.parentNode.scrollLeft = Math.max(0, active.offsetLeft - 44);
+  }
+  $("#bar nav .active")?.setAttribute("aria-current", "page");
 }
 function randomGame() {
   let l = names.map((_, i) => i).filter(matches);
   if (l.length) recommend(l[Math.floor(Math.random() * l.length)]);
   else
     modal(
-      "<p>这个年龄段暂时没有匹配的游戏。</p>" +
+      "<p>这个年龄段暂时没有匹配的练习。</p>" +
         btn("查看全部", "age=0;home(0,0)", "primary"),
     );
 }

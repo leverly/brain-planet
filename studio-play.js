@@ -1114,7 +1114,7 @@ function playStudio(_, saved, p) {
     area = $("#area");
   let moving = false,
     q;
-  $(".studio .land").innerHTML = plate(id);
+  $(".studio .intro").insertAdjacentHTML("afterbegin", `<div class="projection-art" aria-hidden="true">${exerciseModel(id)}</div>`);
   $(".studio .intro p").textContent = hands[k];
   workshopInput(
     area,
@@ -1633,7 +1633,7 @@ function playStudio(_, saved, p) {
         const ms = k === 15 ? 1470 : 520;
         const frames =
           k === 15
-            ? [{ left: "10%" }, { left: "90%" }]
+            ? [{}, { left: "90%" }]
             : k === 6
               ? [{ translate: "0 0" }, { translate: "0 -14px" }, { translate: "0 0" }]
               : k === 14

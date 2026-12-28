@@ -1,47 +1,73 @@
-/* Chapter spread. The illustration and the active tabletop share a horizon. */
+/* The projection identifies the exercise. Only the tabletop accepts input. */
 .stage.studio {
   --pine: #103d39;
   --letter: #0a2427;
   --sky: #f6e6c0;
   --ink: #173b3a;
   --wood: #7d4328;
-  --night: #0a2529;
-  --cream: #fff4d7;
-  --metal: #f1bd65;
+  --night: #101d4e;
+  --cream: #f3f8ff;
+  --metal: #70defd;
   background: var(--night);
   color: #fff8e4;
   --square: min(100%, 51svh, 510px);
 }
 .stage.studio::before {
+  inset: 0;
   background:
-    radial-gradient(ellipse at 78% 40%, #205151, transparent 65%), var(--night);
+    radial-gradient(ellipse 52% 67% at 23% 32%, #254fd1, transparent),
+    radial-gradient(ellipse at 85% 110%, #2f3180, transparent 72%),
+    #0b1740;
 }
 .stage.studio::after {
-  display: none;
+  background:
+    radial-gradient(circle, #a7d7ff88 1px,transparent 1.4px) 15px 8px/127px 107px,
+    radial-gradient(circle, #ffc 1.1px,transparent 1.8px) 19px 39px/213px 147px,
+    linear-gradient(#7dcaff11 1px,transparent 1px) center/44px 44px,
+    linear-gradient(90deg,#7dcaff11 1px,transparent 1px) center/44px 44px;
+  mask-image: linear-gradient(135deg,#000c, #0003);
 }
-.stage.studio .land {
-  width: 65%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  mask-image:
-    linear-gradient(90deg, black 45%, transparent),
-    linear-gradient(#000 48%, transparent 92%);
-  mask-composite: intersect;
-  overflow: hidden;
-}
-.stage.studio .land .plate {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.36;
-  position: absolute;
-  top: 0;
-  left: -8%;
-  min-height: 68%;
-  max-height: 87%;
-}
+.stage.studio .land,
 .stage.studio .dust {
   display: none;
+}
+.projection-art {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 46svh);
+  aspect-ratio: 1.56;
+  margin: 0 auto clamp(25px,5svh,60px);
+}
+.projection-art:before,
+.projection-art:after {
+  position: absolute;
+  content: "";
+  left: 6%;
+  width: 88%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+.projection-art:before {
+  top: 10%;
+  height: 81%;
+  background: radial-gradient(ellipse,#44b4ff89,transparent 69%);
+  border: 1px solid #91ddff66;
+  outline: 2px dotted #e8fbff42;
+  outline-offset: 12px;
+  transform: rotate(-24deg);
+}
+.projection-art:after {
+  bottom: -4%;
+  height: 20%;
+  border: 2px solid #78caffb3;
+  background: repeating-radial-gradient(ellipse,#55cfff33 0 12%,#88eaff5e 13% 14%);
+  box-shadow: 0 7px #314dec,0 10px #338bff,0 16px 42px #218dff80;
+}
+.projection-art svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 8px #1c268eaa);
 }
 .stage.studio .hud {
   width: min(94%, 1240px);
@@ -49,8 +75,8 @@
   gap: 9px;
 }
 .stage.studio .hud button {
-  background: #0b2529ce;
-  border: 1px solid #fae3ae61;
+  background: #ffffff11;
+  border: 1px solid #c0daff4d;
   color: var(--cream);
   height: 44px;
   min-width: 44px;
@@ -74,42 +100,33 @@
   padding: 0 0 16px;
 }
 .stage.studio .intro {
-  align-self: end;
-  margin: 0 18px 7svh 0;
-  text-align: left;
-  padding: 10px 20px;
+  align-self: center;
+  margin: 0 5% 0 0;
+  text-align: center;
+  padding: 12px;
   max-width: none;
-  position: relative;
-  isolation: isolate;
-}
-.stage.studio .intro:before {
-  content: "";
-  position: absolute;
-  inset: -45px -12px -45px -120px;
-  background: linear-gradient(0deg, #0a2529 12%, #0a2529c9 62%, transparent);
-  z-index: -1;
-  filter: blur(12px);
 }
 .stage.studio .intro small {
   color: var(--metal);
   font: 600 16px/1.5 sans-serif;
-  letter-spacing: 4px;
+  text-shadow:none;
+  letter-spacing: 1px;
 }
 .stage.studio .intro h1 {
   font: 900 clamp(36px, 4vw, 61px)/1.15 var(--book);
-  color: #fff4d7;
+  color: white;
   letter-spacing: 2px;
   -webkit-text-stroke: 0;
-  text-shadow: 0 3px 14px #051e22;
+  text-shadow: none;
   margin: 12px 0 18px;
 }
 .stage.studio .intro p {
   font: 500 19px/1.7 sans-serif;
   color: var(--cream);
-  margin: 0;
+  margin: 0 auto;
   width: auto;
   max-width: 20em;
-  text-shadow: 0 2px 4px #0a2529;
+  text-shadow: none;
 }
 .stage.studio .play {
   width: min(100%, 570px);
@@ -127,7 +144,7 @@
   box-shadow: none;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid #edd29f52;
+  border-bottom: 1px solid #bad7ff45;
   backdrop-filter: none;
   background: none;
 }
@@ -140,18 +157,18 @@
   letter-spacing: 1px;
 }
 .stage.studio .play .switch .clue {
-  background: #0b272ac9;
+  background: #203a89;
   box-shadow: none;
-  border: 1px solid #f3c17882;
+  border: 1px solid #72cbffb0;
   border-radius: 22px;
   min-width: 84px;
   min-height: 40px;
-  color: #ffd68d;
+  color: #98efff;
   padding: 5px 14px;
   font-size: 15px;
 }
 .stage.studio .play .clue:before {
-  color: #ffd68d;
+  color: #98efff;
 }
 .stage.studio .play .readout {
   margin: 13px auto;
@@ -160,7 +177,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: #fff9e7;
+  color: #f3f8ff;
   text-shadow: none;
   letter-spacing: 0;
   font-size: 19px;
@@ -197,18 +214,18 @@
   border-radius: 11px;
   border: 1px solid #fff6d958;
   box-shadow: none;
-  background: #102e30;
+  background: #2e4291;
   color: var(--cream);
   font-size: 16px;
 }
 .stage.studio #actions button:first-child {
   flex: 1;
   max-width: 295px;
-  background: #ffce72;
+  background: #ffda51;
   color: #322513;
   box-shadow:
     inset 0 1px #fff3bd,
-    0 3px #995428;
+    0 3px #cd831f;
 }
 .stage.studio #actions button:disabled {
   opacity: 0.54;
@@ -249,11 +266,11 @@
   grid-template-columns: minmax(0, 1fr);
   color: var(--ink);
   border-radius: 17px;
-  background: linear-gradient(123deg, #fff4d9, #f3d9aa);
+  background: linear-gradient(123deg, #f2faff, #cedeff);
   box-shadow:
     0 14px 30px #00111955,
-    inset 0 1px #fff8e2,
-    0 3px #8c633c;
+    inset 0 1px #fff,
+    0 3px #748aac;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -279,12 +296,12 @@
   font-weight: 700;
   line-height: 1.32;
   color: var(--ink);
-  border: 1px solid #96653044;
-  border-radius: 9px;
-  background: #fff9e9;
+  border: 1px solid #9aadf44a;
+  border-radius: 12px;
+  background: #fafeff;
   box-shadow:
-    0 3px #bc976a,
-    0 5px 9px #6e41241b;
+    0 3px #8aaddc,
+    0 5px 9px #11238820;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -293,8 +310,8 @@
   scale: 0.95;
 }
 .sx-scene button[aria-pressed="true"] {
-  background: #224f46;
-  color: #fff5cf;
+  background: #2148b4;
+  color: white;
   box-shadow:
     0 2px #08282c,
     inset 0 0 0 2px #ffdc85;
@@ -417,18 +434,7 @@
     align-items: center;
     gap: 0;
   }
-  .stage.studio .land {
-    width: 100%;
-    height: 60svh;
-    mask-image: linear-gradient(#0009, #0003 68%, transparent);
-  }
-  .stage.studio .land .plate {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    left: 0;
-  }
+  .projection-art { display: none; }
   .stage.studio .hud {
     padding: 12px 0 0;
     gap: 7px;
@@ -440,10 +446,6 @@
     align-self: center;
     padding: 0 2px;
     text-align: left;
-  }
-  .stage.studio .intro:before {
-    inset: -28px -60px -58px;
-    filter: blur(9px);
   }
   .stage.studio .intro small {
     display: none;

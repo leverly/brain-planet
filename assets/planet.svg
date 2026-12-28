@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ion" x2=".55" y2="1">
+      <stop stop-color="#2ae1ff"/><stop offset=".46" stop-color="#377dff"/><stop offset="1" stop-color="#5632ed"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-28 24 24)">
+    <circle cx="24" cy="24" r="17" fill="url(#ion)"/>
+    <path d="M8 19C-16 25 23 38 44 27C50 24 42 20 40 20" stroke="white" stroke-width="6" fill="none"/>
+    <path d="M9 17C-15 24 23 37 44 26C50 22 42 18 39 18" fill="none" stroke="#5145f6" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="8" cy="26.2" r="3" fill="#20c8f4"/>
+  </g>
+  <path d="M22 10C23 15 24 16 29 17C24 18 23 19 22 24C21 19 20 18 15 17C20 16 21 15 22 10" fill="#fff"/>
+  <circle cx="40" cy="6" r="3" fill="#ffb928"/>
+</svg>

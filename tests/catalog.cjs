@@ -31,6 +31,7 @@ function check() {
   const tables = {
     cat,
     ages,
+    focusSkills,
     bg,
     worlds,
     rules,
@@ -51,8 +52,16 @@ function check() {
   assert.equal(new Set(names).size, names.length, "游戏名称重复");
   const keys = new Set();
   const result = [];
+  const models = buildModels();
+  assert(!/undefined|NaN/.test(models), "练习插画有无效数据");
   for (const [i, name] of names.entries()) {
     assert(types[cat[i]] && cat[i] > 0, name + " 缺少分类");
+    assert(focusSkills[i], name + " 缺少练习重点");
+    assert(
+      models.includes(`id="exercise-${i}"`) &&
+        modelPanel(i).includes(`href="#exercise-${i}"`),
+      name + " 缺少对应的练习插画",
+    );
     const ageRange = /^(\d+)–(\d+)$/.exec(ages[i]);
     assert(
       ageRange &&

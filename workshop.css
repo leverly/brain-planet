@@ -169,10 +169,29 @@
 }
 /* In the gorge, unsupported beams hang at their physical endpoint. */
 .gorge {
-  background-position: 100% 0;
+  background: #64d6ff url(assets/crossing.svg) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 2px #a0e7ff91, 0 8px 22px #0a175a7d;
   aspect-ratio: 1.58;
   max-height: 35svh;
   isolation: isolate;
+}
+.gorge::before,
+.gorge::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 0;
+  top: 49%;
+  width: 10%;
+  height: 8%;
+  box-sizing: border-box;
+  border-top: 3px solid #d2faff;
+  border-bottom: 3px solid #163668;
+  background: repeating-linear-gradient(-55deg, #304c84 0 6px, #ffcc4c 6px 11px);
+}
+.gorge::after {
+  left: 90%;
 }
 .pier {
   position: absolute;
@@ -207,8 +226,8 @@
   bottom: 20%;
   left: 50%;
   translate: -50% 0;
-  background: #ffefc9;
-  color: #613818;
+  background: #fff;
+  color: #142957;
   font: bold 15px/23px sans-serif;
   width: 23px;
   border-radius: 50%;
@@ -260,13 +279,17 @@
 }
 .truck {
   position: absolute;
-  left: 10%;
-  bottom: 45%;
-  width: 16%;
-  transform: translateX(-55%);
+  pointer-events: none;
+  z-index: 1;
+  left: 6%;
+  bottom: 51%;
+  width: 11%;
+  transform: translateX(-50%);
 }
-.truck .prop {
+.truck svg {
+  display: block;
   width: 100%;
+  filter: drop-shadow(0 2px 2px #1e1c7666);
 }
 .ruler {
   position: absolute;
@@ -274,7 +297,7 @@
   left: 0;
   width: 100%;
   height: 13%;
-  background: #0e3033de;
+  background: #10265bea;
   border-top: 1px solid #ffedc3a1;
 }
 .ruler i {
@@ -326,7 +349,7 @@
 }
 .lumber small {
   font-size: 13px;
-  color: #805336;
+  color: #344b85;
   display: inline-block;
 }
 .budget,
@@ -1286,9 +1309,6 @@
   }
 }
 
-.chips {
-  display: flex;
-}
 .gorge,
 .balances,
 .island {

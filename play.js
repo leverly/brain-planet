@@ -118,7 +118,7 @@ function soundToggle() {
   $(".sound").setAttribute("aria-pressed", String(!data.silent));
 }
 function scene(i, l) {
-  const [zone, ink, paint, glow] = worlds[i];
+  const [, ink, paint, glow] = worlds[i];
   const action = (name, title, fn) =>
     '<button aria-label="' +
     title +
@@ -135,7 +135,7 @@ function scene(i, l) {
  <div class="land"></div><div class="dust">${seq(19, (k) => '<i style="left:' + ((k * 47) % 100) + "%;top:" + ((k * 29) % 99) + "%;animation-delay:-" + k * 0.7 + 's"></i>')}</div>
  <div class="hud"><button onclick="home()">${icon("back")}大厅</button>
  <button class="hudCoins" onclick="wallet()">${medal}${stars.balance}</button>${action("help", "玩法说明", "explain()")}${action("sound", "音效开关", "soundToggle()")}${action("reset", "重试本局，不扣分", "resetRun()")}</div>
- <div class="layout"><div class="intro"><small>✦　${zone}　✦</small><h1>${names[i]}</h1><p>${activeRules(i, l)}</p></div>
+ <div class="layout"><div class="intro"><small>${types[cat[i]]} · ${focusSkills[i]}</small><h1>${names[i]}</h1><p>${activeRules(i, l)}</p></div>
  <div class="play"><div class="switch"><span class="stageTitle">${soloStage(i, l) ? "第 " + (l + 1) + " 关 · " : ""}${run.version ? courseFor(i, l, run).title : "旧版续局"}</span><button class="clue" onclick="requestHint()">提示</button></div>
  <div class="readout"><span class="status" aria-live="polite"></span><div class="gauge"></div></div>
  <div id="area"></div><div id="actions"></div><div id="hint" role="status"></div></div></div></section>`;

@@ -311,15 +311,22 @@ function cardProgress(i) {
   const l = currentStage(i);
   return entryText(i, l, "第 " + (l + 1) + " / " + sizes[i] + " 关");
 }
+function practicePrompt(i, l) {
+  const ticket = stars.tickets[keyOf(i, l)];
+  if (ticket && !ticket.version) return "从上次停下的地方继续。";
+  if (i === 29 && l === 0 && !ticket)
+    return "预算 8 元，桥长 4 米。你会选哪几根木梁？";
+  return gameRules(i, l, ticket);
+}
 function recommend(i) {
   const l = currentStage(i);
-  modal(`<div class="recommendation" style="--sky:${bg[i]}">${plate(i)}
-    <h2>${names[i]}</h2><p>${stars.tickets[keyOf(i, l)] && !stars.tickets[keyOf(i, l)].version ? "从上次停下的地方继续。" : gameRules(i, l, stars.tickets[keyOf(i, l)])}</p>
+  modal(`<div class="recommendation">${modelPanel(i)}
+    <h2>${names[i]}</h2><p>${practicePrompt(i, l)}</p>
     ${btn("返回", "dlg.close()")}
     ${btn(cardProgress(i), startAction(i), "primary")}</div>`);
 }
 function localChess() {
-  return `<section class="localChess">${art(2)}<h3>五子棋 · 同屏双人</h3>
+  return `<section class="localChess">${exerciseModel(2)}<h3>五子棋 · 同屏双人</h3>
     ${[9, 13].map((size, j) => btn(entryText(2, sizes[2] + j, size + " 路"), startAction(2, sizes[2] + j))).join("")}
   </section>`;
 }
@@ -527,7 +534,7 @@ function growth() {
   const k = achieved(),
     next = collection.find(([n]) => n > k && !oldMedal(n));
   return (
-    '<section class="awards"><div><h3>探险徽章　' +
+    '<section class="awards"><div><h3>练习徽章　' +
     k +
     " / " +
     TOTAL +

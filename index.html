@@ -3,17 +3,19 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>脑力星球 · 益智游戏乐园</title
-  ><link rel="stylesheet" href="style.css?v=11" />
+  /><title>脑力星球 · 思维训练</title
+  ><link rel="icon" href="assets/planet.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=11" />
   <link rel="stylesheet" href="play.css?v=11" />
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="models"></defs></svg>
   <header><div class="wrap" id="bar"></div></header>
   <main class="wrap"></main>
   <dialog></dialog>
   <script src="voyages.js?v=11"></script>
   <script src="studio.js?v=11"></script>
   <script src="art.js?v=11"></script>
-  <script src="app.js?v=11"></script>
-  <script src="play.js?v=11"></script>
+  <script src="app.js?v=12"></script>
+  <script src="play.js?v=12"></script>
   <script src="games.js?v=11"></script>
   <script src="cards.js"></script>
   <script src="puzzles.js?v=11"></script>
@@ -26,7 +28,7 @@
   <script src="tracks.js?v=11"></script>
   <script src="campaign.js?v=11"></script>
   <script src="toys.js?v=11"></script>
-  <script src="journey.js?v=11"></script>
+  <script src="journey.js?v=12"></script>
   <script src="explore.js?v=11"></script>
   <script src="quest-art.js?v=11"></script>
   <script src="quest-play.js?v=11"></script>
@@ -34,15 +36,17 @@
   <link rel="stylesheet" href="toys.css?v=11" />
   <link rel="stylesheet" href="scenes.css?v=11" />
   <link rel="stylesheet" href="voyages.css?v=11" />
-  <script src="studio-play.js?v=11"></script>
-  <link rel="stylesheet" href="studio.css?v=11" />
-  <script src="atlas.js?v=11"></script>
-  <script src="workshop.js?v=11"></script>
-  <link rel="stylesheet" href="atlas.css?v=11" />
-  <link rel="stylesheet" href="workshop.css?v=11" />
+  <script src="studio-play.js?v=12"></script>
+  <link rel="stylesheet" href="studio.css?v=12" />
+  <script src="covers.js?v=12"></script>
+  <script src="atlas.js?v=12"></script>
+  <script src="workshop.js?v=12"></script>
+  <link rel="stylesheet" href="atlas.css?v=12" />
+  <link rel="stylesheet" href="workshop.css?v=12" />
   <link rel="stylesheet" href="finish.css?v=11" />
   <script src="finish.js?v=11"></script>
   <script>
+    document.getElementById("models").innerHTML = buildModels();
     home();
   </script>
 </html>

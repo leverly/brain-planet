@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#3375f3"/><stop offset=".54" stop-color="#6cdaff"/><stop offset="1" stop-color="#fffad3"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".1" y2="1">
+      <stop stop-color="#81f5ff"/><stop offset=".42" stop-color="#2299ea"/><stop offset="1" stop-color="#1646bc"/>
+    </linearGradient>
+    <linearGradient id="tower">
+      <stop stop-color="#b9faff"/><stop offset=".48" stop-color="#f1faff"/>
+      <stop offset=".51" stop-color="#8bbfe7"/><stop offset="1" stop-color="#4c92d3"/>
+    </linearGradient>
+    <linearGradient id="planet" x2=".5" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#e3ffff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="5" rx="1" fill="#3f91cc"/>
+    </pattern>
+    <g id="spire">
+      <rect x="-4" y="-123" width="8" height="74" rx="4" fill="url(#tower)"/>
+      <path d="M-21 0L-14-92Q0-109 14-92L21 0" fill="url(#tower)"/>
+      <rect x="-10" y="-82" width="20" height="82" fill="url(#windows)"/>
+      <path d="M-17-72H18M-19-35H19" stroke="#b6eaff" stroke-width="5"/>
+      <circle cy="-124" r="2" fill="#ffffab"/>
+    </g>
+    <g id="port">
+      <path d="M-24 0L-3-125H3L24 0" fill="url(#tower)"/>
+      <circle cy="-123" r="4" fill="white"/>
+      <ellipse cy="-73" rx="37" ry="10" fill="#357cca"/>
+      <ellipse cy="-78" rx="37" ry="10" fill="#bfefff"/>
+      <ellipse cy="-80" rx="25" ry="6" fill="#65b3e2"/>
+      <path d="M-16-64L-22-39H22L16-64" fill="url(#tower)"/>
+      <path d="M-20-50H20" stroke="#3e8def" stroke-width="5"/>
+    </g>
+    <g id="cloud" fill="#fff">
+      <path d="M0 0Q6-10 30-8Q44-39 76-19Q98-28 105-8Q135-8 141 0Z"/>
+      <rect x="74" y="5" width="89" height="3" rx="2" opacity=".66"/>
+    </g>
+  </defs>
+  <path d="M0 0H600V227H0Z" fill="url(#sky)"/>
+  <g transform="translate(147 70) rotate(-19)" opacity=".8">
+    <circle r="52" fill="url(#planet)"/>
+    <path d="M-52-9C-180 12 180 12 52-9" stroke="#eaffff" stroke-width="6" fill="none"/>
+  </g>
+  <g opacity=".8">
+    <use href="#cloud" transform="translate(-28 87) scale(.75)"/>
+    <use href="#cloud" transform="translate(164 103) scale(.81)"/>
+    <use href="#cloud" transform="translate(298 57) scale(.45)"/>
+    <use href="#cloud" transform="translate(498 89) scale(.93)"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="69" cy="26" r="2"/><circle cx="216" cy="31" r="1"/><circle cx="451" cy="50" r="2"/>
+    <path d="M241 63L328 21L335 20L331 25Z" fill-opacity=".5"/>
+    <path d="M331 12Q331 21 340 21Q331 21 331 30Q331 21 322 21Q331 21 331 12"/>
+  </g>
+  <path d="M0 165L86 134L152 181L246 125L289 155L316 145L348 175L466 110L534 154L600 135V225H0" fill="#92d5e8"/>
+  <g fill="#76b9e0">
+    <path d="M0 205H157V127H172V158H184V139H203V188H242V156H256V168H278V207H282V135H306V150H320V177H355V81H372V108H391V152H407V100H420V77H430V122H446V135H479V84H496V160H535V195H600V224H0"/>
+  </g>
+  <g transform="translate(0 213)">
+    <use href="#spire" transform="translate(240) scale(.72)"/><use href="#spire" transform="translate(320) scale(.87)"/>
+    <use href="#port" transform="translate(397) scale(1.46)"/><use href="#spire" transform="translate(452) scale(.98)"/>
+    <use href="#spire" transform="translate(490) scale(.74)"/><use href="#port" transform="translate(189) scale(.43)"/>
+  </g>
+  <path d="M0 164Q110 183 190 192T422 190Q527 135 600 139V220H0" fill="#5899cc"/>
+  <path d="M0 165L42 143L105 175L135 201L232 218H0M600 117L567 139L551 132L522 175L482 184L442 219H600" fill="#38599f"/>
+  <path d="M0 175L42 143L16 213L110 202L105 175L142 201L232 218H0M517 206L551 132L567 139L534 198L594 146L600 208" fill="#367fc3"/>
+  <path d="M0 161Q26 109 60 157Q82 135 111 182L142 198L77 176L0 174ZM495 185Q513 151 526 157Q562 94 579 128Q599 92 610 106L600 139Z" fill="#30c4ac"/>
+  <path d="M0 216H600V360H0Z" fill="url(#water)"/>
+  <path d="M30 226H213L89 238H186L34 248L90 251L0 276V216H60M600 216H405L510 229H439L570 246H483L600 277" fill="#1557b1" opacity=".44"/>
+  <path d="M151 225H220M270 231H413M206 240H358M113 259H224M344 270H472M259 288H378M66 298H149M464 305H569" stroke="#b8fcff" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+</svg>
