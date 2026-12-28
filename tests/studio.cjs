@@ -5,6 +5,22 @@ const code = ["voyages", "studio", "studio-play", "workshop"]
   .map((f) => fs.readFileSync(__dirname + "/../" + f + ".js", "utf8"))
   .join("\n");
 function runTests() {
+  // Each fish occupies 18.2% of the pool. Check the actual animation samples,
+  // including lane changes and the half-turn used for reduced motion.
+  for (let count = 4; count <= 7; count++) {
+    for (let turn = 1; turn <= count - 2; turn++) {
+      for (let frame = 0; frame <= 24; frame++) {
+        const points = Array.from({ length: count }, (_, i) =>
+          fishPosition(i, turn, count, frame / 24),
+        );
+        for (const [i, [x, y]] of points.entries()) {
+          assert(Math.hypot(x - 50, y - 50) + 9.1 < 50, "fish outside pool");
+          for (const [a, b] of points.slice(i + 1))
+            assert(Math.hypot(x - a, y - b) >= 18.2, "overlapping fish");
+        }
+      }
+    }
+  }
   let n = 0;
   for (const [k, v] of voyages.slice(4).entries())
     for (const p of v.stages) {
@@ -17,6 +33,7 @@ function runTests() {
         for (const x of path) {
           const q = view();
           assert(!q.ok, label + " premature");
+          if (q.preview) assert(q.observation && q.reveal, label + " missing cue");
           assert(
             Workshop.render(p, s, q, true).includes('data-sx="' + x + '"'),
             label + " no input " + x,

@@ -4,7 +4,7 @@ function studioCover(i) {
   return plate(i);
 }
 // Alternate clockwise sweeps and swaps along separate inner/outer lanes.
-function fishPosition(i, j, n, half = false) {
+function fishPosition(i, j, n, fraction = 1) {
   let slot = i,
     radius = 1;
   for (let tick = 1; tick <= j; tick++) {
@@ -12,15 +12,16 @@ function fishPosition(i, j, n, half = false) {
       offset = (tick / 2 - 1) % n;
     const a = (slot - offset + n) % n;
     const step = swap ? (a === 0 ? 1 : a === 1 ? -1 : 0) : tick === 3 ? -1 : 1;
-    if (half && tick === j) {
-      if (swap && step) radius = step > 0 ? 0.4 : 1.03;
-      slot += step * 0.5;
+    if (tick === j && fraction < 1) {
+      // Two fish trade places on different lanes, never on the same chord.
+      if (swap && step) radius += (step > 0 ? -0.63 : 0.035) * Math.sin(Math.PI * fraction);
+      slot += step * fraction;
     } else slot = (slot + step + n) % n;
   }
   const angle = (2 * Math.PI * slot) / n;
   return [
-    50 + 37 * radius * Math.cos(angle),
-    50 + 36 * radius * Math.sin(angle),
+    50 + 32 * radius * Math.cos(angle),
+    50 + 32 * radius * Math.sin(angle),
   ];
 }
 const Studio = (() => {
@@ -98,7 +99,8 @@ const Studio = (() => {
       toggle = false,
       unique = false,
       preview = "",
-      reveal = "盖住再试",
+      observation = "",
+      reveal = "",
       next = "",
       free = false;
     // Select a set or build a sequence. Repetition is explicit per activity.
@@ -151,12 +153,13 @@ const Studio = (() => {
         "</div>";
       preview = pool(0);
       body = pool(steps);
-      goal = "找回 " + targets.length + " 条戴过皇冠的鱼";
-      reveal = "开始游动";
+      goal = "找回 " + targets.length + " 条戴过王冠的鱼";
+      observation = "记住戴王冠的 " + targets.length + " 条鱼";
+      reveal = "开始追踪";
       limit = targets.length;
       toggle = true;
       ok = bag(m, targets);
-      tip = "盯住皇冠鱼与相邻鱼的相对位置。可免费重播。";
+      tip = "盯住王冠鱼与相邻鱼的相对位置。可免费重播。";
       error = "有鱼跟丢了，点重看再追一次。";
     } else if (k === 1 || k === 2) {
       const reverse = k === 1,
@@ -257,7 +260,7 @@ const Studio = (() => {
         ][l],
         cats = order(4).concat(2),
         j = Math.min(t, rules.length - 1);
-      const desc = ["🍒 左　🍋 右", "小件左　大件右", "⭐ 反向 · 🍋 左 🍒 右"];
+      const desc = ["樱桃左　柠檬右", "小件左　大件右", "★ 柠檬左　樱桃右"];
       const fruit = (i) =>
         '<span style="font-size:' +
         (cats[i] > 1 ? 45 : 24) +
@@ -267,18 +270,11 @@ const Studio = (() => {
       const ans = rules.map((r, i) =>
         r === 1 ? Number(cats[i] > 1) : (cats[i] % 2) ^ (r === 2 ? 1 : 0),
       );
-      goal =
-        "第 " +
-        (j + 1) +
-        " 件 · " +
-        desc[rules[j]]
-          .replaceAll("🍒", "樱桃")
-          .replaceAll("🍋", "柠檬")
-          .replace("⭐", "★");
+      goal = "第" + (j + 1) + "件 · " + desc[rules[j]];
       body = box(
-        (rules[j] === 2 ? "★ " : "") +
+        (rules[j] === 2 ? '<b class="reverse-seal" aria-label="反向">★</b>' : "") +
           fruit(j) +
-          (cats[j] > 1 ? " 大件" : " 小件"),
+          "<strong>" + (cats[j] > 1 ? "大件" : "小件") + "</strong>",
         "parcel",
       );
       sequence(["⬅ 左仓", "右仓 ➡"], ans, 2);
@@ -291,6 +287,8 @@ const Studio = (() => {
       const pool = rand(food, 2).slice(0, [4, 5, 6, 7][l]),
         missing = rand(pool, 4).slice(0, [1, 2, 2, 3][l]),
         rest = pool.filter((v) => !missing.includes(v));
+      observation = "记住盘子里的食物";
+      reveal = "盖住野餐篮";
       preview = chips(pool, "picnic");
       body = chips(
         l >= 2
@@ -317,6 +315,8 @@ const Studio = (() => {
         [0, 1, 4, 2],
       ][l];
       scene = { orders };
+      observation = "记住客人的订单";
+      reveal = "收起订单";
       preview = box(
         [
           "草莓和牛奶各一份",
@@ -352,6 +352,8 @@ const Studio = (() => {
         ][l],
         ans = l >= 2 ? [...path].reverse() : path;
       scene = { path };
+      observation = l >= 2 ? "记住路线，等会倒着走" : "沿着亮线记住路线";
+      reveal = "轮到我走";
       preview = true;
       goal = (l >= 2 ? "倒着走" : "照着走") + " · " + path.length + " 站";
       receipt = m.map((i) => i + 1).join(" → ");
@@ -372,6 +374,8 @@ const Studio = (() => {
         [1, 2, 0],
         [2, 1, 0],
       ][l];
+      observation = "记住每间屋里的食物";
+      reveal = "关上房门";
       preview = chips(
         rooms.map(
           (r, i) => r + " " + objs.slice(i * pair, i * pair + pair).join(""),
@@ -396,6 +400,8 @@ const Studio = (() => {
           [1, 4, 2, 0, 3],
           [1, 3, 2, 3, 4, 0],
         ][l];
+      observation = l === 3 ? "跳过划线的动物，记住顺序" : "从左到右记住动物";
+      reveal = "倒着排一遍";
       preview = chips(
         line.map((v, i) =>
           l === 3 && i % 2 ? "<s>" + notes[v] + "</s>" : notes[v],
@@ -544,7 +550,7 @@ const Studio = (() => {
         "沿左上至右下对角线折",
       ][l];
       body =
-        box("◎ 是折好后打的孔，展开后共 " + holes.length + " 个（含原孔）") +
+        box("算上原孔 ◎，展开共 " + holes.length + " 个孔") +
         row(
           seqs(16).map((i) =>
             key(i, i === hole ? "◎" : m.includes(i) ? "●" : "", m.includes(i)),
@@ -824,7 +830,7 @@ const Studio = (() => {
         "放学后 · 已安排 " + m.reduce((v, j) => v + duration[j], 0) + " 分";
       body =
         box(constraints) +
-        '<div class="sx-timeline">' +
+        '<div class="sx-timeline" style="--ticks:' + (l === 3 ? 7 : 6) + '">' +
         m
           .map(
             (i) =>
@@ -847,7 +853,7 @@ const Studio = (() => {
           2,
           m,
         );
-      receipt = m.map((i) => tasks[i]).join(" → ");
+      receipt = m.map((i) => tasks[i].split(" ")[1]).join(" → ");
       unique = true;
       limit = l === 3 ? 4 : 3;
       ok =
@@ -982,6 +988,8 @@ const Studio = (() => {
       const a = rand(food).slice(0, 4),
         b = rand(food, 2).slice(0, 4);
       const ans = (s.phase ? b : a).map((x) => food.indexOf(x));
+      observation = l === 2 ? "记住这四件物品" : "记住展示顺序";
+      reveal = "试着还原";
       preview =
         box(
           s.phase
@@ -1046,6 +1054,7 @@ const Studio = (() => {
             ? a.join("")
             : a.slice(0, 2).join("") + " ／ " + a.slice(2).join(""),
         );
+        observation = "记住字条上的四个字";
         reveal = "收起字条";
       } else if (l && t === 6) {
         goal = "比一比，你需要改吗？";
@@ -1091,6 +1100,7 @@ const Studio = (() => {
       toggle,
       unique,
       preview,
+      observation,
       reveal,
       next,
     };
@@ -1114,8 +1124,7 @@ function playStudio(_, saved, p) {
     area = $("#area");
   let moving = false,
     q;
-  $(".studio .intro").insertAdjacentHTML("afterbegin", `<div class="projection-art" aria-hidden="true">${exerciseModel(id)}</div>`);
-  $(".studio .intro p").textContent = hands[k];
+  Workshop.setScene($(".stage.studio"), k);
   workshopInput(
     area,
     k,
@@ -1140,6 +1149,7 @@ function playStudio(_, saved, p) {
     questReset();
     q = Studio.build(p, s);
     const visible = startWord();
+    $(".studio .intro p").textContent = hands[k];
     const board = Workshop.render(p, s, q, visible);
     area.innerHTML =
       '<div class="sx-scene sx-' +
@@ -1151,6 +1161,13 @@ function playStudio(_, saved, p) {
     area
       .querySelectorAll("[data-base]")
       .forEach((b) => (b.onclick = () => tap(Number(b.dataset.base))));
+    if (k === 18) {
+      s.moves.forEach((v, j) => {
+        const number = Math.floor(j / 2) + 1;
+        item(v).dataset.pair = number;
+        item(v).setAttribute("aria-label", item(v).textContent + "，第 " + number + " 组");
+      });
+    }
     if (visible && [6, 16, 22].includes(k)) {
       const selector =
         k === 6 ? ".sx-slots>span" : k === 16 ? ".film>*" : ".sx-timeline>span";
@@ -1161,17 +1178,7 @@ function playStudio(_, saved, p) {
         }
       });
     }
-    info(
-      !visible
-        ? k === 0
-          ? "先看，哪条鱼戴着王冠？"
-          : k === 6
-            ? "记住客人的订单"
-            : k === 7
-              ? "沿着亮线记住路线"
-              : "准备好后，收起线索"
-        : q.goal,
-    );
+    info(visible ? q.goal : q.observation);
     const progress = k === 15 ? q.scene.sum : s.moves.length;
     meter(progress, q.limit);
     actions(
@@ -1181,7 +1188,7 @@ function playStudio(_, saved, p) {
             "撤销",
             ...(q.preview ? ["重看"] : k === 16 ? ["预览"] : []),
           ]
-        : [k === 6 ? "收起订单" : k === 7 ? "轮到我走" : q.reveal]),
+        : [q.reveal]),
     );
     if (visible) {
       const [go, undo] = $("#actions").children;
@@ -1224,56 +1231,54 @@ function playStudio(_, saved, p) {
     moving = true;
     helper = null;
     updateHint();
-    info("跟着小鱼，看它游到哪里");
+    info("跟住刚才戴王冠的鱼");
+    area.querySelector(".sx-pool").classList.add("swimming");
     const fish = [...area.querySelectorAll(".sx-fish")];
     fish.forEach((f) => f.querySelector(".tile11")?.remove());
     $("#actions button").disabled = true;
-    const n = fish.length,
-      slow = noMotion(),
-      ms = slow ? 680 : 480;
-    let j = 0;
-    function move() {
-      j++;
-      if (slow) {
-        const pool = fish[0].parentElement;
-        pool.querySelector(".sx-trails")?.remove();
-        const segments = fish.map((el, i) => {
-          const [x, y] = fishPosition(i, Math.ceil(j / 2), n, j % 2 === 1);
-          return (
-            '<line x1="' +
-            parseFloat(el.style.left) +
-            '" y1="' +
-            parseFloat(el.style.top) +
-            '" x2="' +
-            x +
-            '" y2="' +
-            y +
-            '" stroke="#fffaaf" stroke-width="2" stroke-dasharray="2 1"/>'
-          );
-        });
-        pool.insertAdjacentHTML(
-          "afterbegin",
-          '<svg class="sx-trails" viewBox="0 0 100 100">' +
-            segments.join("") +
-            "</svg>",
-        );
-      }
-      fish.forEach((el, i) => {
-        const [x, y] = fishPosition(i, Math.ceil(j / 2), n, j % 2 === 1);
-        el.classList.toggle("west", x < parseFloat(el.style.left));
-        el.style.transition =
-          "left " + ms + "ms linear,top " + ms + "ms linear";
+    $("#actions button").textContent = "等小鱼停下来";
+    const n = fish.length, turns = 2 + l;
+    const stop = () => {
+      moving = false;
+      s.shown = true;
+      render();
+    };
+    // Both presentations use the same route, end position and target indices.
+    // With reduced motion, show successive stills and the paths in between.
+    function showStep(j) {
+      const pool = fish[0].parentElement;
+      pool.querySelector(".sx-trails")?.remove();
+      const lines = fish.map((el, i) => {
+        const [x, y] = fishPosition(i, Math.ceil(j / 2), n, j % 2 ? 0.5 : 1);
+        const from = [parseFloat(el.style.left), parseFloat(el.style.top)];
         el.style.left = x + "%";
         el.style.top = y + "%";
+        return `<line x1="${from[0]}" y1="${from[1]}" x2="${x}" y2="${y}"/>`;
       });
-      later(() => {
-        if (j < 2 * (2 + l)) return move();
-        moving = false;
-        s.shown = true;
-        render();
-      }, ms + 40);
+      pool.insertAdjacentHTML("afterbegin",
+        `<svg class="sx-trails" aria-hidden="true" viewBox="0 0 100 100" stroke="#fffaaf" stroke-width="1.2" stroke-dasharray="2 1">${lines.join("")}</svg>`);
+      later(j < turns * 2 ? () => showStep(j + 1) : stop, 720);
     }
-    later(move, 380);
+    later(() => {
+      if (noMotion()) return showStep(1);
+      // Sample short arcs rather than pausing at the midpoint of each turn.
+      const frames = 24, duration = turns * 1040;
+      fish.forEach((el, i) => {
+        const path = [], face = [];
+        let previous = parseFloat(el.style.left), heading = 1;
+        for (let j = 0; j <= frames * turns; j++) {
+          const turn = Math.ceil(j / frames);
+          const [x, y] = fishPosition(i, turn, n, j % frames / frames || 1);
+          if (Math.abs(previous - x) > 0.01) heading = x < previous ? -1 : 1;
+          path.push({left: x + "%", top: y + "%"});
+          face.push({transform: "scaleX(" + heading + ")"});
+          previous = x;
+        }
+        el.animate(path, {duration, fill: "forwards"});
+        el.querySelector(".tile10").animate(face, {duration, fill: "forwards"});
+      });
+      later(stop, duration);
+    }, 380);
   }
   function deliver() {
     // Preserve the arrival point even if the user skipped motion.
@@ -1292,7 +1297,7 @@ function playStudio(_, saved, p) {
             : null;
     const n = s.moves.length;
     const result = [
-      "跟住了 " + n + " 条戴过皇冠的小鱼。",
+      "跟住了 " + n + " 条戴过王冠的小鱼。",
       "",
       "",
       "标出了 " + n + " 处变化。",
@@ -1439,7 +1444,7 @@ function playStudio(_, saved, p) {
             : k === 12
               ? ".side1 .mass"
               : k === 22
-                ? ".sx-timeline span"
+                ? ".sx-timeline > span"
                 : ".sx-slots .prop";
       transferPiece(
         origin,
@@ -1489,7 +1494,9 @@ function playStudio(_, saved, p) {
           [{ scale: 0.81, opacity: 0.6 }, { scale: 1.03 }, { scale: 1 }],
           190,
         );
-      $("#hint").textContent = "✓ 已完成 " + m.length + " / " + q.limit;
+      // Record each accepted signal at the control, keeping the next cue in view.
+      const stamped = area.querySelectorAll(".trail-marks .lit")[m.length - 1];
+      transferPiece(origin, stamped);
       if (q.ok) {
         moving = true;
         helper = null;

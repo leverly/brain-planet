@@ -1,5 +1,52 @@
 // Each projection has its own working surface. Persist only the logical input sequence.
 const Workshop = (() => {
+  // Four equal-height panoramas in each sheet. Position inside each strip
+  // with a small bleed so neighbouring scenes never show at fractional zoom.
+  const sheets = [
+    "lagoon",
+    "orchard",
+    "summit",
+    "citadel",
+    "library",
+    "station",
+    "workbench",
+  ];
+  const horizons = [
+    "#044667",
+    "#1a3260",
+    "#5b305e",
+    "#234833",
+    "#154560",
+    "#743848",
+    "#15505d",
+    "#063447",
+    "#563221",
+    "#293e66",
+    "#15274c",
+    "#2b2036",
+    "#435322",
+    "#21447d",
+    "#65304b",
+    "#243d4c",
+    "#522522",
+    "#252244",
+    "#265147",
+    "#173d67",
+    "#5c2738",
+    "#292250",
+    "#6f412c",
+    "#173d58",
+    "#044b61",
+    "#243549",
+    "#352062",
+    "#1e3254",
+  ];
+  function setScene(stage, k) {
+    stage.style.setProperty("--panorama", `url(assets/studio/${sheets[k >> 2]}.webp)`);
+    stage.style.setProperty("--band", (100 * (0.0125 + (k % 4) * 1.025)) / 3.1 + "%");
+    stage.style.setProperty("--focus", [23, 24, 22, 23][k % 4] + "%");
+    stage.style.setProperty("--horizon", horizons[k]);
+  }
   const goods = Array.from("🍓🥛🍪🧊🍋🥝🍰🍇🍐🍒🐠👑🚙🚌🦋🔑");
   const pals = Array.from("🐻🐰🦊🐱🦉🐸🐳🐼🦆🌳🏠🐌🐎🌻🌲🍄");
   const gear = Array.from("🍏🎩🎒🧣🛏🛁🛋☂🔦⛵🌉🕯🗼🎡🏖🎻");
@@ -11,22 +58,32 @@ const Workshop = (() => {
   const tile = (file, i, label = "") =>
     `<span class="prop ${file} tile${i}" role="img" aria-label="${label}" style="background-position:${((i % 4) * 100) / 3}% ${(Math.floor(i / 4) * 100) / 3}%"></span>`;
   const artFor = (ch) => {
+    const star = ["☀", "🌙", "⭐", "🌍"].indexOf(ch);
+    if (star >= 0)
+      return tile("instrument", 4 + star, ["太阳", "月亮", "星星", "地球"][star]);
     const j = inventory.indexOf(ch);
-    return j < 0
-      ? ch
-      : tile(["goods", "pals", "gear"][j >> 4], j % 16, words[j]);
+    return j < 0 ? ch : tile(["goods", "pals", "gear"][j >> 4], j % 16, words[j]);
   };
-  const paint = (str) =>
-    Array.from(str.replaceAll("️", "")).map(artFor).join("");
+  const paint = (str) => Array.from(str.replaceAll("️", "")).map(artFor).join("");
   const key = (v, content, pressed = false) =>
     `<button class="sx-key" data-sx="${v}" aria-pressed="${pressed}">${content}</button>`;
   const board = (name, content) => `<div class="${name}">${content}</div>`;
   const ghost = (v, cls) => `<span class="${cls}">${v}</span>`;
   const sum = (ar) => ar.reduce((a, b) => a + b, 0);
-  const steps = (m, total) =>
+  const steps = (m, total, k) =>
     board(
       "trail-marks",
-      seq(total, (i) => `<i class="${i < m.length ? "lit" : ""}"></i>`),
+      seq(total, (i) => {
+        const glyphs =
+          k === 2
+            ? ["红", "蓝", "绿", "紫"]
+            : k === 4
+              ? ["左", "右"]
+              : ["↑", "→", "↓", "←"];
+        return i < m.length
+          ? `<i class="lit" data-mark="${m[i]}">${glyphs[m[i]]}</i>`
+          : `<i aria-hidden="true"></i>`;
+      }),
     );
   function aquarium(html) {
     return html
@@ -67,7 +124,7 @@ const Workshop = (() => {
         "gorge",
         posts +
           planks +
-          `<div class="truck"><svg viewBox="-38 -33 76 59" role="img" aria-label="货车"><use href="#model-truck"/></svg></div><div class="ruler">${rails}</div><div class="edge" style="left:${pos(span)}%"></div>`,
+          `<div class="truck">${artFor("🚙")}</div><div class="ruler">${rails}</div><div class="edge" style="left:${pos(span)}%"></div>`,
       ) +
       board(
         "lumber",
@@ -105,10 +162,7 @@ const Workshop = (() => {
             ),
           ),
       ) +
-      board(
-        "stepList",
-        route.map((x) => x + 1).join("　›　") || "从记住的第一块石头出发",
-      )
+      board("stepList", route.map((x) => x + 1).join("　›　") || "从记住的第一块石头出发")
     );
   }
   function weightFace(x) {
@@ -142,9 +196,7 @@ const Workshop = (() => {
     const profile = board(
       "profile",
       view("前视", [Math.max(h[0], h[2]), Math.max(h[1], h[3])], front) +
-        (side
-          ? view("侧视", [Math.max(h[0], h[1]), Math.max(h[2], h[3])], side)
-          : ""),
+        (side ? view("侧视", [Math.max(h[0], h[1]), Math.max(h[2], h[3])], side) : ""),
     );
     return (
       board(
@@ -165,9 +217,7 @@ const Workshop = (() => {
       board(
         "floorStats",
         h
-          .map(
-            (n, i) => `<button data-base="${i}">${i + 1}号 · ${n} 层</button>`,
-          )
+          .map((n, i) => `<button data-base="${i}">${i + 1}号 · ${n} 层</button>`)
           .join(""),
       )
     );
@@ -248,7 +298,7 @@ const Workshop = (() => {
             "dial",
             html.split('<div class="sx-chips')[0] +
               seq(4, (i) => key(i, ["↑", "→", "↓", "←"][i])),
-          ) + steps(m, q.limit)
+          ) + steps(m, q.limit, k)
         );
       case 2:
         return (
@@ -256,15 +306,10 @@ const Workshop = (() => {
           board(
             "jars",
             ["红", "蓝", "绿", "紫"]
-              .map((x, i) =>
-                key(
-                  i,
-                  `<i style="--dye:${["#bc3333", "#2663b0", "#157648", "#774397"][i]}"></i>${x}`,
-                ),
-              )
+              .map((x, i) => key(i, tile("instrument", i, x + "墨水") + x))
               .join(""),
           ) +
-          steps(m, q.limit)
+          steps(m, q.limit, k)
         );
       case 3:
         return paint(
@@ -281,7 +326,7 @@ const Workshop = (() => {
         return (
           board("wharf", paint(html.split('<div class="sx-chips')[0])) +
           board("docks", key(0, "← 左仓") + key(1, "右仓 →")) +
-          steps(m, q.limit)
+          steps(m, q.limit, k)
         );
       case 6:
         if (!visible) return recipe(l);
@@ -310,40 +355,37 @@ const Workshop = (() => {
               .map((i) =>
                 key(
                   i,
-                  tile("filmArt", l * 4 + i, d.frames[i]) +
-                    d.frames[i].split(" ")[1],
+                  tile("filmArt", l * 4 + i, d.frames[i]) + d.frames[i].split(" ")[1],
                   m.includes(i),
                 ),
               )
               .join(""),
           )
         );
+      case 20:
+        return paint(html).replace(
+          'class="sx-box radio">',
+          'class="sx-box radio">' + tile("instrument", 11, "话筒"),
+        );
       case 21:
         return pictureBook(m, l, html);
       case 22:
         return paint(
           html
-            .replace(/📚/gu, "书")
-            .replace(/🥪/gu, "餐")
-            .replace(/📦/gu, "件")
-            .replace(/🎻/gu, "琴")
-            .replace("书 阅读", "阅读")
-            .replace("件 取件", "取件")
-            .replace("餐 点心", "点心")
-            .replace("琴 琴课", "琴课"),
+            .replaceAll("📚", tile("instrument", 15, "书"))
+            .replaceAll("🥪", "🍪")
+            .replaceAll("📦", "🎒"),
         );
       case 23:
         return bus(d, m, l);
       case 24:
         return html + islands(d, m);
       case 27:
-        return (
-          '<div class="pageArt">' + plate(m[0] === 1 ? 13 : 7) + "</div>" + html
-        );
+        return '<div class="pageArt">' + plate(m[0] === 1 ? 13 : 7) + "</div>" + html;
     }
     return paint(html);
   }
-  return { render, paint, artFor, tile, steps };
+  return { render, paint, artFor, tile, steps, setScene };
 })();
 
 // Gesture recognition is scoped to a single live board. Pointer cancel never submits a drop.
@@ -394,8 +436,7 @@ function workshopInput(area, k, play, commit, ready, edit) {
       )
     )
       return;
-    if (![1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 18, 20, 22, 26].includes(k))
-      return;
+    if (![1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 18, 20, 22, 26].includes(k)) return;
     clear();
     const source = k === 4 ? area.querySelector(".parcel") : b;
     drag = {
@@ -448,9 +489,7 @@ function workshopInput(area, k, play, commit, ready, edit) {
       area.querySelectorAll(".over").forEach((n) => n.classList.remove("over"));
       if (area.contains(hover))
         hover
-          .closest(
-            ".sx-slots,.gorge,.pan,.docks button,.film,.sx-timeline,.picnic",
-          )
+          .closest(".sx-slots,.gorge,.pan,.docks button,.film,.sx-timeline,.picnic")
           ?.classList.add("over");
     }
   };
@@ -477,9 +516,7 @@ function workshopInput(area, k, play, commit, ready, edit) {
     }
     if (k === 7) return;
     if (k === 1)
-      return play(
-        Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0,
-      );
+      return play(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0);
     if (k === 4)
       return dest && dest.closest(".docks")
         ? play(value(dest))
@@ -550,11 +587,11 @@ const hands = [
   "看清印章要求，点选墨水。",
   "对照上图，圈出下图的变化。",
   "左右滑动包裹，或点对应仓库。",
-  "记住野餐布，找回少了的东西。",
+  "仔细看餐盘，找回少了的食物。",
   "记下订单，把食材拖进餐盘或点一下。",
   "沿着脚印划过石头，也可以逐块点。",
   "把食物和房间一起记住。",
-  "从最后一只动物开始往回点。",
+  "记住顺序，藏好后从最后一只往回点。",
   "补上轨道末尾的两个空位。",
   "从左到右，给每位失主分配一件物品。",
   "把砝码拖上右盘，或点一下放上去。",
